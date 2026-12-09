@@ -60,9 +60,7 @@ const EMPTY_STATE = Object.freeze({ version: 1, sessions: {}, seenMessageIds: []
  * (submitted: true, meaning the Harness inbox already owns it).
  *
  * Wired today by TextHarnessBridge (telegram, slack, discord, matrix,
- * whatsapp, email, imessage) and QqHarnessBridge. The channels that run their
- * own queue path (weixin, dingtalk, wecom, wecom-app, feishu) still need the
- * same treatment.
+ * whatsapp, email, imessage).
  */
 function validPendingMessage(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value)

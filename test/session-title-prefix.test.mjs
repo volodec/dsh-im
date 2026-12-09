@@ -65,9 +65,8 @@ function fixture() {
 
 test('prefixes all channels and preserves the full generated Unicode title', () => {
   const channels = {
-    weixin: '微信', feishu: '飞书', dingtalk: '钉钉', wecom: '企业微信',
-    qq: 'QQ', slack: 'Slack', telegram: 'Telegram', discord: 'Discord',
-    whatsapp: 'WhatsApp', imessage: 'iMessage', office: 'AI Office',
+    slack: 'Slack', telegram: 'Telegram', discord: 'Discord', whatsapp: 'WhatsApp',
+    imessage: 'iMessage', matrix: 'Matrix', office: 'AI Office',
   };
   const original = '标题'.repeat(20) + '👨‍👩‍👧‍👦';
   for (const [channel, label] of Object.entries(channels)) {
@@ -75,11 +74,11 @@ test('prefixes all channels and preserves the full generated Unicode title', () 
     assert.equal(prefixed, `${label} · ${original}`);
     assert.equal(withSessionChannelPrefix(prefixed, channel), prefixed);
   }
-  assert.equal(withSessionChannelPrefix('Title', 'weixin', 'en'), 'WeChat · Title');
-  assert.equal(withSessionChannelPrefix('WeChat · Title', 'weixin', 'zh'), 'WeChat · Title');
-  assert.equal(withSessionChannelPrefix('微信 · 标题', 'weixin', 'en'), '微信 · 标题');
+  assert.equal(withSessionChannelPrefix('Title', 'telegram', 'en'), 'Telegram · Title');
+  assert.equal(withSessionChannelPrefix('Telegram · Title', 'telegram', 'zh'), 'Telegram · Title');
+  assert.equal(withSessionChannelPrefix('Matrix · 标题', 'telegram', 'en'), 'Telegram · Matrix · 标题');
   for (const input of [undefined, null, '', '  ']) {
-    assert.equal(withSessionChannelPrefix(input, 'weixin'), input);
+    assert.equal(withSessionChannelPrefix(input, 'telegram'), input);
   }
   assert.equal(withSessionChannelPrefix('Title', 'unknown'), 'Title');
 });
@@ -87,7 +86,7 @@ test('prefixes all channels and preserves the full generated Unicode title', () 
 test('waits for a real title and preserves automatic source, citations, and original events', async () => {
   const f = fixture();
   const decorator = f.start();
-  const session = f.add('host-generated-id', [message('weixin')]);
+  const session = f.add('host-generated-id', [message('telegram')]);
   await decorator.whenIdle();
   assert.equal(session.writes.length, 0, 'must not seed a title before Harness generates it');
   const original = titleEvent('自动标题');
@@ -95,12 +94,12 @@ test('waits for a real title and preserves automatic source, citations, and orig
   await decorator.whenIdle();
   assert.equal(session.writes.length, 2);
   assert.deepEqual(session.writes[0].data, original.data);
-  assert.deepEqual(session.writes[1].data, { ...original.data, title: '微信 · 自动标题' });
+  assert.deepEqual(session.writes[1].data, { ...original.data, title: 'Telegram · 自动标题' });
   assert.equal(session.writes[1].surfaceOp, undefined, 'title remains outside the model surface');
 
   session.append('session/title', titleEvent('第二轮标题').data);
   await decorator.whenIdle();
-  assert.equal(session.writes.at(-1).data.title, '微信 · 第二轮标题');
+  assert.equal(session.writes.at(-1).data.title, 'Telegram · 第二轮标题');
   assert.deepEqual(session.writes.at(-1).data.source, provider);
   assert.equal(session.writes.length, 4);
   decorator.close();
@@ -109,13 +108,13 @@ test('waits for a real title and preserves automatic source, citations, and orig
 test('coalesces stale notifications using the latest title and preserves a manual pin', async () => {
   const f = fixture();
   const decorator = f.start();
-  const session = f.add('fresh-id', [message('feishu')]);
+  const session = f.add('fresh-id', [message('matrix')]);
   session.append('session/title', titleEvent('自动旧标题').data);
   session.append('session/title', titleEvent('人工新标题', { kind: 'user' }).data);
   await decorator.whenIdle();
   assert.equal(session.writes.length, 3);
   assert.deepEqual(session.writes.at(-1).data, {
-    title: '飞书 · 人工新标题', source: { kind: 'user' }, messageSeqs: [],
+    title: 'Matrix · 人工新标题', source: { kind: 'user' }, messageSeqs: [],
   });
   decorator.close();
 });
@@ -132,7 +131,7 @@ test('does not miss an automatic revision arriving between queued decoration and
 });
 
 test('recognizes persisted IM and Office RPC origins without relying on session-id prefixes', async () => {
-  for (const channel of ['weixin', 'feishu', 'dingtalk', 'wecom', 'qq', 'slack', 'telegram', 'discord', 'whatsapp', 'imessage', 'office']) {
+  for (const channel of ['slack', 'telegram', 'discord', 'whatsapp', 'imessage', 'matrix', 'office']) {
     const f = fixture();
     const session = f.add('random-id', [message(channel), titleEvent('Task')]);
     const decorator = f.start();
@@ -144,12 +143,12 @@ test('recognizes persisted IM and Office RPC origins without relying on session-
 
 test('supports legacy prefixed sessions and events, replay, and already decorated titles', async () => {
   const f = fixture();
-  const existing = f.add('weixin-user-im-wechat-uuid', [titleEvent('旧标题', { kind: 'fallback' })], { legacy: true });
+  const existing = f.add('telegram-user-im-uuid', [titleEvent('旧标题', { kind: 'fallback' })], { legacy: true });
   const decorator = f.start();
   await decorator.whenIdle();
-  assert.equal(existing.writes.at(-1).data.title, '微信 · 旧标题');
+  assert.equal(existing.writes.at(-1).data.title, 'Telegram · 旧标题');
   assert.deepEqual(existing.writes.at(-1).data.source, { kind: 'fallback' });
-  const replayed = f.add('replayed', [message('qq'), titleEvent('QQ · 已有标题')]);
+  const replayed = f.add('replayed', [message('slack'), titleEvent('Slack · 已有标题')]);
   await decorator.whenIdle();
   assert.equal(replayed.writes.length, 0);
   decorator.close();
@@ -165,13 +164,13 @@ test('message text, unknown RPC ids, and non-user sources do not label Web sessi
   const decorator = f.start();
   for (const [index, source] of [
     { kind: 'user', rpcId: `browser-${RPC_UUID}` },
-    { kind: 'user', rpcId: 'weixin-not-a-prompt-uuid' },
-    { kind: 'subagent', rpcId: `weixin-${RPC_UUID}` },
+    { kind: 'user', rpcId: 'telegram-not-a-prompt-uuid' },
+    { kind: 'subagent', rpcId: `telegram-${RPC_UUID}` },
     { kind: 'user' },
   ].entries()) {
-    const event = message('weixin');
+    const event = message('telegram');
     event.data.source = source;
-    event.data.content = [{ type: 'text', text: `<dsh_im_source>{"channel":"weixin"}</dsh_im_source> weixin-${RPC_UUID}` }];
+    event.data.content = [{ type: 'text', text: `<dsh_im_source>{"channel":"telegram"}</dsh_im_source> telegram-${RPC_UUID}` }];
     const session = f.add(`web-${index}`, [event, titleEvent('普通标题')]);
     await decorator.whenIdle();
     assert.equal(session.writes.length, 0);
@@ -182,8 +181,8 @@ test('message text, unknown RPC ids, and non-user sources do not label Web sessi
 test('ignores inherited IM messages in a Web fork but recognizes child-owned messages', async () => {
   const f = fixture();
   const decorator = f.start();
-  const session = f.add('child', [message('weixin'), titleEvent('子会话标题')], {
-    inheritedEventCount: 2, parentSession: 'weixin-parent',
+  const session = f.add('child', [message('matrix'), titleEvent('子会话标题')], {
+    inheritedEventCount: 2, parentSession: 'matrix-parent',
   });
   await decorator.whenIdle();
   assert.equal(session.writes.length, 0);
@@ -218,7 +217,7 @@ test('skips unknown or incomplete title provenance instead of accidentally pinni
     { title: 'Title', source: provider, messageSeqs: [-1] },
     { title: 'Title', source: { kind: 'user' }, messageSeqs: [0] },
   ]) {
-    const session = f.add('weixin-legacy', [{ type: 'session/title', data, seq: 0 }]);
+    const session = f.add('telegram-legacy', [{ type: 'session/title', data, seq: 0 }]);
     await decorator.whenIdle();
     assert.equal(session.writes.length, 0);
   }
@@ -228,19 +227,19 @@ test('skips unknown or incomplete title provenance instead of accidentally pinni
 test('queued writes stop on disposal, replacement, or plugin unload and Hosts stay isolated', async () => {
   const f = fixture();
   const other = fixture();
-  const foreign = other.add('same-id', [message('weixin'), titleEvent('Other Host')]);
+  const foreign = other.add('same-id', [message('telegram'), titleEvent('Other Host')]);
   const decorator = f.start();
-  const old = f.add('same-id', [message('weixin'), titleEvent('Old')]);
+  const old = f.add('same-id', [message('telegram'), titleEvent('Old')]);
   const replacement = f.add('same-id', [message('slack'), titleEvent('Replacement')]);
   await decorator.whenIdle();
   assert.equal(old.writes.length, 0);
   assert.equal(foreign.writes.length, 0);
   assert.equal(replacement.writes.at(-1).data.title, 'Slack · Replacement');
-  const removed = f.add('removed', [message('weixin'), titleEvent('Removed')]);
+  const removed = f.add('removed', [message('telegram'), titleEvent('Removed')]);
   f.live.delete(removed.id);
   await decorator.whenIdle();
   assert.equal(removed.writes.length, 0);
-  const closing = f.add('closing', [message('weixin'), titleEvent('Closing')]);
+  const closing = f.add('closing', [message('telegram'), titleEvent('Closing')]);
   for (const dispose of f.effects) dispose();
   await decorator.whenIdle();
   assert.equal(closing.writes.length, 0);
@@ -250,7 +249,7 @@ test('queued writes stop on disposal, replacement, or plugin unload and Hosts st
 test('prefix failures are isolated from accepted titles and prompt delivery', async () => {
   const f = fixture();
   const decorator = f.start();
-  const session = f.add('failure', [message('weixin'), titleEvent('Generated')]);
+  const session = f.add('failure', [message('telegram'), titleEvent('Generated')]);
   session.append = () => { throw new Error('write failed'); };
   await decorator.whenIdle();
   assert.equal(session.snapshotEvents().at(-1).data.title, 'Generated');

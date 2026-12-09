@@ -11,7 +11,6 @@ const APPROVAL_REPLIES = new Map([
 ]);
 
 export const COMPETITIVE_APPROVAL_CHANNELS = Object.freeze([
-  'feishu', 'weixin', 'dingtalk', 'wecom', 'wecom-app', 'qq',
   'telegram', 'slack', 'discord', 'whatsapp', 'matrix',
 ]);
 
@@ -359,7 +358,7 @@ export class HarnessApprovalQueue {
       return true;
     }
     // Optional channel-provided renderer. When present, the approval is shown
-    // as an interactive card (e.g. Feishu approve/reject buttons) instead of
+    // as an interactive card (e.g. native approve/reject buttons) instead of
     // plain text. Channels that don't provide one keep the text-reply path.
     const render = typeof context?.render === 'function' ? context.render : null;
 
@@ -424,7 +423,7 @@ export class HarnessApprovalQueue {
 
   /**
    * Submit an approval decision by id, as triggered by a channel card button
-   * (e.g. Feishu approve/reject). Returns false when no matching pending
+   * (e.g. native approve/reject buttons). Returns false when no matching pending
    * approval is found. Callers may pass the acting user to enforce that only
    * the originating actor can decide.
    *

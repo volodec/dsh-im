@@ -4,8 +4,6 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-import { dingtalkMenuSnapshot } from '../src/channels/dingtalk/dingtalk-menu.mjs';
-import { qqMenuView } from '../src/channels/qq/qq-menu.mjs';
 import {
   BotWorkspaceStore,
   createBotWorkspaceScope,
@@ -238,24 +236,6 @@ test('shared Session controls stay usable when the most recently bound conversat
   ]);
   assert.equal(state.sessionFor(KEY), null);
   assert.equal(scope.state.sessionFor(otherKey), 'session-existing');
-});
-
-test('Dingtalk and QQ menus preserve shared Session models for the conversation left behind', async (t) => {
-  const otherKey = 'direct:two';
-  const { scope, workspaceB } = await fixture(t, {
-    async listWorkspaces() { return []; },
-    async listWorkspaceSessions() { return { sessions: [] }; },
-  });
-  await scope.harness.bindWorkspaceSession(otherKey, 'session-existing');
-  await scope.harness.bindWorkspaceSession(KEY, 'session-existing');
-  await scope.harness.switchConversationWorkspace(KEY, workspaceB);
-
-  const dingtalk = await dingtalkMenuSnapshot(scope.harness, scope.state, otherKey);
-  assert.deepEqual(dingtalk.selections.model, [['Model (provider)', '/model provider/model']]);
-  const qqMain = await qqMenuView('main', scope.harness, scope.state, otherKey);
-  assert.match(qqMain.detail, /当前模型：Model/);
-  const qqModels = await qqMenuView('models', scope.harness, scope.state, otherKey);
-  assert.ok(qqModels.entries.some(({ label }) => label.startsWith('✓ ')));
 });
 
 test('repeating an explicit /conv workspace preserves its binding for the next prompt', async (t) => {

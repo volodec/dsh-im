@@ -38,7 +38,7 @@ for (const [name, value] of Object.entries({
   typertGateway: { stream() {} }, sessionController: {}, workspaceController: {},
 })) ctx.provide(name, value);
 const internals = Object.fromEntries(
-  ['Feishu', 'Weixin', 'Dingtalk', 'Wecom', 'Qq', 'Slack', 'Telegram', 'Discord', 'Whatsapp', 'Office']
+  ['Slack', 'Telegram', 'Discord', 'Whatsapp', 'Office']
     .map((channel) => [`apply${channel}`, async () => {}]),
 );
 Object.assign(internals, {
@@ -52,7 +52,7 @@ const settle = async () => {
   await new Promise((done) => setTimeout(done, 0));
 };
 await settle();
-const prompt = (session, text, channel = 'weixin') => session.append('user/message', createUserMessage({
+const prompt = (session, text, channel = 'telegram') => session.append('user/message', createUserMessage({
   content: [{ type: 'text', text }],
   source: { kind: 'user', rpcId: `${channel}-00000000-0000-4000-8000-000000000000` },
 }), { surfaceOp: 'append' });
@@ -77,13 +77,13 @@ session.append('turn/start', { turn: 1 });
 prompt(session, '第一次消息');
 request(session);
 await settle();
-assert.equal(ctx.sessionTitle.get(session).title, '微信 · 第一次消息');
+assert.equal(ctx.sessionTitle.get(session).title, 'Telegram · 第一次消息');
 assert.equal(ctx.sessionTitle.get(session).source.kind, 'fallback');
 assert.equal(calls, 1);
 assert.equal(aborted, false, 'adding the fallback prefix must not abort the active title provider');
 release();
 await settle();
-assert.equal(ctx.sessionTitle.get(session).title, '微信 · 自动标题 1');
+assert.equal(ctx.sessionTitle.get(session).title, 'Telegram · 自动标题 1');
 assert.equal(ctx.sessionTitle.get(session).source.kind, 'provider');
 assert.equal(ctx.sessionTitle.get(session).source.provider, 'test-title-provider');
 
@@ -92,13 +92,13 @@ request(session);
 await settle();
 const automaticCalls = automatic === 'all-prompts' ? 2 : 1;
 assert.equal(calls, automaticCalls, 'the original automatic generation cadence must be preserved');
-assert.equal(ctx.sessionTitle.get(session).title, `微信 · 自动标题 ${automaticCalls}`);
-assert.equal(ctx.sessionProjections.stateOf(session, 'title'), `微信 · 自动标题 ${automaticCalls}`);
+assert.equal(ctx.sessionTitle.get(session).title, `Telegram · 自动标题 ${automaticCalls}`);
+assert.equal(ctx.sessionProjections.stateOf(session, 'title'), `Telegram · 自动标题 ${automaticCalls}`);
 assert.equal(aborted, false);
 
 ctx.sessionTitle.rename(session, '自定义标题');
 await settle();
-assert.equal(ctx.sessionTitle.get(session).title, '微信 · 自定义标题');
+assert.equal(ctx.sessionTitle.get(session).title, 'Telegram · 自定义标题');
 assert.equal(ctx.sessionTitle.get(session).source.kind, 'user');
 prompt(session, '手动命名后的消息');
 request(session);
@@ -107,7 +107,7 @@ assert.equal(calls, automaticCalls, 'a real user rename must retain the normal p
 await ctx.sessionTitle.refresh(session);
 await settle();
 assert.equal(calls, automaticCalls + 1);
-assert.equal(ctx.sessionTitle.get(session).title, `微信 · 自动标题 ${automaticCalls + 1}`);
+assert.equal(ctx.sessionTitle.get(session).title, `Telegram · 自动标题 ${automaticCalls + 1}`);
 assert.equal(ctx.sessionTitle.get(session).source.kind, 'provider');
 
 const ordinary = ctx.sessions.create(SessionId('web-created'));
@@ -116,24 +116,24 @@ prompt(ordinary, '网页消息', 'web');
 await settle();
 assert.equal(ctx.sessionTitle.get(ordinary).title, '网页消息');
 
-// The production Feishu path can create its initial title before the first
+// The production channel path can create its initial title before the first
 // prompt. The listener must still be alive after the Host has finished loading.
-let feishu;
+let telegram;
 const creator = ctx.plugin({
-  name: 'feishu-session-regression', inject: ['sessions'],
+  name: 'telegram-session-regression', inject: ['sessions'],
   apply(scoped) {
-    feishu = scoped.sessions.create(SessionId('feishu-host-generated-id'));
-    feishu.append('session/title', {
+    telegram = scoped.sessions.create(SessionId('telegram-host-generated-id'));
+    telegram.append('session/title', {
       title: '你好，你是谁？', messageSeqs: [], source: { kind: 'user' },
     });
-    prompt(feishu, '你好，你是谁？', 'feishu');
+    prompt(telegram, '你好，你是谁？', 'telegram');
   },
 });
 fibers.push(creator);
 await creator.await();
 await settle();
-assert.equal(ctx.sessionTitle.get(feishu).title, '飞书 · 你好，你是谁？');
-assert.equal(ctx.sessionTitle.get(feishu).source.kind, 'user');
+assert.equal(ctx.sessionTitle.get(telegram).title, 'Telegram · 你好，你是谁？');
+assert.equal(ctx.sessionTitle.get(telegram).source.kind, 'user');
 
 const sourceEvents = session.snapshotEvents();
 for (const event of sourceEvents.filter((entry) => entry.type === 'session/title')) {
@@ -143,7 +143,7 @@ for (const event of sourceEvents.filter((entry) => entry.type === 'session/title
     assert.equal(sourceEvents[seq].data.source.kind, 'user');
     assert.ok(seq < event.seq);
   }
-  assert.ok(!event.data.title.includes('微信 · 微信 · '));
+  assert.ok(!event.data.title.includes('Telegram · 微信 · '));
 }
 for (const fiber of fibers.reverse()) await fiber.dispose();
 console.log(`Session channel prefix verified against ${root} (${automatic}): active generation, later generation, projections, manual rename, refresh, Web sessions, and title-source invariants passed.`);

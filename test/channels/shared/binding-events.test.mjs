@@ -355,23 +355,6 @@ test('forget drops the memo, including a load that finishes afterwards', async (
  */
 const ANNOUNCING_CHANNELS = [
   {
-    name: 'dingtalk',
-    storeModule: '../../../src/channels/dingtalk/state-store.mjs',
-    storeExport: 'DingtalkStateStore',
-    bot: { botId: 'dt_1', clientId: 'dingclient' },
-    conversationKey: 'p2p:staff-1',
-    internals: { DeviceAuth: class { constructor() {} } },
-  },
-  {
-    name: 'feishu',
-    storeModule: '../../../src/channels/feishu/state-store.mjs',
-    storeExport: 'StateStore',
-    bot: { id: 'fs_1', secretRef: 'DSH_FEISHU_APP_SECRET_FS1' },
-    botId: 'fs_1',
-    conversationKey: 'p2p:ou_1',
-    internals: { lark: { defaultHttpInstance: {} }, verifyFeishuApp: async () => ({}) },
-  },
-  {
     name: 'matrix',
     storeModule: '../../../src/channels/shared/conversation-state-store.mjs',
     storeExport: 'ConversationStateStore',
@@ -384,51 +367,11 @@ const ANNOUNCING_CHANNELS = [
     },
   },
   {
-    name: 'qq',
-    storeModule: '../../../src/channels/qq/state-store.mjs',
-    storeExport: 'QqStateStore',
-    bot: { botId: 'qq_1' },
-    conversationKey: 'c2c:openid-1',
-    internals: { QrAuth: class { constructor() {} } },
-  },
-  {
     name: 'slack',
     storeModule: '../../../src/channels/slack/state-store.mjs',
     storeExport: 'SlackStateStore',
     bot: { botId: 'sl_1' },
     conversationKey: 'group:C0123ABC',
-  },
-  {
-    name: 'wecom',
-    storeModule: '../../../src/channels/wecom/state-store.mjs',
-    storeExport: 'WecomStateStore',
-    bot: { botId: 'wc_1' },
-    conversationKey: 'p2p:zhangsan',
-    internals: { QrAuth: class { constructor() {} } },
-  },
-  {
-    name: 'wecom-app',
-    storeModule: '../../../src/channels/wecom-app/state-store.mjs',
-    storeExport: 'WecomAppStateStore',
-    bot: { botId: 'wca_1' },
-    conversationKey: 'p2p:zhangsan',
-    internals: {
-      callbackServer: {
-        listening: false,
-        registerRoute() {},
-        unregisterRoute() {},
-        routeCount() { return 0; },
-        routePath() { return '/callback'; },
-      },
-    },
-  },
-  {
-    name: 'weixin',
-    storeModule: '../../../src/channels/weixin/state-store.mjs',
-    storeExport: 'WeixinStateStore',
-    bot: { botId: 'wx_1' },
-    conversationKey: 'p2p:o9cq@im.wechat',
-    internals: { api: { beginLogin() {}, pollLogin() {} } },
   },
   {
     name: 'whatsapp',

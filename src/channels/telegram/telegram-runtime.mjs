@@ -1831,8 +1831,8 @@ export class TelegramRuntime {
           logger: this.#logger,
         });
         accepted = true;
-        // Pass the bot's steer/queue setting explicitly, matching DingTalk and
-        // Discord; the bridge would otherwise fall back to the same scoped
+        // Pass the bot's steer/queue setting explicitly, matching Discord;
+        // the bridge would otherwise fall back to the same scoped
         // harness getter, but an explicit value keeps the wiring visible.
         const busyMessageMode = this.#harness.currentBusyMessageMode?.() ?? 'queue';
         // The bridge owns turn ordering; awaiting it here would park the

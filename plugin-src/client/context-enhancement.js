@@ -30,19 +30,19 @@ const FIELD_HELP = Object.freeze({
   }),
   conversationTitle: Object.freeze({
     labelKey: 'conversationTitleHelpLabel',
-    text: '该字段不是每个渠道都能提供。钉钉群聊会带上群名。当前消息没有会话标题时，即使已选择该字段，<dsh_im_source> 中也会省略 conversationTitle。',
+    text: '该字段不是每个渠道都能提供。Telegram 群聊会带上群名。当前消息没有会话标题时，即使已选择该字段，<dsh_im_source> 中也会省略 conversationTitle。',
   }),
   chatId: Object.freeze({
     labelKey: 'chatIdHelpLabel',
-    text: '该字段不是每个渠道都能提供。会话标识用于区分不同的群组或私聊，飞书群聊会带上群 ID。当前消息没有会话标识时，即使已选择该字段，<dsh_im_source> 中也会省略 chatId。',
+    text: '该字段不是每个渠道都能提供。会话标识用于区分不同的群组或私聊。当前消息没有会话标识时，即使已选择该字段，<dsh_im_source> 中也会省略 chatId。',
   }),
   threadId: Object.freeze({
     labelKey: 'threadIdHelpLabel',
-    text: '该字段不是每个渠道都能提供。飞书话题群的消息会带上话题 ID，用于区分同一群组内的不同话题；当前消息不在话题中时，即使已选择该字段，<dsh_im_source> 中也会省略 threadId。',
+    text: '该字段不是每个渠道都能提供。Telegram 话题或 Discord 线程中的消息会带上线程 ID，用于区分同一群组内的不同话题；当前消息不在话题中时，即使已选择该字段，<dsh_im_source> 中也会省略 threadId。',
   }),
   sentAt: Object.freeze({
     labelKey: 'sentAtHelpLabel',
-    text: '当前消息的发送时间，格式为 YYYY-MM-DD HH:mm:ss（本机时区）。优先使用平台给出的发送时间；平台未提供时，从微信消息 ID 中解析出发送时间；两者都不可用时，即使已选择该字段，<dsh_im_source> 中也会省略 sentAt。目前仅微信渠道提供；把本机时区写进增强提示词，模型判断先后顺序时更准确。',
+    text: '当前消息的发送时间，格式为 YYYY-MM-DD HH:mm:ss（本机时区）。优先使用平台给出的发送时间；平台未提供时，即使已选择该字段，<dsh_im_source> 中也会省略 sentAt。把本机时区写进增强提示词，模型判断先后顺序时更准确。',
   }),
 });
 

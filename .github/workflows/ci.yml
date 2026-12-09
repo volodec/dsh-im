@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - 'feishu-*'
   pull_request:
 
 jobs:
@@ -40,7 +39,7 @@ jobs:
         run: |
           sha256sum lib/index.js lib/client.js > "$RUNNER_TEMP/dsh-im-full-bundles.sha256"
           npm run build:lite
-          DSH_IM_CHANNELS=feishu npm run prepublishOnly
+          DSH_IM_CHANNELS=telegram npm run prepublishOnly
           sha256sum --check "$RUNNER_TEMP/dsh-im-full-bundles.sha256"
 
       # lib/index.js rebuilds byte-identically across machines (the 5.10.0 artifact

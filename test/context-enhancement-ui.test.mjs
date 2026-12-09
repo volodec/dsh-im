@@ -18,9 +18,8 @@ import { en, setImTranslator } from '../plugin-src/client/i18n.js';
 
 const { act, create } = TestRenderer;
 const channels = await Promise.all([
-  ['weixin', 'WeixinSettingsTab'], ['wecom', 'WecomSettingsTab'], ['feishu', 'FeishuSettingsTab'],
-  ['dingtalk', 'DingtalkSettingsTab'], ['qq', 'QqSettingsTab'], ['slack', 'SlackSettingsTab'],
-  ['telegram', 'TelegramSettingsTab'], ['discord', 'DiscordSettingsTab'], ['whatsapp', 'WhatsappSettingsTab'],
+  ['slack', 'SlackSettingsTab'], ['telegram', 'TelegramSettingsTab'],
+  ['discord', 'DiscordSettingsTab'], ['whatsapp', 'WhatsappSettingsTab'],
 ].map(async ([name, component]) => {
   const api = await import(`../plugin-src/client/channels/${name}/api.js`);
   const ui = await import(`../plugin-src/client/channels/${name}/index.js`);
@@ -351,7 +350,7 @@ test('failed atomic saves retain the draft, lock edits and duplicate submits, an
   assert.equal(renderer.root.findAllByProps({ role: 'dialog' }).length, 0);
 });
 
-test('Weixin displays and saves only its supported direct scope', async (t) => {
+test('a direct-only channel displays and saves only its supported direct scope', async (t) => {
   const saved = [];
   const renderer = await mount(t, ContextEnhancementEditor, {
     groupSupported: false,
@@ -455,7 +454,7 @@ test('all context dialog copy and validation errors localize without translating
   assert.deepEqual(saved, []);
 });
 
-test('all nine APIs preserve canonical, empty, absent and damaged context configurations', () => {
+test('all four APIs preserve canonical, empty, absent and damaged context configurations', () => {
   for (const channel of channels) {
     assert.equal(channel.endpoints.setContextEnhancement, 'bot.context-enhancement.set');
     const empty = {
@@ -488,7 +487,7 @@ test('all nine APIs preserve canonical, empty, absent and damaged context config
   }
 });
 
-test('all nine cards save through their existing RPC path, isolate bots and preserve explicit empty on reload', async (t) => {
+test('all four cards save through their existing RPC path, isolate bots and preserve explicit empty on reload', async (t) => {
   mockWindow(t);
   for (const channel of channels) await t.test(channel.name, async (t) => {
     let current = snapshot(channel.name);
@@ -536,7 +535,7 @@ test('all nine cards save through their existing RPC path, isolate bots and pres
   });
 });
 
-test('all nine settings fence stale polls and reconcile against the actual saved response', async (t) => {
+test('all four settings fence stale polls and reconcile against the actual saved response', async (t) => {
   const timers = mockWindow(t);
   for (const channel of channels) await t.test(channel.name, async (t) => {
     const oldRead = deferred();
@@ -573,7 +572,7 @@ test('all nine settings fence stale polls and reconcile against the actual saved
   });
 });
 
-test('all nine settings ignore an older concurrent bot mutation after context settings are saved', async (t) => {
+test('all four settings ignore an older concurrent bot mutation after context settings are saved', async (t) => {
   mockWindow(t);
   for (const channel of channels) await t.test(channel.name, async (t) => {
     const reconnect = deferred();
@@ -601,7 +600,7 @@ test('all nine settings ignore an older concurrent bot mutation after context se
   });
 });
 
-test('all nine failed save RPCs keep runtime state and drafts intact through status reconciliation', async (t) => {
+test('all four failed save RPCs keep runtime state and drafts intact through status reconciliation', async (t) => {
   mockWindow(t);
   for (const channel of channels) await t.test(channel.name, async (t) => {
     const original = snapshot(channel.name);

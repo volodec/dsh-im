@@ -1,12 +1,6 @@
 // Email conversation keys contain Message-IDs or bound Session IDs, not
 // recipient addresses. Keep email targets explicit until a mapping is stored.
 const CHANNELS = new Set([
-  'weixin',
-  'feishu',
-  'dingtalk',
-  'wecom',
-  'wecom-app',
-  'qq',
   'slack',
   'telegram',
   'discord',
@@ -32,22 +26,6 @@ function afterPrefix(key, prefix) {
   if (!key.startsWith(marker)) return null;
   const value = key.slice(marker.length);
   return opaqueId(value) ? value : null;
-}
-
-function simpleSuggestion(key, definitions) {
-  for (const [prefix, kind, field] of definitions) {
-    const value = afterPrefix(key, prefix);
-    if (value) return { kind, route: { [field]: value } };
-  }
-  return null;
-}
-
-function feishuSuggestion(key) {
-  const openId = afterPrefix(key, 'p2p');
-  if (openId?.startsWith('ou_')) {
-    return { kind: 'user', route: { openId } };
-  }
-  return simpleSuggestion(key, [['group', 'group', 'chatId']]);
 }
 
 function slackSuggestion(key) {
@@ -101,27 +79,6 @@ function matrixSuggestion(key) {
 export function deliverySuggestionFromConversationKey(channel, key) {
   if (!CHANNELS.has(channel) || typeof key !== 'string') return null;
   switch (channel) {
-    case 'weixin':
-      return simpleSuggestion(key, [['p2p', 'user', 'toUserId']]);
-    case 'feishu':
-      return feishuSuggestion(key);
-    case 'dingtalk':
-      return simpleSuggestion(key, [
-        ['p2p', 'user', 'userId'],
-        ['group', 'group', 'openConversationId'],
-      ]);
-    case 'wecom':
-      return simpleSuggestion(key, [
-        ['direct', 'user', 'chatId'],
-        ['group', 'group', 'chatId'],
-      ]);
-    case 'wecom-app':
-      return simpleSuggestion(key, [['p2p', 'user', 'chatId']]);
-    case 'qq':
-      return simpleSuggestion(key, [
-        ['c2c', 'user', 'userOpenId'],
-        ['group', 'group', 'groupOpenId'],
-      ]);
     case 'slack':
       return slackSuggestion(key);
     case 'telegram':
@@ -152,12 +109,6 @@ export function privateDeliverySuggestionFromConversationKey(channel, key) {
   const separator = typeof key === 'string' ? key.indexOf(':') : -1;
   const prefix = separator > 0 ? key.slice(0, separator) : '';
   const privatePrefix = {
-    weixin: 'p2p',
-    feishu: 'p2p',
-    dingtalk: 'p2p',
-    wecom: 'direct',
-    'wecom-app': 'p2p',
-    qq: 'c2c',
     slack: 'direct',
     telegram: 'direct',
     discord: 'direct',

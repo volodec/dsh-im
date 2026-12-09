@@ -1,4 +1,5 @@
-export const DINGTALK_STYLE_ID = 'xmanrui-dsh-im-dingtalk-settings';
+// Shared page design system for channel settings UI (historical `ddt-` class prefix).
+export const CHANNEL_STYLES_ID = 'xmanrui-dsh-im-channel-settings';
 
 const CSS = String.raw`
 .ddt-page {
@@ -123,13 +124,13 @@ const CSS = String.raw`
 }
 `;
 
-export function installDingtalkStyles() {
+export function installChannelStyles() {
   if (typeof document === 'undefined') return () => {};
-  const existing = document.querySelector(`style[data-plugin-css="${DINGTALK_STYLE_ID}"]`);
+  const existing = document.querySelector(`style[data-plugin-css="${CHANNEL_STYLES_ID}"]`);
   if (existing) return () => {};
   const style = document.createElement('style');
   style.dataset.plugin = '@xmanrui/dsh-im';
-  style.dataset.pluginCss = DINGTALK_STYLE_ID;
+  style.dataset.pluginCss = CHANNEL_STYLES_ID;
   style.textContent = CSS;
   document.head.appendChild(style);
   return () => style.remove();

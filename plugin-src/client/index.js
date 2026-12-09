@@ -3,31 +3,18 @@ import * as React from 'react';
 import manifest from '../../package.json' with { type: 'json' };
 
 import {
-  DingtalkLogoGlyph,
   DiscordLogoGlyph,
-  FeishuLogoGlyph,
   OfficeLogoGlyph,
-  QqLogoGlyph,
   SlackLogoGlyph,
   TelegramLogoGlyph,
-  WecomLogoGlyph,
-  WeixinLogoGlyph,
   WhatsappLogoGlyph,
   IMessageLogoGlyph,
   EmailLogoGlyph,
   MatrixLogoGlyph,
 } from './channel-logos.js';
-import { DINGTALK_RPC_CHANNEL } from './channels/dingtalk/api.js';
-import { DingtalkSettingsTab } from './channels/dingtalk/index.js';
 import { DISCORD_RPC_CHANNEL } from './channels/discord/api.js';
 import { DiscordSettingsTab } from './channels/discord/index.js';
 import { installDiscordStyles } from './channels/discord/styles.js';
-import { FeishuSettingsTab } from './channels/feishu/index.js';
-import { FEISHU_RPC_CHANNEL } from './channels/feishu/api.js';
-import { installFeishuStyles } from './channels/feishu/styles.js';
-import { QQ_RPC_CHANNEL } from './channels/qq/api.js';
-import { QqSettingsTab } from './channels/qq/index.js';
-import { installQqStyles } from './channels/qq/styles.js';
 import { OFFICE_RPC_CHANNEL } from './channels/office/api.js';
 import { OfficeSettingsTab } from './channels/office/index.js';
 import { installOfficeStyles } from './channels/office/styles.js';
@@ -37,15 +24,6 @@ import { installSlackStyles } from './channels/slack/styles.js';
 import { TELEGRAM_RPC_CHANNEL } from './channels/telegram/api.js';
 import { TelegramSettingsTab } from './channels/telegram/index.js';
 import { installTelegramStyles } from './channels/telegram/styles.js';
-import { WECOM_RPC_CHANNEL } from './channels/wecom/api.js';
-import { WecomSettingsTab } from './channels/wecom/index.js';
-import { installWecomStyles } from './channels/wecom/styles.js';
-import { WECOM_APP_RPC_CHANNEL } from './channels/wecom-app/api.js';
-import { WecomAppSettingsTab } from './channels/wecom-app/index.js';
-import { installWecomAppStyles } from './channels/wecom-app/styles.js';
-import { WeixinSettingsTab } from './channels/weixin/index.js';
-import { WEIXIN_RPC_CHANNEL } from './channels/weixin/api.js';
-import { installWeixinStyles } from './channels/weixin/styles.js';
 import { WHATSAPP_RPC_CHANNEL } from './channels/whatsapp/api.js';
 import { WhatsappSettingsTab } from './channels/whatsapp/index.js';
 import { installWhatsappStyles } from './channels/whatsapp/styles.js';
@@ -111,48 +89,15 @@ const disabledChannels = new Set(
 );
 
 const CHANNELS = Object.freeze([
-  { id: 'weixin', label: '微信' },
-  { id: 'feishu', label: '飞书' },
-  { id: 'dingtalk', label: '钉钉' },
-  { id: 'wecom', label: '企业微信' },
-  { id: 'qq', label: 'QQ' },
   { id: 'slack', label: 'Slack' },
   { id: 'telegram', label: 'Telegram' },
   { id: 'discord', label: 'Discord' },
   { id: 'whatsapp', label: 'WhatsApp' },
-  { id: 'wecomApp', label: '企业微信应用', note: '（实验功能）' },
   { id: 'imessage', label: 'iMessage', note: '（实验功能）' },
   { id: 'email', label: '邮箱', note: '（实验功能）' },
   { id: 'matrix', label: 'Matrix', note: '（实验功能）' },
   { id: 'office', label: 'AI Office', note: '（实验功能）' },
 ].filter((channel) => !disabledChannels.has(channel.id)));
-
-function WeixinLogo() {
-  return h('span', { className: 'dim-logo dim-logoWeixin', 'aria-hidden': 'true' },
-    h(WeixinLogoGlyph));
-}
-
-function FeishuLogo() {
-  return h('span', { className: 'dim-logo dim-logoFeishu', 'aria-hidden': 'true' },
-    h(FeishuLogoGlyph));
-}
-
-function DingtalkLogo() {
-  return h('span', { className: 'dim-logo dim-logoDingtalk', 'aria-hidden': 'true' },
-    h(DingtalkLogoGlyph));
-}
-
-function QqLogo() {
-  return h('span', { className: 'dim-logo dim-logoQq', 'aria-hidden': 'true' }, h(QqLogoGlyph));
-}
-
-function WecomLogo() {
-  return h('span', { className: 'dim-logo dim-logoWecom', 'aria-hidden': 'true' }, h(WecomLogoGlyph));
-}
-
-function WecomAppLogo() {
-  return h('span', { className: 'dim-logo dim-logoWecomApp', 'aria-hidden': 'true' }, h(WecomLogoGlyph));
-}
 
 function TelegramLogo() {
   return h('span', { className: 'dim-logo dim-logoTelegram', 'aria-hidden': 'true' },
@@ -195,12 +140,6 @@ function OfficeLogo() {
 }
 
 function ChannelLogo({ channel }) {
-  if (channel === 'weixin') return h(WeixinLogo);
-  if (channel === 'feishu') return h(FeishuLogo);
-  if (channel === 'dingtalk') return h(DingtalkLogo);
-  if (channel === 'wecom') return h(WecomLogo);
-  if (channel === 'wecomApp') return h(WecomAppLogo);
-  if (channel === 'qq') return h(QqLogo);
   if (channel === 'slack') return h(SlackLogo);
   if (channel === 'telegram') return h(TelegramLogo);
   if (channel === 'discord') return h(DiscordLogo);
@@ -228,18 +167,12 @@ export function LoopbackRecoveryNotice({ recovery, onNavigate = replacePageLocat
 }
 
 export function IMSettingsTab({
-  dingtalkRpcCall,
   discordRpcCall,
-  feishuRpcCall,
   imessageRpcCall,
   emailRpcCall,
   matrixRpcCall,
-  qqRpcCall,
   slackRpcCall,
   telegramRpcCall,
-  wecomRpcCall,
-  wecomAppRpcCall,
-  weixinRpcCall,
   whatsappRpcCall,
   officeRpcCall,
   updateRpcCall,
@@ -256,7 +189,7 @@ export function IMSettingsTab({
   const [selected, setSelected] = React.useState(() => (
     preferredSectionId === GLOBAL_SETTINGS_TAB_ID
       || CHANNELS.some((channel) => channel.id === preferredSectionId)
-      ? preferredSectionId : 'weixin'
+      ? preferredSectionId : 'slack'
   ));
   const [loopbackRecovery, setLoopbackRecovery] = React.useState(null);
   const [runningVersion, setRunningVersion] = React.useState(IM_PLUGIN_VERSION);
@@ -287,15 +220,9 @@ export function IMSettingsTab({
     setRunningVersion(snapshot.runningVersion);
   }, []);
   const rpcCalls = React.useMemo(() => createLoopbackAwareRpcCalls({
-    dingtalkRpcCall,
     discordRpcCall,
-    feishuRpcCall,
-    qqRpcCall,
     slackRpcCall,
     telegramRpcCall,
-    wecomRpcCall,
-    wecomAppRpcCall,
-    weixinRpcCall,
     whatsappRpcCall,
     officeRpcCall,
     updateRpcCall,
@@ -311,24 +238,18 @@ export function IMSettingsTab({
     onRecovery: reportLoopbackRecovery,
   }), [
     browserLocation,
-    dingtalkRpcCall,
     discordRpcCall,
     deliveryRpcCall,
-    feishuRpcCall,
     globalSettingsRpcCall,
     deliverySyncRpcCall,
     imessageRpcCall,
     emailRpcCall,
     matrixRpcCall,
     officeRpcCall,
-    qqRpcCall,
     reportLoopbackRecovery,
     slackRpcCall,
     telegramRpcCall,
     updateRpcCall,
-    wecomRpcCall,
-    wecomAppRpcCall,
-    weixinRpcCall,
     whatsappRpcCall,
   ]);
   const botSettingsContext = React.useMemo(() => Object.freeze({
@@ -459,33 +380,21 @@ export function IMSettingsTab({
               accessRpcCall: rpcCalls[`${active.id}RpcCall`],
               onBack: () => setDeliverySettings(null),
             })
-          : active.id === 'weixin'
-            ? h(WeixinSettingsTab, { rpcCall: rpcCalls.weixinRpcCall })
-            : active.id === 'feishu'
-              ? h(FeishuSettingsTab, { rpcCall: rpcCalls.feishuRpcCall })
-              : active.id === 'dingtalk'
-                ? h(DingtalkSettingsTab, { rpcCall: rpcCalls.dingtalkRpcCall })
-                : active.id === 'wecom'
-                  ? h(WecomSettingsTab, { rpcCall: rpcCalls.wecomRpcCall })
-                : active.id === 'wecomApp'
-                  ? h(WecomAppSettingsTab, { rpcCall: rpcCalls.wecomAppRpcCall })
-                  : active.id === 'qq'
-                    ? h(QqSettingsTab, { rpcCall: rpcCalls.qqRpcCall })
-                    : active.id === 'slack'
-                      ? h(SlackSettingsTab, { rpcCall: rpcCalls.slackRpcCall })
-                    : active.id === 'telegram'
-                      ? h(TelegramSettingsTab, { rpcCall: rpcCalls.telegramRpcCall })
-                      : active.id === 'discord'
-                        ? h(DiscordSettingsTab, { rpcCall: rpcCalls.discordRpcCall })
-                        : active.id === 'whatsapp'
-                          ? h(WhatsappSettingsTab, { rpcCall: rpcCalls.whatsappRpcCall })
-                          : active.id === 'imessage'
-                            ? h(IMessageSettingsTab, { rpcCall: rpcCalls.imessageRpcCall })
-                          : active.id === 'email'
-                            ? h(EmailSettingsTab, { rpcCall: rpcCalls.emailRpcCall })
-                          : active.id === 'matrix'
-                            ? h(MatrixSettingsTab, { rpcCall: rpcCalls.matrixRpcCall })
-                          : h(OfficeSettingsTab, { rpcCall: rpcCalls.officeRpcCall }))),
+          : active.id === 'slack'
+            ? h(SlackSettingsTab, { rpcCall: rpcCalls.slackRpcCall })
+            : active.id === 'telegram'
+              ? h(TelegramSettingsTab, { rpcCall: rpcCalls.telegramRpcCall })
+              : active.id === 'discord'
+                ? h(DiscordSettingsTab, { rpcCall: rpcCalls.discordRpcCall })
+                : active.id === 'whatsapp'
+                  ? h(WhatsappSettingsTab, { rpcCall: rpcCalls.whatsappRpcCall })
+                  : active.id === 'imessage'
+                    ? h(IMessageSettingsTab, { rpcCall: rpcCalls.imessageRpcCall })
+                    : active.id === 'email'
+                      ? h(EmailSettingsTab, { rpcCall: rpcCalls.emailRpcCall })
+                      : active.id === 'matrix'
+                        ? h(MatrixSettingsTab, { rpcCall: rpcCalls.matrixRpcCall })
+                        : h(OfficeSettingsTab, { rpcCall: rpcCalls.officeRpcCall }))),
     ),
   ));
 }
@@ -528,11 +437,6 @@ export function apply(ctx) {
 
   ctx.effect(() => {
     const disposers = [
-      installFeishuStyles(),
-      installWeixinStyles(),
-      installWecomStyles(),
-      installWecomAppStyles(),
-      installQqStyles(),
       installSlackStyles(),
       installTelegramStyles(),
       installDiscordStyles(),
@@ -559,18 +463,6 @@ export function apply(ctx) {
     }
     return result;
   };
-  const feishuRpcCall = (endpoint, payload, signal) =>
-    managementRpc(ctx.connection, FEISHU_RPC_CHANNEL, endpoint, payload, signal);
-  const weixinRpcCall = (endpoint, payload, signal) =>
-    managementRpc(ctx.connection, WEIXIN_RPC_CHANNEL, endpoint, payload, signal);
-  const dingtalkRpcCall = (endpoint, payload, signal) =>
-    managementRpc(ctx.connection, DINGTALK_RPC_CHANNEL, endpoint, payload, signal);
-  const qqRpcCall = (endpoint, payload, signal) =>
-    managementRpc(ctx.connection, QQ_RPC_CHANNEL, endpoint, payload, signal);
-  const wecomRpcCall = (endpoint, payload, signal) =>
-    managementRpc(ctx.connection, WECOM_RPC_CHANNEL, endpoint, payload, signal);
-  const wecomAppRpcCall = (endpoint, payload, signal) =>
-    managementRpc(ctx.connection, WECOM_APP_RPC_CHANNEL, endpoint, payload, signal);
   const telegramRpcCall = (endpoint, payload, signal) =>
     managementRpc(ctx.connection, TELEGRAM_RPC_CHANNEL, endpoint, payload, signal);
   const discordRpcCall = (endpoint, payload, signal) =>
@@ -607,15 +499,9 @@ export function apply(ctx) {
   });
 
   const panelDependencies = {
-    dingtalkRpcCall,
     discordRpcCall,
-    feishuRpcCall,
-    qqRpcCall,
     slackRpcCall,
     telegramRpcCall,
-    wecomRpcCall,
-    wecomAppRpcCall,
-    weixinRpcCall,
     whatsappRpcCall,
     imessageRpcCall,
     officeRpcCall,

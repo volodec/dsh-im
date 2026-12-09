@@ -11,16 +11,16 @@ function fixture(handler, options) {
   let route;
   const dispose = async () => {};
   const ctx = { connection: { fetch: { register(value) { route = value; return dispose; } } } };
-  assert.equal(registerManagementRpc(ctx, '/feishu', handler, options), dispose);
+  assert.equal(registerManagementRpc(ctx, '/slack', handler, options), dispose);
   return route;
 }
 
 function request({ envelope, body, method = 'POST', headers, signal } = {}) {
-  return new Request('http://dsh.internal/api/dsh-im/feishu', {
+  return new Request('http://dsh.internal/api/dsh-im/slack', {
     method,
     headers: { host: 'localhost:3080', 'content-type': 'application/json', ...headers },
     ...(method === 'POST' ? { body: body ?? JSON.stringify(envelope ?? {
-      type: 'client-request', rpcId: 'correlation-1', method: 'dsh-im/feishu',
+      type: 'client-request', rpcId: 'correlation-1', method: 'dsh-im/slack',
       payload: { method: 'connection.status', payload: {} },
     }) } : {}),
     signal,
@@ -34,12 +34,12 @@ test('management RPC carries business methods and null payloads without changing
     calls.push({ method, payload, aborted: signal.aborted });
     return { ok: true, value: { received: payload } };
   });
-  assert.equal(route.path, '/api/dsh-im/feishu');
+  assert.equal(route.path, '/api/dsh-im/slack');
   assert.deepEqual(route.methods, ['POST']);
   assert.equal(route.requestBody, 'buffered');
   const connection = { rpc: { async call(channel, endpoint, payload, signal) {
     assert.equal(channel, '/api');
-    assert.equal(endpoint, 'dsh-im/feishu');
+    assert.equal(endpoint, 'dsh-im/slack');
     assert.equal(signal, abort.signal);
     const response = await route.fetch(request({ envelope: {
       type: 'client-request', rpcId: 'correlation-1', method: endpoint, payload,
@@ -49,7 +49,7 @@ test('management RPC carries business methods and null payloads without changing
     assert.equal(full.rpcId, 'correlation-1');
     return full.result;
   } } };
-  const result = await callManagementRpc(connection, '/feishu', 'connection.status', null, abort.signal);
+  const result = await callManagementRpc(connection, '/slack', 'connection.status', null, abort.signal);
   assert.deepEqual(result, { ok: true, value: { received: null } });
   assert.deepEqual(calls, [{ method: 'connection.status', payload: null, aborted: false }]);
 });
@@ -65,7 +65,7 @@ test('business failures retain their code and gain the details required by Conne
 test('invalid envelopes never reach a business handler', async () => {
   let calls = 0;
   const route = fixture(async () => { calls += 1; return { ok: true, value: {} }; });
-  const valid = { type: 'client-request', rpcId: 'one', method: 'dsh-im/feishu', payload: { method: 'bot.delete', payload: {} } };
+  const valid = { type: 'client-request', rpcId: 'one', method: 'dsh-im/slack', payload: { method: 'bot.delete', payload: {} } };
   for (const envelope of [
     [], 'invalid', {},
     { ...valid, type: 'server-response' }, { ...valid, rpcId: 1 },
@@ -127,7 +127,7 @@ test('cancellation reaches a running handler and failed calls are never retried'
   assert.equal((await (await pending).json()).result.error.code, 'cancelled');
   assert.equal(calls, 1);
   let attempts = 0;
-  await assert.rejects(callManagementRpc({ rpc: { async call() { attempts += 1; throw new Error('HTTP 500'); } } }, '/feishu', 'bot.delete', {}), error => error.code === 'management-unreachable' && error.details.stage === 'management.request');
+  await assert.rejects(callManagementRpc({ rpc: { async call() { attempts += 1; throw new Error('HTTP 500'); } } }, '/slack', 'bot.delete', {}), error => error.code === 'management-unreachable' && error.details.stage === 'management.request');
   assert.equal(attempts, 1);
 });
 
@@ -195,9 +195,9 @@ test('management failures distinguish HTTP status without exposing the transport
     for (const structured of [false, true]) {
       let attempts = 0;
       const cause = structured ? Object.assign(new Error('token=private-secret'), { status })
-        : new Error(`transport failure for /api/dsh-im/feishu: HTTP ${status}`);
+        : new Error(`transport failure for /api/dsh-im/slack: HTTP ${status}`);
       const connection = { rpc: { async call() { attempts += 1; throw cause; } } };
-      await assert.rejects(callManagementRpc(connection, '/feishu', 'bot.delete', {}), error => {
+      await assert.rejects(callManagementRpc(connection, '/slack', 'bot.delete', {}), error => {
         assert.equal(error.code, 'management-unreachable');
         assert.equal(error.cause, cause);
         assert.equal(error.details.httpStatus, status);
@@ -218,7 +218,7 @@ test('management failures distinguish HTTP status without exposing the transport
 });
 
 test('only the exact current RPC transport message supplies a missing HTTP status', async () => {
-  const prefix = 'transport failure for /api/dsh-im/feishu: HTTP ';
+  const prefix = 'transport failure for /api/dsh-im/slack: HTTP ';
   for (const cause of [
     new Error('HTTP 403'), new Error('403'), new Error('fetch failed'),
     new Error('transport failure for /api/dsh-im/qq: HTTP 403'),
@@ -228,7 +228,7 @@ test('only the exact current RPC transport message supplies a missing HTTP statu
     Object.assign(new Error('unknown'), { status: 403.5 }),
     Object.assign(new Error('unknown'), { status: 600 }),
   ]) {
-    await assert.rejects(callManagementRpc({ rpc: { call: async () => { throw cause; } } }, '/feishu', 'bot.delete', {}), error => {
+    await assert.rejects(callManagementRpc({ rpc: { call: async () => { throw cause; } } }, '/slack', 'bot.delete', {}), error => {
       assert.equal(error.details.httpStatus, undefined);
       assert.doesNotMatch(error.message, /重新登录|HTTP 403|private-secret/);
       return true;
@@ -236,7 +236,7 @@ test('only the exact current RPC transport message supplies a missing HTTP statu
   }
   for (const [status, expected] of [[401, 401], ['401', 403], [600, 403]]) {
     const cause = Object.assign(new Error(`${prefix}403`), { status });
-    await assert.rejects(callManagementRpc({ rpc: { call: async () => { throw cause; } } }, '/feishu', 'bot.delete', {}),
+    await assert.rejects(callManagementRpc({ rpc: { call: async () => { throw cause; } } }, '/slack', 'bot.delete', {}),
       error => error.details.httpStatus === expected);
   }
 });
@@ -260,9 +260,9 @@ test('management registration reads the fetch getter once and preserves its rece
     if (reads > 1) throw new Error('getter resolved twice');
     return registry;
   } } };
-  assert.equal(registerManagementRpc(ctx, '/feishu', async () => ({})), dispose);
+  assert.equal(registerManagementRpc(ctx, '/slack', async () => ({})), dispose);
   assert.equal(reads, 1);
-  assert.equal(registered.path, '/api/dsh-im/feishu');
+  assert.equal(registered.path, '/api/dsh-im/slack');
 });
 
 test('management registration falls back to a resolved service when the proxy is unavailable', () => {
@@ -274,6 +274,6 @@ test('management registration falls back to a resolved service when the proxy is
       return { fetch: { register() { registered = true; } } };
     },
   };
-  registerManagementRpc(ctx, '/feishu', async () => ({}));
+  registerManagementRpc(ctx, '/slack', async () => ({}));
   assert.equal(registered, true);
 });

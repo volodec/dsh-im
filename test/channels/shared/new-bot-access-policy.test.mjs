@@ -9,7 +9,7 @@ import { deriveTelegramBotIdentity, TelegramConfigStore } from '../../../src/cha
 import { createAccessPolicy, createAccessPolicyScope } from '../../../src/channels/shared/access-policy.mjs';
 import { evaluateInboundAccess } from '../../../src/channels/shared/inbound-access.mjs';
 
-for (const channel of ['feishu', 'qq', 'telegram']) {
+for (const channel of ['discord', 'telegram']) {
   test(`${channel} enforces new-bot defaults while preserving saved policies and legacy migration`, async (t) => {
     const dataDir = await mkdtemp(join(tmpdir(), `dsh-new-access-${channel}-`));
     t.after(() => rm(dataDir, { recursive: true, force: true }));
@@ -36,6 +36,7 @@ for (const channel of ['feishu', 'qq', 'telegram']) {
       id, botId: id, appId: `app_${id}`, secretRef: `secret_${id}`,
       ownerOpenIds: [owner], ownerUserOpenid: owner,
       ...(channel === 'telegram' ? { allowedUsers: owner === '*' ? [] : [owner] } : {}),
+      ...(channel === 'discord' ? { ownerUserId: owner } : {}),
     });
     const bots = ['legacy', 'saved', 'damaged', 'chat_only'].map((id) => bot(id));
     let recoveryPolicy;
@@ -70,8 +71,7 @@ for (const channel of ['feishu', 'qq', 'telegram']) {
       credentials: {}, typertGateway: { invoke() {}, stream() {} },
       logger: () => ({ error() {}, warn() {}, info() {}, debug() {} }),
     }, { dataDir, workspace: dataDir }, {
-      ConfigStore, StateStore, HarnessClient: Harness, Controller, Runtime, FeishuRuntime: Runtime,
-      qrAuth: {}, lark: {}, proxyEnv: {},
+      ConfigStore, StateStore, HarnessClient: Harness, Controller, Runtime,
       createConnectionSupervisor: () => ({
         ready: Promise.resolve(), start() { return this; }, async close() {},
       }),

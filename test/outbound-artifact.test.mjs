@@ -468,7 +468,7 @@ test('Host installer exposes the tool but only guides the current owned IM Turn'
   const close = registry.openConsumer(session.id, 'plain-rpc-id');
   observe('turn/start', { turn: 1 });
   assert.equal(context.text(assembly), '', 'a queued consumer does not own the current Turn');
-  observe('user/message', { source: { rpcId: 'weixin-unregistered' } });
+  observe('user/message', { source: { rpcId: 'slack-unregistered' } });
   assert.equal(context.text(assembly), '', 'a channel-looking prefix grants no ownership');
   observe('user/message', { source: { rpcId: 'plain-rpc-id' } });
   assert.match(context.text(assembly), /Existing files can be sent directly/);
@@ -530,7 +530,7 @@ test('file return rejects a bare session without snapshot or observed turn activ
   );
 });
 
-for (const rpcId of ['bare-web-uuid', 'weixin-unregistered']) {
+for (const rpcId of ['bare-web-uuid', 'slack-unregistered']) {
   test(`file return rejects an unowned Turn even with rpcId ${rpcId}`, async (t) => {
     const fx = await fixture(t, { consumer: false });
     fx.agent.session.events[1].data.source.rpcId = rpcId;

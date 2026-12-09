@@ -47,8 +47,6 @@ export const CONFIG_ISSUE_LABELS = Object.freeze({
   'invalid-identifier': '标识符格式不符合要求。',
   'identity-mismatch': '标识符与 accountId 派生结果不一致。',
   'duplicate-identity': '账号标识重复。',
-  'invalid-api-url': '微信服务地址不是有效 URL。',
-  'untrusted-api-url': '微信服务地址必须使用受信任的 HTTPS 域名和端口。',
   'invalid-workspace-path': '工作区路径必须是当前操作系统的绝对路径。',
   'invalid-agent-preset': 'Agent Preset 标识无效。',
   'invalid-model-selection': '模型设置须包含有效的 provider、model 和可选 reasoningEffort。',
@@ -114,10 +112,10 @@ export function normalizeDiagnosticDetails(value) {
   if (Number.isSafeInteger(value.attempts) && value.attempts >= 0) result.attempts = value.attempts;
   for (const field of ['nodeVersion', 'dshVersion']) if (typeof value[field] === 'string' && /^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$/.test(value[field]) && value[field].length < 80) result[field] = value[field];
   if (['darwin', 'linux', 'win32', 'freebsd'].includes(value.platform)) result.platform = value.platform;
-  if (['ilinkai.weixin.qq.com', 'oapi.dingtalk.com', 'api.dingtalk.com', 'api.telegram.org', 'discord.com', 'slack.com', 'open.feishu.cn', 'qyapi.weixin.qq.com'].includes(value.host)) result.host = value.host;
+  if (['api.telegram.org', 'discord.com', 'slack.com'].includes(value.host)) result.host = value.host;
   if (value.dependencies && typeof value.dependencies === 'object') {
     const dependencies = {};
-    for (const name of ['dingtalkStream', 'axios', 'httpsProxyAgent', 'agentBase', 'qrcode', 'pngjs', 'zlib']) {
+    for (const name of ['axios', 'httpsProxyAgent', 'agentBase', 'qrcode', 'pngjs', 'zlib']) {
       const version = value.dependencies[name];
       if (typeof version === 'string' && /^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$/.test(version) && version.length <= 80) dependencies[name] = version;
     }
@@ -128,7 +126,7 @@ export function normalizeDiagnosticDetails(value) {
   if (CONFIG_FILES.has(value.file)) result.file = value.file;
   if (typeof value.field === 'string' && CONFIG_FIELD.test(value.field)) result.field = value.field;
   if (typeof value.issue === 'string' && Object.hasOwn(CONFIG_ISSUE_LABELS, value.issue)) result.issue = value.issue;
-  if (/^(?:(?:WX|DT|IM)-CONN|MF)-[A-F0-9]{8}$/.test(value.referenceId ?? '')) result.referenceId = value.referenceId;
+  if (/^(?:IM-CONN|MF)-[A-F0-9]{8}$/.test(value.referenceId ?? '')) result.referenceId = value.referenceId;
   if (typeof value.occurredAt === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value.occurredAt)
     && Number.isFinite(Date.parse(value.occurredAt))) result.occurredAt = value.occurredAt;
   if (Number.isInteger(value.httpStatus) && value.httpStatus >= 100 && value.httpStatus <= 599) result.httpStatus = value.httpStatus;
@@ -151,7 +149,7 @@ export function normalizeDiagnosticDetails(value) {
   return result;
 }
 
-export const DIAGNOSTIC_CHANNELS = Object.freeze(['weixin', 'feishu', 'dingtalk', 'wecom', 'qq', 'slack', 'telegram', 'discord', 'whatsapp', 'wecom-app', 'imessage', 'email', 'office']);
+export const DIAGNOSTIC_CHANNELS = Object.freeze(['slack', 'telegram', 'discord', 'whatsapp', 'imessage', 'email', 'office']);
 
 export function diagnosticFields(value) {
   if (!value?.details) return {};

@@ -244,7 +244,7 @@ export function chunkMarkdownParts(text, limit = DEFAULT_CHUNK_LIMIT) {
   if (value.length <= bound) return value ? [{ markdown: value, plain: value }] : [];
 
   // Once splitting is required, normalize line endings so a chunk never ends
-  // with a dangling CR whose paired LF moved to the next QQ message.
+  // with a dangling CR whose paired LF moved to the next message.
   const lines = value.replace(/\r\n?/g, '\n').split('\n');
   const chunks = [];
   let current = null;

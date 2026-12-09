@@ -106,9 +106,9 @@ test('menu filters unsupported, disabled and hidden commands and aliases in stab
       { name: 'alias' },
       { name: 'hidden_alias', menuVisible: false },
       { name: 'disabled_alias', enabled: false },
-      { name: 'feishu_alias', channels: ['feishu'] },
+      { name: 'slack_alias', channels: ['slack'] },
     ] }),
-    entry('repair', { channels: ['feishu'] }),
+    entry('repair', { channels: ['slack'] }),
     entry('hidden', { menuVisible: false, aliases: [{ name: 'hidden_child' }] }),
     entry('disabled', { enabled: false }),
     entry('private', { privateOnly: true }),
@@ -117,7 +117,7 @@ test('menu filters unsupported, disabled and hidden commands and aliases in stab
     ['visible', 'alias', 'private']);
   assert.deepEqual(commandHelpLines('telegram', catalog),
     ['/visible  Fixture usage', '/hidden  Fixture usage', '/private  Fixture usage']);
-  assert.deepEqual(commandHelpLines('feishu', catalog), ['/repair  Fixture usage']);
+  assert.deepEqual(commandHelpLines('slack', catalog), ['/repair  Fixture usage']);
 });
 
 test('real catalog presents only primary names and keeps every alias in help', () => {

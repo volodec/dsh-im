@@ -27,7 +27,7 @@ const streamFailure = classifyMessageFailure(
 test('a failed turn is written with the reference id the user quotes back', async () => {
   await withHome(async (dshHome) => {
     assert.equal(appendFailureLog(streamFailure, {
-      channel: 'feishu',
+      channel: 'telegram',
       dshHome,
       details: { providerCode: 'STREAM_CLOSED', stage: 'model.stream' },
     }), true);
@@ -37,14 +37,14 @@ test('a failed turn is written with the reference id the user quotes back', asyn
     const record = JSON.parse(lines[0]);
     assert.equal(record.referenceId, 'MF-12D8DE32');
     assert.equal(record.code, 'MODEL_STREAM');
-    assert.equal(record.channel, 'feishu');
+    assert.equal(record.channel, 'telegram');
     assert.equal(record.details.providerCode, 'STREAM_CLOSED');
   });
 });
 
 test('one failure per line keeps the log greppable by id', async () => {
   await withHome(async (dshHome) => {
-    appendFailureLog(streamFailure, { channel: 'feishu', dshHome });
+    appendFailureLog(streamFailure, { channel: 'telegram', dshHome });
     appendFailureLog({ ...streamFailure, referenceId: 'MF-AAAAAAAA' }, { channel: 'telegram', dshHome });
     const lines = (await readFile(failureLogPath({ dshHome }), 'utf8')).trim().split('\n');
     assert.equal(lines.length, 2);

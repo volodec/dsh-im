@@ -9,15 +9,13 @@ import {
 } from '../src/channels/shared/harness-client.mjs';
 import { createHarnessCommandExecutor } from '../plugin-src/host/harness-command-executor.mjs';
 
+// Channels that assemble their own production controller (the token channels
+// delegate to the shared assembly checked here as well).
 const PRODUCTION_FILES = [
-  'plugin-src/host/channels/feishu/production.mjs',
-  'plugin-src/host/channels/weixin/production.mjs',
-  'plugin-src/host/channels/dingtalk/production.mjs',
-  'plugin-src/host/channels/wecom/production.mjs',
-  'plugin-src/host/channels/qq/production.mjs',
   'plugin-src/host/channels/slack/production.mjs',
-  'plugin-src/host/channels/shared/production.mjs',
   'plugin-src/host/channels/whatsapp/production.mjs',
+  'plugin-src/host/channels/matrix/production.mjs',
+  'plugin-src/host/channels/shared/production.mjs',
 ];
 
 function state(sessionId = 'session-one') {
@@ -293,16 +291,24 @@ test('Host command executor honours cancellation before retrying the legacy endp
   assert.equal(attempts, 1);
 });
 
-test('all nine production channels receive the Host command executor', async () => {
+test('production channels receive the Host command executor', async () => {
   for (const path of PRODUCTION_FILES) {
     const source = await readFile(new URL(`../${path}`, import.meta.url), 'utf8');
     assert.match(source, /createHarnessCommandExecutor\(ctx, internals\.commandExecutor\)/, path);
     assert.match(source, /commandExecutor \? \{ commandExecutor \} : \{\}/, path);
   }
 
+  // The token channels delegate to the shared assembly, which wires the executor.
+  for (const channel of ['telegram', 'discord', 'imessage', 'email']) {
+    const source = await readFile(
+      new URL(`../plugin-src/host/channels/${channel}/production.mjs`, import.meta.url),
+      'utf8',
+    );
+    assert.match(source, /createTokenProductionController\(ctx, config, internals,/, channel);
+  }
+
   for (const channel of [
-    'feishu', 'weixin', 'dingtalk', 'wecom', 'qq',
-    'slack', 'telegram', 'discord', 'whatsapp',
+    'slack', 'telegram', 'discord', 'whatsapp', 'imessage', 'email', 'matrix',
   ]) {
     const source = await readFile(
       new URL(`../plugin-src/host/channels/${channel}/index.mjs`, import.meta.url),
@@ -312,7 +318,7 @@ test('all nine production channels receive the Host command executor', async () 
   }
 });
 
-test('all nine production channels use channel presets only as bot creation defaults', async () => {
+test('production channels use channel presets only as bot creation defaults', async () => {
   for (const path of PRODUCTION_FILES) {
     const source = await readFile(new URL(`../${path}`, import.meta.url), 'utf8');
     assert.doesNotMatch(source, /\bagentPreset:\s*config\.agentPreset/, path);
@@ -343,7 +349,7 @@ test('all nine production channels use channel presets only as bot creation defa
     );
   }
 
-  for (const channel of ['telegram', 'discord']) {
+  for (const channel of ['telegram', 'discord', 'imessage', 'email']) {
     const source = await readFile(
       new URL(`../plugin-src/host/channels/${channel}/production.mjs`, import.meta.url),
       'utf8',

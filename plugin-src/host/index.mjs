@@ -1,14 +1,8 @@
 import { installGroupHistoryTools } from '../../src/channels/shared/group-history-access.mjs';
-import { apply as applyDingtalk } from './channels/dingtalk/index.mjs';
 import { apply as applyDiscord } from './channels/discord/index.mjs';
 import { apply as applyOffice } from './channels/office/index.mjs';
-import { apply as applyFeishu } from './channels/feishu/index.mjs';
-import { apply as applyQq } from './channels/qq/index.mjs';
 import { apply as applySlack } from './channels/slack/index.mjs';
 import { apply as applyTelegram } from './channels/telegram/index.mjs';
-import { apply as applyWecom } from './channels/wecom/index.mjs';
-import { apply as applyWecomApp } from './channels/wecom-app/index.mjs';
-import { apply as applyWeixin } from './channels/weixin/index.mjs';
 import { apply as applyWhatsapp } from './channels/whatsapp/index.mjs';
 import { apply as applyIMessage } from './channels/imessage/index.mjs';
 import { apply as applyEmail } from './channels/email/index.mjs';
@@ -65,12 +59,6 @@ export function createImHostPlugin(internals = {}) {
   const startSessionSync = internals.installSessionSyncCoordinator
     ?? installSessionSyncCoordinator;
   const makeDeliveryService = internals.createDeliveryService ?? createDeliveryService;
-  const startFeishu = internals.applyFeishu ?? applyFeishu;
-  const startWeixin = internals.applyWeixin ?? applyWeixin;
-  const startDingtalk = internals.applyDingtalk ?? applyDingtalk;
-  const startWecom = internals.applyWecom ?? applyWecom;
-  const startWecomApp = internals.applyWecomApp ?? applyWecomApp;
-  const startQq = internals.applyQq ?? applyQq;
   const startSlack = internals.applySlack ?? applySlack;
   const startTelegram = internals.applyTelegram ?? applyTelegram;
   const startDiscord = internals.applyDiscord ?? applyDiscord;
@@ -80,12 +68,6 @@ export function createImHostPlugin(internals = {}) {
   const startEmail = internals.applyEmail ?? applyEmail;
   const startMatrix = internals.applyMatrix ?? applyMatrix;
   const allChannels = [
-    ['feishu', startFeishu],
-    ['weixin', startWeixin],
-    ['dingtalk', startDingtalk],
-    ['wecom', startWecom],
-    ['wecomApp', startWecomApp],
-    ['qq', startQq],
     ['slack', startSlack],
     ['telegram', startTelegram],
     ['discord', startDiscord],
@@ -112,12 +94,12 @@ export function createImHostPlugin(internals = {}) {
         .filter((channel) => channel !== 'office'
           && config[channel]?.harnessBaseUrl !== undefined);
       const deliveryService = makeDeliveryService({
-        unavailableSessionSyncChannels: unavailableSessionSyncChannels.map((channel) => channel === 'wecomApp' ? 'wecom-app' : channel),
+        unavailableSessionSyncChannels,
         dsBot: createDsBotClient(ctx),
       });
       // The delivery switches are the master for everything that follows a Session
       // through its targets: with both off, `listSessionSyncTargets` answers empty,
-      // so neither the coordinator nor a channel's own mirror (Feishu card) sends.
+      // so neither the coordinator nor a channel's own mirror sends.
       // A settings read failure must not disable delivery, so it falls through.
       if (typeof deliveryService.listSessionSyncTargets === 'function') {
         const rawListSessionSyncTargets = deliveryService.listSessionSyncTargets.bind(deliveryService);
@@ -148,7 +130,6 @@ export function createImHostPlugin(internals = {}) {
       if (typeof ctx?.provide === 'function') {
         ctx.provide('dshIm', Object.freeze({
           contractVersion: 1,
-          receiptVersion: 1,
           inboundVersion: 1,
           consumeInbound: (botId, options) => deliveryService.consumeInbound(botId, options),
           historyChecked: (botId, route, query, options) => deliveryService.historyChecked(botId, route, query, options),

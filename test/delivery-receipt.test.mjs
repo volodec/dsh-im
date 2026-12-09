@@ -40,16 +40,16 @@ test('text DeliveryBlocks preserve explicit format and legacy strings default to
 test('DeliveryReceipt validates and freezes the shared versioned contract', () => {
   const receipt = createDeliveryReceipt({
     deliveryId: 'delivery-1',
-    presentation: 'feishu-file',
-    providerMessageIds: ['om-file', 'om-file'],
+    presentation: 'telegram-file',
+    providerMessageIds: ['msg-file', 'msg-file'],
     artifacts: [{ artifactId: 'artifact-1', outcome: 'sent' }],
   });
 
   assert.deepEqual(receipt, {
     schemaVersion: 1,
     deliveryId: 'delivery-1',
-    presentation: 'feishu-file',
-    providerMessageIds: ['om-file'],
+    presentation: 'telegram-file',
+    providerMessageIds: ['msg-file'],
     artifacts: [{ artifactId: 'artifact-1', outcome: 'sent' }],
   });
   assert.equal(Object.isFrozen(receipt), true);
@@ -58,7 +58,7 @@ test('DeliveryReceipt validates and freezes the shared versioned contract', () =
   assert.throws(
     () => createDeliveryReceipt({
       deliveryId: 'delivery-invalid',
-      presentation: 'feishu-file',
+      presentation: 'telegram-file',
       artifacts: [{ artifactId: 'artifact-1', outcome: 'maybe' }],
     }),
     /artifact outcome/,
@@ -88,7 +88,7 @@ test('provider message ids are collected only from explicit message-id fields', 
   assert.deepEqual(providerMessageIdsFor({ message_id: 42 }), ['42']);
   assert.deepEqual(providerMessageIdsFor({ key: { id: 'wamid-one' } }), ['wamid-one']);
   assert.deepEqual(providerMessageIdsFor({ ts: '123.456' }), ['123.456']);
-  assert.deepEqual(providerMessageIdsFor({ body: { msgid: 'wecom-one' } }), ['wecom-one']);
+  assert.deepEqual(providerMessageIdsFor({ body: { msgid: 'whatsapp-one' } }), ['whatsapp-one']);
   assert.deepEqual(providerMessageIdsFor({
     providerMessageIds: ['first', 'second', 'first', '', null],
   }), ['first', 'second']);
@@ -99,31 +99,31 @@ test('provider message ids are collected only from explicit message-id fields', 
 test('text and multiple artifact attempts merge into one authoritative receipt', () => {
   const text = createDeliveryReceipt({
     deliveryId: 'turn-message',
-    presentation: 'feishu-cardkit',
-    providerMessageIds: ['om-card'],
+    presentation: 'telegram-cardkit',
+    providerMessageIds: ['msg-card'],
   });
   const sent = createDeliveryReceipt({
     deliveryId: 'file-1',
-    presentation: 'feishu-file',
-    providerMessageIds: ['om-file'],
+    presentation: 'telegram-file',
+    providerMessageIds: ['msg-file'],
     artifacts: [{ artifactId: 'artifact-1', outcome: 'sent' }],
   });
   const failed = createArtifactFailureReceipt({
     artifactId: 'artifact-2',
     deliveryId: 'file-2',
     error: { code: 'artifact-rate-limited' },
-    providerMessageIds: ['om-notice'],
+    providerMessageIds: ['msg-notice'],
   });
 
   assert.deepEqual(mergeDeliveryReceipts({
     deliveryId: 'turn-message',
-    presentation: 'feishu-text-and-files',
+    presentation: 'telegram-text-and-files',
     receipts: [text, sent, failed],
   }), {
     schemaVersion: 1,
     deliveryId: 'turn-message',
-    presentation: 'feishu-text-and-files',
-    providerMessageIds: ['om-card', 'om-file', 'om-notice'],
+    presentation: 'telegram-text-and-files',
+    providerMessageIds: ['msg-card', 'msg-file', 'msg-notice'],
     artifacts: [
       { artifactId: 'artifact-1', outcome: 'sent' },
       { artifactId: 'artifact-2', outcome: 'failed', reason: 'artifact-rate-limited' },

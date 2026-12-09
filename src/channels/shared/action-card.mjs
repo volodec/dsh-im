@@ -6,7 +6,7 @@ import { t } from './i18n.mjs';
  * Shared foundation for interactive cards that carry a one-shot button press.
  *
  * Every carded channel needs the same four things, and four independent
- * implementations already existed (Feishu card keys, QQ opaque tokens, DingTalk
+ * implementations already existed (native card keys, opaque tokens, card
  * revisions, Telegram question nonces). This module provides them once:
  *
  * - a versioned, bounded callback namespace (`<prefix>|<nonce>|<action>`) so a

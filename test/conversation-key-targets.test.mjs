@@ -71,10 +71,15 @@ test('group, thread, and channel routes resolve beyond private chat', () => {
     resolveConversationKey('discord', { 'group:123456789012345678': 'session-channel' }, discordChannel),
     'group:123456789012345678',
   );
-  const feishuGroup = { kind: 'group', route: { chatId: 'oc_group' } };
+  const whatsappGroup = { kind: 'group', route: { jid: '120363000000000000@g.us' } };
   assert.equal(
-    resolveConversationKey('feishu', { 'group:oc_group': 'session-group' }, feishuGroup),
-    'group:oc_group',
+    resolveConversationKey('whatsapp', { 'group:120363000000000000@g.us': 'session-group' }, whatsappGroup),
+    'group:120363000000000000@g.us',
+  );
+  const matrixRoom = { kind: 'room', route: { roomId: '!room:example.org' } };
+  assert.equal(
+    resolveConversationKey('matrix', { 'room:!room:example.org': 'session-room' }, matrixRoom),
+    'room:!room:example.org',
   );
 });
 

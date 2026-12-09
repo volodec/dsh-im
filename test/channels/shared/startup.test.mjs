@@ -12,17 +12,13 @@ import { publicChannelInitializing, publicChannelStartupError } from '../../../p
 import { getImHostLanguage, setImHostLanguage } from '../../../src/channels/shared/i18n.mjs';
 
 const channels = await Promise.all([
-  ['feishu', 'PluginConfigStore', 'plugin-config-store'],
-  ['weixin', 'WeixinConfigStore'], ['dingtalk', 'DingtalkConfigStore'],
-  ['wecom', 'WecomConfigStore'], ['wecom-app', 'WecomAppConfigStore'],
-  ['qq', 'QqConfigStore'], ['slack', 'SlackConfigStore'],
+  ['slack', 'SlackConfigStore'],
   ['telegram', 'TelegramConfigStore'], ['discord', 'DiscordConfigStore'],
   ['whatsapp', 'WhatsappConfigStore'],
   ['matrix', 'MatrixConfigStore', 'matrix-config-store'],
   ['email', 'EmailConfigStore'], ['office', 'OfficeConfigStore'],
 ].map(async ([id, storeName, storeFile = 'config-store']) => ({
   id,
-  key: id === 'wecom-app' ? 'wecomApp' : id,
   apply: (await import(`../../../plugin-src/host/channels/${id}/index.mjs`)).apply,
   Store: (await import(`../../../src/channels/${id}/${storeFile}.mjs`))[storeName],
   api: await import(`../../../plugin-src/client/channels/${id}/api.js`),
@@ -130,26 +126,17 @@ for (const { id, apply, Store, api } of channels) {
       const result = await f.call(id);
       assert.equal(result.ok, false);
       assert.equal(result.error.code, `${id}-startup-config-invalid`);
-      if (id === 'weixin') {
-        assert.equal(result.error.details.stage, 'startup.load');
-        assert.match(result.error.details.referenceId, /^WX-CONN-[A-F0-9]{8}$/);
-        assert.equal(result.error.details.file, filename === 'configPath' ? 'config.json' : 'workspaces.json');
-        assert.equal(result.error.details.resource, filename === 'configPath' ? 'account-config' : 'workspace-config');
-        assert.equal(result.error.details.reason, label === 'malformed JSON' ? 'invalid-json' : 'invalid-config');
-        if (label !== 'malformed JSON') {
-          assert.equal(result.error.details.field, 'version');
-          assert.equal(result.error.details.issue, 'unsupported-version');
-        }
-      } else { assert.equal(result.error.details.stage, 'startup.load'); assert.match(result.error.details.referenceId, /^IM-CONN-[A-F0-9]{8}$/); assert.equal(result.error.details.operation, 'startup'); }
+      assert.equal(result.error.details.stage, 'startup.load');
+      assert.match(result.error.details.referenceId, /^IM-CONN-[A-F0-9]{8}$/);
+      assert.equal(result.error.details.operation, 'startup');
       assert.doesNotMatch(JSON.stringify(result), /private-secret-value/);
       assert.equal(await readFile(config[filename], 'utf8'), contents);
       assert.throws(() => (api.unwrapRpcResult ?? api.unwrapOfficeRpc)(result), error => {
         assert.equal(error.code, result.error.code);
         const message = api.presentError ? api.presentError(error).message : error.message;
-        assert.match(message, id === 'weixin' && filename === 'workspacesPath' ? /workspaces\.json/ : /config\.json/);
+        assert.match(message, /config\.json/);
         assert.match(message, /重启 DSH/);
-        if (id === 'weixin') assert.ok(message.includes(result.error.details.file));
-        else if (id === 'office') assert.doesNotMatch(message, /workspaces\.json/);
+        if (id === 'office') assert.doesNotMatch(message, /workspaces\.json/);
         else assert.match(message, /workspaces\.json/);
         return true;
       });
@@ -188,15 +175,15 @@ for (const { id, apply, Store, api } of channels) {
   });
 }
 
-test('the composed host serves other real channels while Feishu is loading and after it fails', async t => {
+test('the composed host serves other real channels while Slack is loading and after it fails', async t => {
   const f = await fixture(t);
   const gate = Promise.withResolvers();
   const loaded = new Set();
   const allLoaded = Promise.withResolvers();
-  const config = Object.fromEntries(channels.map(({ id, key, Store }) => {
+  const config = Object.fromEntries(channels.map(({ id, Store }) => {
     class ConfigStore extends Store {
       async load() {
-        if (id === 'feishu') {
+        if (id === 'slack') {
           await gate.promise;
           throw new SyntaxError('private-secret');
         }
@@ -206,7 +193,7 @@ test('the composed host serves other real channels while Feishu is loading and a
         return this;
       }
     }
-    return [key, f.config(id, { internals: { ConfigStore } })];
+    return [id, f.config(id, { internals: { ConfigStore } })];
   }));
   const internals = Object.fromEntries([
     'installUpdateRpc', 'installInboundTtlRpc', 'installDeliverySyncRpc', 'installDeliveryRpc', 'installDeliveryHttp',
@@ -214,12 +201,12 @@ test('the composed host serves other real channels while Feishu is loading and a
   ].map(name => [name, () => {}]));
   const fiber = f.start(createImHostPlugin(internals).apply, config);
   try {
-    // Allow Cordis to enter its activation callback; Feishu stays gated.
+    // Allow Cordis to enter its activation callback; Slack stays gated.
     await new Promise(setImmediate);
     assert.equal(f.routes.size, channels.length + 2);
     assert.equal(f.routes.has('/dsh-im-sidebar'), true);
     await allLoaded.promise;
-    assert.equal((await f.call('feishu')).error.code, 'feishu-initializing');
+    assert.equal((await f.call('slack')).error.code, 'slack-initializing');
     // Let the other channels finish their local workspace reconciliation.
     for (let attempt = 0; attempt < 100; attempt += 1) {
       if ((await f.call('telegram')).ok) break;
@@ -228,8 +215,8 @@ test('the composed host serves other real channels while Feishu is loading and a
     assert.equal((await f.call('telegram')).ok, true);
     gate.resolve();
     await fiber.await();
-    assert.equal((await f.call('feishu')).error.code, 'feishu-startup-config-invalid');
-    for (const { id } of channels.filter(c => c.id !== 'feishu')) assert.equal((await f.call(id)).ok, true, id);
+    assert.equal((await f.call('slack')).error.code, 'slack-startup-config-invalid');
+    for (const { id } of channels.filter(c => c.id !== 'slack')) assert.equal((await f.call(id)).ok, true, id);
     await fiber.dispose();
     assert.equal(f.routes.size, 0);
   } finally {

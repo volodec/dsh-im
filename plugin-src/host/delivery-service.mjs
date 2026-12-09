@@ -47,12 +47,8 @@ const DELIVERY_ERROR_CODES = new Set([
   'consumer-conflict',
   'ingress-not-accepted',
   'invalid-inbound',
-  'stale-route',
   'reply-result-unknown',
-  'history-permission-denied',
   'history-unavailable',
-  'thread-unavailable',
-  'untrusted-source',
 ]);
 
 const SESSION_SYNC_METHODS = Object.freeze([
@@ -701,10 +697,10 @@ export class DeliveryService {
     catch (error) { throw publicOperationError(error); }
   }
 
-  async sendChecked(botId, targetId, text, { expectedFingerprint, expectedTargetDigest, signal, format = 'plain', receipt = false } = {}) {
+  async sendChecked(botId, targetId, text, { expectedFingerprint, expectedTargetDigest, signal, format = 'plain' } = {}) {
     const id = botIdOf(botId);
     const key = targetIdOf(targetId);
-    if (typeof text !== 'string' || !text.trim() || !['plain', 'markdown'].includes(format) || typeof receipt !== 'boolean'
+    if (typeof text !== 'string' || !text.trim() || !['plain', 'markdown'].includes(format)
       || !/^[a-f0-9]{64}$/.test(expectedFingerprint ?? '') || !/^[a-f0-9]{64}$/.test(expectedTargetDigest ?? '')) {
       throw deliveryError('bad-request');
     }
@@ -728,22 +724,14 @@ export class DeliveryService {
         throw deliveryError('capability-unavailable');
       }
       if (account.account?.fingerprint !== expectedFingerprint) throw deliveryError('account-changed');
-      if (receipt && (!account.capabilities?.includes('proactive-receipt-checked') || target.kind !== 'group'))
-        throw deliveryError('capability-unavailable');
       const beforeSend = () => {
         cancellation(signal);
         this.#assertRegistered(registration);
       };
       beforeSend();
-      const result = await adapter.sendText(id, target, text, { signal, expectedFingerprint, beforeSend,
-        ...(receipt ? { receipt: true } : {}),
+      await adapter.sendText(id, target, text, { signal, expectedFingerprint, beforeSend,
         ...(format === 'markdown' ? { format } : {}) });
-      if (!receipt) return { sent: true };
-      if (result?.sent !== true || result.receipt?.version !== 1
-        || typeof result.receipt.messageId !== 'string' || !result.receipt.messageId || result.receipt.messageId.length > 512
-        || result.receipt.conversationId !== target.route.chatId)
-        throw deliveryError('send-result-unknown');
-      return { sent: true, receipt: { version: 1, messageId: result.receipt.messageId, conversationId: result.receipt.conversationId } };
+      return { sent: true };
     } catch (error) { throw publicOperationError(error); }
   }
 

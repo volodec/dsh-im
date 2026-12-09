@@ -30,15 +30,16 @@ import {
   askInWorkspaceSession,
   WORKSPACE_SESSION_STALE,
 } from '../src/channels/shared/workspace-session.mjs';
-import { HarnessClient as WeixinHarnessClient } from '../src/channels/weixin/harness-client.mjs';
-import { HarnessClient as FeishuHarnessClient } from '../src/channels/feishu/harness-client.mjs';
-import { HarnessClient as DingtalkHarnessClient } from '../src/channels/dingtalk/harness-client.mjs';
+import { TelegramHarnessClient } from '../src/channels/telegram/harness-client.mjs';
+import { SlackHarnessClient } from '../src/channels/slack/harness-client.mjs';
+import { DiscordHarnessClient } from '../src/channels/discord/harness-client.mjs';
 import { ConversationStateStore } from '../src/channels/shared/conversation-state-store.mjs';
-import { WeixinStateStore } from '../src/channels/weixin/state-store.mjs';
-import { StateStore as FeishuStateStore } from '../src/channels/feishu/state-store.mjs';
-import { DingtalkStateStore } from '../src/channels/dingtalk/state-store.mjs';
-import { WecomStateStore } from '../src/channels/wecom/state-store.mjs';
-import { QqStateStore } from '../src/channels/qq/state-store.mjs';
+import { SlackStateStore } from '../src/channels/slack/state-store.mjs';
+import { TelegramStateStore } from '../src/channels/telegram/state-store.mjs';
+import { DiscordStateStore } from '../src/channels/discord/state-store.mjs';
+import { WhatsappStateStore } from '../src/channels/whatsapp/state-store.mjs';
+import { IMessageStateStore } from '../src/channels/imessage/state-store.mjs';
+import { EmailStateStore } from '../src/channels/email/state-store.mjs';
 import {
   TOKEN_BOT_ENDPOINTS,
   createTokenBotRpcHandler,
@@ -900,14 +901,12 @@ test('clearing workspace sessions preserves message deduplication and channel cu
   const { root } = await fixture(t);
   const stores = [
     ['shared', await new ConversationStateStore(join(root, 'shared-state.json')).load()],
-    ['weixin', await new WeixinStateStore(join(root, 'weixin-state.json')).load()],
-    ['feishu', await new FeishuStateStore(join(root, 'feishu-state.json')).load()],
-    ['dingtalk', await new DingtalkStateStore(join(root, 'dingtalk-state.json'), {
-      idFactory: () => 'request',
-      now: () => '2026-08-17T00:00:00.000Z',
-    }).load()],
-    ['wecom', await new WecomStateStore(join(root, 'wecom-state.json')).load()],
-    ['qq', await new QqStateStore(join(root, 'qq-state.json')).load()],
+    ['slack', await new SlackStateStore(join(root, 'slack-state.json')).load()],
+    ['telegram', await new TelegramStateStore(join(root, 'telegram-state.json')).load()],
+    ['discord', await new DiscordStateStore(join(root, 'discord-state.json')).load()],
+    ['whatsapp', await new WhatsappStateStore(join(root, 'whatsapp-state.json')).load()],
+    ['imessage', await new IMessageStateStore(join(root, 'imessage-state.json')).load()],
+    ['email', await new EmailStateStore(join(root, 'email-state.json')).load()],
   ];
 
   for (const [name, store] of stores) {
@@ -915,8 +914,8 @@ test('clearing workspace sessions preserves message deduplication and channel cu
     await store.markSeen(`message-${name}`);
   }
   await stores[0][1].setCursor(42);
-  await stores[1][1].setGetUpdatesBuf('next-weixin-cursor');
-  await stores[3][1].recordPendingSender('staff-one', 'User One');
+  await stores[6][1].setCursor('mail-cursor');
+  await stores[4][1].rememberBotMessage('123456789-120363000000000000@g.us', 'message-whatsapp');
 
   for (const [name, store] of stores) {
     await store.clearSessions();
@@ -924,8 +923,8 @@ test('clearing workspace sessions preserves message deduplication and channel cu
     assert.equal(store.hasSeen(`message-${name}`), true, `${name} keeps message deduplication`);
   }
   assert.equal(stores[0][1].cursor(), 42);
-  assert.equal(stores[1][1].getUpdatesBuf(), 'next-weixin-cursor');
-  assert.equal(stores[3][1].pendingSenders().length, 1);
+  assert.equal(stores[6][1].cursor(), 'mail-cursor');
+  assert.equal(stores[4][1].isBotMessage('123456789-120363000000000000@g.us', 'message-whatsapp'), true);
 });
 
 test('workspace-aware controller decorates status and updates one bot', async (t) => {
@@ -1077,11 +1076,11 @@ test('a committed bot deletion stays retired when workspace cleanup persistence 
 test('config-store removal observation retires workspaces after the config commit', async (t) => {
   const { path, defaultWorkspace } = await fixture(t);
   const workspaces = await new BotWorkspaceStore(path, { defaultWorkspace }).load();
-  await Promise.all([workspaces.ensure('bot_remove'), workspaces.ensure('bot_feishu')]);
+  await Promise.all([workspaces.ensure('bot_remove'), workspaces.ensure('bot_slack')]);
   const tokenStore = observeBotWorkspaceRemovals({
     async remove(botId) { return { botId }; },
   }, { workspaces });
-  const feishuStore = observeBotWorkspaceRemovals({
+  const slackStore = observeBotWorkspaceRemovals({
     async removeBot(id) { return { id }; },
   }, {
     workspaces,
@@ -1090,9 +1089,9 @@ test('config-store removal observation retires workspaces after the config commi
   });
 
   await tokenStore.remove('bot_remove');
-  await feishuStore.removeBot('bot_feishu');
+  await slackStore.removeBot('bot_slack');
   assert.equal(workspaces.has('bot_remove'), false);
-  assert.equal(workspaces.has('bot_feishu'), false);
+  assert.equal(workspaces.has('bot_slack'), false);
 });
 
 test('/workspace command supports fresh list numbers, preserves paths, and returns actionable errors', async (t) => {
@@ -1602,29 +1601,12 @@ test('workspace command message splitting bounds a single very long path', () =>
   assert.equal(messages.join(''), message);
 });
 
-test('all nine channel bridge families advertise and fan out workspace command replies', async () => {
-  const bridgeFiles = [
-    '../src/channels/shared/text-harness-bridge.mjs',
-    '../src/channels/weixin/weixin-bridge.mjs',
-    '../src/channels/feishu/bridge.mjs',
-    '../src/channels/dingtalk/dingtalk-bridge.mjs',
-    '../src/channels/wecom/wecom-bridge.mjs',
-    '../src/channels/qq/qq-bridge.mjs',
-  ];
-  for (const file of bridgeFiles) {
-    const source = await readFile(new URL(file, import.meta.url), 'utf8');
-    if (file.endsWith('/shared/text-harness-bridge.mjs')) {
-      // Full rendered help for all four consumers is covered by command-help.test.mjs.
-      assert.match(source, /commandHelpLines\(this\.#descriptor\.key, availableCommandCatalog/);
-    } else {
-      assert.match(source, /\/workspacelist  列出工作区绝对路径/);
-      assert.match(source, /\/sessionlist 或 \/sessions \[工作区序号或绝对路径\]  列出会话 ID 和标题/);
-      assert.match(source, /\/sessionlist --all  跨工作区汇总会话/);
-      assert.match(source, /\/sessionlist --limit N  仅列出当前工作区前 N 个会话/);
-      assert.match(source, /\/session Session ID、当前工作区序号或标题关键词/);
-    }
-    assert.match(source, /workspaceCommand\.messages \?\? \[workspaceCommand\.message\]/);
-  }
+test('the shared text bridge family advertises and fans out workspace command replies', async () => {
+  const file = '../src/channels/shared/text-harness-bridge.mjs';
+  const source = await readFile(new URL(file, import.meta.url), 'utf8');
+  // Full rendered help for all four consumers is covered by command-help.test.mjs.
+  assert.match(source, /commandHelpLines\(this\.#descriptor\.key, availableCommandCatalog/);
+  assert.match(source, /workspaceCommand\.messages \?\? \[workspaceCommand\.message\]/);
 });
 
 for (const listMethod of ['listWorkspaces', 'listWorkspaceEntries']) {
@@ -1675,9 +1657,9 @@ test('a stale bot scope cannot finish listing workspace sessions after same-id r
 });
 
 for (const [name, Client] of [
-  ['Weixin', WeixinHarnessClient],
-  ['Feishu', FeishuHarnessClient],
-  ['DingTalk', DingtalkHarnessClient],
+  ['Telegram', TelegramHarnessClient],
+  ['Slack', SlackHarnessClient],
+  ['Discord', DiscordHarnessClient],
 ]) {
   test(`${name} Harness creates a session with an explicit workspace override`, async () => {
     const client = new Client({
@@ -1698,15 +1680,12 @@ for (const [name, Client] of [
     };
 
     const signal = new AbortController().signal;
-    const options = name === 'DingTalk'
-      ? { workspace: '/explicit-workspace', signal }
-      : { workspace: '/explicit-workspace' };
-    assert.equal(await client.createSession(options), 'session-new');
+    assert.equal(await client.createSession({ workspace: '/explicit-workspace', signal }), 'session-new');
     assert.deepEqual(calls.map(({ method }) => method), [
       'workspace.list', 'workspace.create', 'session.create',
     ]);
     assert.equal(calls[1].payload.path, '/explicit-workspace');
-    if (name === 'DingTalk') assert.equal(calls[0].options.signal, signal);
+    assert.equal(calls[0].options.signal, signal);
   });
 }
 

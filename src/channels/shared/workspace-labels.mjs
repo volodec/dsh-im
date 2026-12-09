@@ -2,7 +2,7 @@
  * Shared display labels for workspace pickers.
  *
  * Paths and their snapshot order stay the callback identity; only the visible
- * text is derived here. Every channel that offers a workspace selector (Feishu
+ * text is derived here. Every channel that offers a workspace selector (native
  * cards, Telegram inline keyboards, …) must use the same rules so the same
  * workspace reads the same way everywhere:
  *
@@ -10,7 +10,7 @@
  *   - colliding labels grow a parent-folder suffix until unique or rooted
  *   - overlong labels keep the head and tail with an ellipsis in the middle
  *
- * The rules originate from the Feishu workspace-list card (issue #300).
+ * The rules originate from the workspace-list card work (issue #300).
  */
 
 import { posix, win32 } from 'node:path';

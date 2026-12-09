@@ -204,7 +204,7 @@ test('host-bound access rejects invented, ended, Web, mixed-group and switched-s
 test('Host skill catalogs preserve group access without granting access to other inputs', async () => {
   const registry = new GroupHistoryAccessRegistry();
   const store = { query: async (groupId) => ({ groupId }) };
-  const session = { id: 'feishu-session', events: [] };
+  const session = { id: 'slack-session', events: [] };
   const observe = (type, data) => {
     const event = { type, data };
     session.events.push(event);
@@ -212,15 +212,15 @@ test('Host skill catalogs preserve group access without granting access to other
   };
   const [history] = createGroupHistoryTools(registry);
   const exec = { agent: { session } };
-  const close = registry.open(session.id, 'feishu-rpc', { store, groupId: 'feishu-group' });
+  const close = registry.open(session.id, 'slack-rpc', { store, groupId: 'slack-group' });
   observe('turn/start', { turn: 1 });
-  observe('user/message', { source: { kind: 'user', rpcId: 'feishu-rpc' } });
+  observe('user/message', { source: { kind: 'user', rpcId: 'slack-rpc' } });
   observe('user/message', { source: { kind: 'plugin:dsh-im', form: 'notice' } });
   observe('user/message', { source: { kind: 'runtime-context', form: 'snapshot' } });
-  assert.deepEqual(await history.execute({}, exec), { groupId: 'feishu-group' });
+  assert.deepEqual(await history.execute({}, exec), { groupId: 'slack-group' });
   observe('user/message', { source: { kind: 'skill-catalog', form: 'catalog', entries: [] } });
   observe('user/message', { source: { kind: 'time-context', form: 'snapshot' } });
-  assert.deepEqual(await history.execute({}, exec), { groupId: 'feishu-group' });
+  assert.deepEqual(await history.execute({}, exec), { groupId: 'slack-group' });
   observe('user/message', { source: { kind: 'user', form: 'catalog', rpcId: 'web-rpc' } });
   assert.throws(() => history.execute({}, exec), /authorized request/);
   observe('turn/end', { turn: 1 });
@@ -229,7 +229,7 @@ test('Host skill catalogs preserve group access without granting access to other
   assert.throws(() => history.execute({}, exec), /authorized request/);
   observe('turn/end', { turn: 2 });
   observe('turn/start', { turn: 3 });
-  observe('user/message', { source: { kind: 'user', rpcId: 'feishu-rpc' } });
+  observe('user/message', { source: { kind: 'user', rpcId: 'slack-rpc' } });
   observe('user/message', { source: { kind: 'skill-catalog', form: 'message' } });
   assert.throws(() => history.execute({}, exec), /authorized request/);
   close();

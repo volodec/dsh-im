@@ -3,7 +3,6 @@ import test from 'node:test';
 
 import diagnosticsRu from '../src/channels/shared/i18n-ru/diagnostics.mjs';
 import imageInputRu from '../src/channels/shared/i18n-ru/image-input.mjs';
-import weixinRu from '../src/channels/shared/i18n-ru/weixin.mjs';
 import {
   en,
   imLocale,
@@ -21,7 +20,6 @@ import { RU } from '../plugin-src/client/i18n-ru.js';
 // are whole dictionaries reused as-is, so they may carry a message the settings UI
 // never renders; every other key must be one the English dictionary knows too.
 const SHARED_KEYS = new Set([
-  ...Object.keys(weixinRu),
   ...Object.keys(diagnosticsRu),
   ...Object.keys(imageInputRu),
 ]);

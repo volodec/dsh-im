@@ -10,7 +10,7 @@ test('initial Session titles use original text instead of enhanced context', () 
   const content = [
     {
       type: 'text',
-      text: '<dsh_im_source>{"channel":"qq"}</dsh_im_source>\n\n'
+      text: '<dsh_im_source>{"channel":"telegram"}</dsh_im_source>\n\n'
         + '<dsh_im_source_guidance>reply formally</dsh_im_source_guidance>',
     },
     { type: 'text', text: 'enhanced copy' },
@@ -26,7 +26,7 @@ test('initial Session titles strip only leading dsh-im context from structured p
   const content = [
     {
       type: 'text',
-      text: '<dsh_im_source>{"channel":"feishu"}</dsh_im_source>\n\n'
+      text: '<dsh_im_source>{"channel":"telegram"}</dsh_im_source>\n\n'
         + '<dsh_im_source_guidance>private guidance</dsh_im_source_guidance>',
     },
     { type: 'text', text: '请分析这张图片。' },
@@ -46,7 +46,7 @@ test('initial Session titles ignore a leading reply reference block', () => {
   const content = [
     {
       type: 'text',
-      text: '<dsh_im_source>{"channel":"feishu"}</dsh_im_source>',
+      text: '<dsh_im_source>{"channel":"telegram"}</dsh_im_source>',
     },
     {
       type: 'text',

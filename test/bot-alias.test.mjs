@@ -8,9 +8,6 @@ import { validateBotAlias, withBotAlias } from '../src/channels/shared/bot-alias
 import { validAliasPayload } from '../plugin-src/host/channels/shared/bot-alias-rpc.mjs';
 
 const channels = [
-  ['wecom', 'createWecomRpcHandler'], ['wecom-app', 'createWecomAppRpcHandler'],
-  ['weixin', 'createWeixinRpcHandler'], ['feishu', 'createFeishuRpcHandler'],
-  ['dingtalk', 'createDingtalkRpcHandler'], ['qq', 'createQqRpcHandler'],
   ['slack', 'createSlackRpcHandler'], ['telegram', 'createTelegramRpcHandler'],
   ['discord', 'createDiscordRpcHandler'], ['whatsapp', 'createWhatsappRpcHandler'],
   ['imessage', 'createIMessageRpcHandler'],
@@ -29,7 +26,7 @@ function coreController() {
   return {
     status: () => ({ schemaVersion: 2, revision: 1, bots: ['bot_one', 'bot_two'].map(botId => ({
       botId, configured: true, connected: true, state: 'connected',
-      bot: { name: '企业微信机器人', appIdMasked: 'demo••••001' },
+      bot: { name: '示例机器人', appIdMasked: 'demo••••001' },
       health: { status: 'healthy', summary: '正常', lastConnectedAt: 1234 },
       stats: { messagesReceived: 1, messagesReplied: 1 },
     })) }),
@@ -66,7 +63,7 @@ test('aliases persist independently, restore the original name, and leave all ot
   const generation = store.generationFor('bot_one');
   const incarnation = store.incarnationFor('bot_one');
   const renamed = await controller.updateAlias('bot_one', ' 客服助手 ');
-  assert.deepEqual(renamed.bots[0].bot, { ...status.bots[0].bot, name: '客服助手', originalName: '企业微信机器人', alias: '客服助手' });
+  assert.deepEqual(renamed.bots[0].bot, { ...status.bots[0].bot, name: '客服助手', originalName: '示例机器人', alias: '客服助手' });
   assert.deepEqual(renamed.bots[1], status.bots[1]);
   assert.deepEqual({ ...renamed.bots[0], bot: status.bots[0].bot }, status.bots[0]);
   const { aliases, ...stored } = JSON.parse(await readFile(path, 'utf8'));
@@ -130,13 +127,13 @@ for (const [channel, factory] of channels) {
     const normalize = api.normalizeBotsSnapshot ?? api.normalizeSnapshot;
     const normalized = normalize(result.value);
     assert.equal(normalized.bots[0].bot.name, '客服助手');
-    assert.equal(normalized.bots[0].bot.originalName, '企业微信机器人');
+    assert.equal(normalized.bots[0].bot.originalName, '示例机器人');
     assert.equal(normalized.bots[0].bot.alias, '客服助手');
     assert.equal(normalized.bots[0].connected, true);
-    assert.equal(normalized.bots[1].bot.name, '企业微信机器人');
+    assert.equal(normalized.bots[1].bot.name, '示例机器人');
     const restored = await handler('bot.alias.set', { botId: 'bot_one', alias: '' });
     assert.equal(restored.ok, true);
-    assert.equal(normalize(restored.value).bots[0].bot.name, '企业微信机器人');
+    assert.equal(normalize(restored.value).bots[0].bot.name, '示例机器人');
     assert.equal((await handler('bot.alias.set', { botId: 'bot_one', alias: null })).ok, false);
   });
 }

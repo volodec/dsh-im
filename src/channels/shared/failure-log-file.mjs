@@ -46,7 +46,7 @@ function rotateIfNeeded(file) {
  *
  * @param {object} failure - the object `classifyMessageFailure` returned.
  * @param {object} [options]
- * @param {string|null} [options.channel] - channel key, e.g. `feishu`.
+ * @param {string|null} [options.channel] - channel key, e.g. `telegram`.
  * @param {string} [options.dshHome] - overrides `DSH_HOME`.
  * @param {object|null} [options.details] - classified diagnostic details.
  * @param {number} [options.at] - event time in epoch milliseconds.

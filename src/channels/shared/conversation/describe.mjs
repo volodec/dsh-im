@@ -13,10 +13,7 @@
  *   direct:<id>                     generic direct chat; whether <id> names
  *                                   the peer user or the DM channel depends
  *                                   on the channel (see SENDER_DIRECT_CHANNELS)
- *   p2p:<userId>                    Feishu / Weixin / WeCom app / DingTalk
- *   c2c:<openid>                    QQ private chat
  *   group:<chatId>                  group without a thread
- *   group:<chatId>:thread:<threadId> Feishu thread (older shape)
  *   group:<chatId>:<threadId>       Telegram forum topic, Slack thread
  *   group:room:<roomId>[$<root>]    Matrix room, `$` separates a thread root
  */
@@ -47,7 +44,7 @@ function restOf(key) {
  * Discord, WhatsApp, iMessage, email, ...) it names the DM channel or chat,
  * so reporting it as a sender would point a consumer at the wrong user.
  */
-const SENDER_DIRECT_CHANNELS = new Set(['telegram', 'wecom']);
+const SENDER_DIRECT_CHANNELS = new Set(['telegram']);
 
 function dm(chatId, senderId) {
   return { chatType: 'dm', chatId: chatId || null, threadId: null, senderId: senderId || null };

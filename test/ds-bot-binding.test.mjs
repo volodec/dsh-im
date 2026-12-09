@@ -159,7 +159,7 @@ test('DS Bot detection distinguishes installation, activation, read-only and una
   assert.equal((await client.status()).state, 'unavailable');
 });
 
-async function fixture(t, { channel = 'qq', key = 'c2c:user-one', target = { kind: 'user', route: { userOpenId: 'user-one' } } } = {}) {
+async function fixture(t, { channel = 'telegram', key = 'direct:88', target = { kind: 'chat', route: { chatId: '88' } } } = {}) {
   const dir = await mkdtemp(join(tmpdir(), 'dsh-dsbot-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const path = join(dir, 'workspaces.json');
@@ -257,8 +257,8 @@ test('bind, persist, rollover, desktop sync and unbind reuse one session without
   assert.equal((await f.ask('after unbind')).sessionId, 'ordinary-new-session');
 });
 
-test('bound Feishu model picker and reasoning command update DS Bot without creating an IM session', async (t) => {
-  const f = await fixture(t, { channel: 'feishu', key: 'p2p:ou_owner' });
+test('bound chat model picker and reasoning command update DS Bot without creating an IM session', async (t) => {
+  const f = await fixture(t);
   await f.service.bindDsBot('im-one', f.key, bot.id);
   // A saved binding can outlive the IM chat's locally remembered session.
   await f.state.clearSession(f.key);
@@ -284,7 +284,7 @@ test('bound Feishu model picker and reasoning command update DS Bot without crea
 });
 
 test('bound model selection rejects stale and missing DS Bot without mutating another session', async (t) => {
-  const f = await fixture(t, { channel: 'feishu', key: 'p2p:ou_owner' });
+  const f = await fixture(t);
   await f.service.bindDsBot('im-one', f.key, bot.id);
   await f.scope.harness.resolveDsBotSession(f.key);
   const handle = f.scope.harness.workspaceSession(bot.sessionId, f.key);
@@ -301,7 +301,7 @@ test('bound model selection rejects stale and missing DS Bot without mutating an
 
 for (const command of ['/model provider-one/new max', '/reasoning --default']) {
   test(`bound ${command} cancelled during Bot resolution never updates the model`, async (t) => {
-    const f = await fixture(t, { channel: 'feishu', key: 'p2p:ou_owner' });
+    const f = await fixture(t);
     await f.service.bindDsBot('im-one', f.key, bot.id);
     const controller = new AbortController();
     const resolve = f.dsBot.resolve;
@@ -330,7 +330,7 @@ test('binding needs no delivery target, and ordinary sync settings cannot disabl
   assert.deepEqual(f.workspaces.listDeliveryTargets('im-one'), []);
   assert.equal((await f.service.listSessionSyncTargets(bot.sessionId)).length, 1);
   await f.service.createTarget('im-one', {
-    targetId: 'notification', kind: 'user', route: { userOpenId: 'user-one' },
+    targetId: 'notification', kind: 'chat', route: { chatId: '88' },
   });
   await f.service.setSessionSync('im-one', 'notification', true);
   assert.equal((await f.service.listSessionSyncTargets(bot.sessionId)).length, 1);
@@ -480,7 +480,7 @@ test('missing DS Bot fails closed, while delivery target CRUD leaves bindings in
   const f = await fixture(t);
   await f.service.bindDsBot('im-one', f.key, bot.id);
   await f.workspaces.createDeliveryTarget('im-one', {
-    targetId: 'duplicate', kind: 'user', route: { userOpenId: 'user-one' },
+    targetId: 'duplicate', kind: 'chat', route: { chatId: '88' },
   });
   await f.service.deleteTarget('im-one', 'duplicate');
   await f.service.deleteTarget('im-one', 'private');
@@ -495,7 +495,7 @@ test('missing DS Bot fails closed, while delivery target CRUD leaves bindings in
 
 test('bound bot and private chat cannot be selected again or overwritten, and unbinding releases both', async (t) => {
   const f = await fixture(t);
-  const secondKey = 'c2c:user-two';
+  const secondKey = 'direct:89';
   await f.state.setSession(secondKey, 'ordinary-two');
   await f.service.bindDsBot('im-one', f.key, bot.id);
   for (const [key, id] of [[f.key, bot.id], [f.key, 'ds-two'], [secondKey, bot.id]]) {
@@ -516,7 +516,7 @@ test('bound bot and private chat cannot be selected again or overwritten, and un
 
 test('concurrent selection of the same bot commits once and restores the rejected chat mapping', async (t) => {
   const f = await fixture(t);
-  const secondKey = 'c2c:user-two';
+  const secondKey = 'direct:89';
   await f.state.setSession(secondKey, 'ordinary-two');
   const results = await Promise.allSettled([
     f.service.bindDsBot('im-one', f.key, bot.id),
@@ -530,17 +530,12 @@ test('concurrent selection of the same bot commits once and restores the rejecte
 });
 
 const privateRoutes = [
-  ['weixin', 'p2p:wx', { kind: 'user', route: { toUserId: 'wx' } }],
-  ['feishu', 'p2p:ou_user', { kind: 'user', route: { openId: 'ou_user' } }],
-  ['dingtalk', 'p2p:ding', { kind: 'user', route: { userId: 'ding' } }],
-  ['wecom', 'direct:wecom', { kind: 'user', route: { chatId: 'wecom' } }],
-  ['wecom-app', 'p2p:wecom', { kind: 'user', route: { chatId: 'wecom' } }],
-  ['qq', 'c2c:qq', { kind: 'user', route: { userOpenId: 'qq' } }],
   ['slack', 'direct:D123', { kind: 'conversation', route: { channelId: 'D123' } }],
   ['telegram', 'direct:123', { kind: 'chat', route: { chatId: '123' } }],
   ['discord', 'direct:123', { kind: 'channel', route: { channelId: '123' } }],
   ['whatsapp', 'direct:123456789@s.whatsapp.net', { kind: 'user', route: { jid: '123456789@s.whatsapp.net' } }],
   ['imessage', 'direct:iMessage;-;user@example.com', { kind: 'user', route: { chatGuid: 'iMessage;-;user@example.com' } }],
+  ['matrix', 'direct:dm:@alice:example.org', { kind: 'dm', route: { userId: '@alice:example.org' } }],
 ];
 
 for (const [channel, key, target] of privateRoutes) {
@@ -586,7 +581,7 @@ test('version 4 bindings remain intact when an unbound private chat is retained 
 });
 test('RPC validates the binding payload; remote harness cannot bind a local DS Bot', async (t) => {
   const f = await fixture(t);
-  const remote = new DeliveryService({ dsBot: f.dsBot, unavailableSessionSyncChannels: ['qq'] });
+  const remote = new DeliveryService({ dsBot: f.dsBot, unavailableSessionSyncChannels: [f.adapter.channel] });
   remote.registerAdapter(f.adapter);
   assert.equal((await remote.dsBotStatus('im-one')).state, 'remote');
   await assert.rejects(remote.bindDsBot('im-one', f.key, bot.id), { code: 'ds-bot-unavailable' });
@@ -614,7 +609,7 @@ test('sidebar avatars expose only bound current sessions, follow rollover and di
   assert.equal((await rpc('ds-bot.sessions.list', { botId: 'im-one' })).error.code, 'bad-request');
   f.setCurrent({ ...appearance, sessionId: 'next', parts: ['current', 'history'] });
   assert.deepEqual(await f.service.listDsBotSessions(), [{ sessionId: 'next', bot: appearance }]);
-  const remote = new DeliveryService({ dsBot: f.dsBot, unavailableSessionSyncChannels: ['qq'] });
+  const remote = new DeliveryService({ dsBot: f.dsBot, unavailableSessionSyncChannels: [f.adapter.channel] });
   remote.registerAdapter(f.adapter);
   assert.deepEqual(await remote.listDsBotSessions(), []);
   f.dsBot.status = async () => ({ state: 'disabled', bots: [] });

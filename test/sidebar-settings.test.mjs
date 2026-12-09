@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { createSidebarSettingsRpcHandler, hasConfiguredChannel, installSidebarSettingsRpc, SidebarSettingsStore } from '../plugin-src/host/sidebar-settings.mjs';
-import { QqConfigStore, deriveQqBotIdentity } from '../src/channels/qq/config-store.mjs';
-import { WeixinConfigStore, deriveWeixinBotIdentity } from '../src/channels/weixin/config-store.mjs';
+import { SlackConfigStore, deriveSlackBotIdentity } from '../src/channels/slack/config-store.mjs';
+import { TelegramConfigStore, deriveTelegramBotIdentity } from '../src/channels/telegram/config-store.mjs';
 import { OfficeConfigStore } from '../src/channels/office/config-store.mjs';
 import { installInboundTtlRpc } from '../plugin-src/host/inbound-ttl-rpc.mjs';
 
@@ -21,20 +21,20 @@ test('auto follows saved channels across additions, removals and restart; forced
   const call = createSidebarSettingsRpcHandler({ config });
   const get = () => call('settings.sidebar-entry.get', {});
   assert.deepEqual(await get(), { ok: true, value: { mode: 'auto', visible: true } });
-  const wx = await new WeixinConfigStore(join(dshHome, 'integrations/dsh-weixin/config.json')).load();
-  const wxId = deriveWeixinBotIdentity('account@im.bot');
-  await wx.save({ ...wxId, accountId: 'account@im.bot', ownerUserId: 'owner', baseUrl: 'https://ilinkai.weixin.qq.com' });
+  const slack = await new SlackConfigStore(join(dshHome, 'integrations/dsh-slack/config.json')).load();
+  const slackId = deriveSlackBotIdentity('T01234:U01234567890');
+  await slack.save({ ...slackId, platformId: 'T01234:U01234567890', name: 'Slack 测试机器人' });
   assert.deepEqual((await get()).value, { mode: 'auto', visible: false });
-  const qq = await new QqConfigStore(join(dshHome, 'integrations/dsh-qq/config.json')).load();
-  const qqId = deriveQqBotIdentity('102345678');
-  await qq.save({ ...qqId, appId: '102345678', ownerUserOpenid: 'owner' });
-  await wx.remove(wxId.botId);
+  const telegram = await new TelegramConfigStore(join(dshHome, 'integrations/dsh-telegram/config.json')).load();
+  const telegramId = deriveTelegramBotIdentity('102345678');
+  await telegram.save({ ...telegramId, platformId: '102345678', name: 'Telegram 测试机器人' });
+  await slack.remove(slackId.botId);
   assert.equal((await get()).value.visible, false);
   const set = (mode) => call('settings.sidebar-entry.set', { mode });
   assert.deepEqual((await set('show')).value, { mode: 'show', visible: true });
   assert.deepEqual((await createSidebarSettingsRpcHandler({ config })('settings.sidebar-entry.get', {})).value,
     { mode: 'show', visible: true });
-  await qq.remove(qqId.botId);
+  await telegram.remove(telegramId.botId);
   assert.deepEqual((await set('hide')).value, { mode: 'hide', visible: false });
   assert.deepEqual((await set('auto')).value, { mode: 'auto', visible: true });
 });
@@ -48,15 +48,15 @@ test('Office-only setup and custom channel paths count without starting connecti
   assert.equal(await hasConfiguredChannel({ dshHome }), false);
   assert.equal(await hasConfiguredChannel({ dshHome, office: { configPath: officePath } }), true);
   await office.clear();
-  const qq = await new QqConfigStore(join(dshHome, 'custom', 'config.json')).load();
-  await qq.save({ ...deriveQqBotIdentity('102345678'), appId: '102345678', ownerUserOpenid: 'owner' });
-  assert.equal(await hasConfiguredChannel({ dshHome, qq: { dataDir: join(dshHome, 'custom') } }), true);
+  const telegram = await new TelegramConfigStore(join(dshHome, 'custom', 'config.json')).load();
+  await telegram.save({ ...deriveTelegramBotIdentity('102345678'), platformId: '102345678', name: 'Telegram 测试机器人' });
+  assert.equal(await hasConfiguredChannel({ dshHome, telegram: { dataDir: join(dshHome, 'custom') } }), true);
 });
 
 test('bad configuration is not an empty channel list; forced modes remain usable', async (t) => {
   const dshHome = await home(t);
-  await mkdir(join(dshHome, 'integrations/dsh-qq'), { recursive: true });
-  await writeFile(join(dshHome, 'integrations/dsh-qq/config.json'), '{broken');
+  await mkdir(join(dshHome, 'integrations/dsh-telegram'), { recursive: true });
+  await writeFile(join(dshHome, 'integrations/dsh-telegram/config.json'), '{broken');
   const call = createSidebarSettingsRpcHandler({ config: { dshHome } });
   assert.equal((await call('settings.sidebar-entry.get', {})).ok, false);
   assert.deepEqual((await call('settings.sidebar-entry.set', { mode: 'show' })).value, { mode: 'show', visible: true });

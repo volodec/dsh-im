@@ -178,9 +178,9 @@ test('group and direct messages use only their own fields and guidance', () => {
     group: { enabled: true, fields: ['channel'], guidance: 'GROUP-ONLY-TOKEN' },
     direct: { enabled: true, fields: ['botId'], guidance: 'DIRECT-ONLY-TOKEN' },
   });
-  const group = enhanceContextContent('group text', snapshot(settings, 'group'), () => ({ channel: 'feishu' }));
-  const direct = enhanceContextContent('direct text', snapshot(settings, 'direct'), () => ({ channel: 'feishu' }));
-  assert.deepEqual(sourceOf(group), { channel: 'feishu' });
+  const group = enhanceContextContent('group text', snapshot(settings, 'group'), () => ({ channel: 'slack' }));
+  const direct = enhanceContextContent('direct text', snapshot(settings, 'direct'), () => ({ channel: 'slack' }));
+  assert.deepEqual(sourceOf(group), { channel: 'slack' });
   assert.match(group, /GROUP-ONLY-TOKEN/);
   assert.doesNotMatch(group, /DIRECT-ONLY-TOKEN|botId/);
   assert.deepEqual(sourceOf(direct), { botId: 'bot_one' });
@@ -237,7 +237,7 @@ test('multimodal enhancement prepends a single text item without modifying the o
   const image = Object.freeze({ type: 'image', image_url: { url: 'memory:image' } });
   const files = Object.freeze({ type: 'text', text: '<dsh_im_files>original files</dsh_im_files>' });
   const content = Object.freeze([text, image, files]);
-  const enhanced = enhanceContextContent(content, snapshot(config({ guidance: 'use facts' })), () => ({ channel: 'wecom' }));
+  const enhanced = enhanceContextContent(content, snapshot(config({ guidance: 'use facts' })), () => ({ channel: 'telegram' }));
   assert.equal(enhanced.length, 4);
   assert.equal(enhanced[0].type, 'text');
   assert.equal(enhanced[0].text.startsWith('<dsh_im_source>'), true);
@@ -327,7 +327,7 @@ function sentAtProvider(fields, enabled = true) {
 /** A published moment that counts how often it is evaluated. */
 function countedSource(value = Date.parse('2026-09-28T14:03:07+08:00')) {
   const counter = { reads: 0 };
-  const factory = withSentAt(() => ({ channel: 'weixin', senderId: 'u-1' }), () => {
+  const factory = withSentAt(() => ({ channel: 'telegram', senderId: 'u-1' }), () => {
     counter.reads += 1;
     return typeof value === 'function' ? value() : value;
   });

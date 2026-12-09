@@ -148,7 +148,7 @@ try {
     }
     console.log('\nIM 机器人插件已安装。请重启 dsh web、刷新浏览器，然后打开「设置 → IM机器人」。');
     if (legacy.size > 0) {
-      console.log('已用 dsh-im 替换独立飞书/微信/钉钉插件；原有凭据和扫码绑定保持不变。');
+      console.log('已移除独立的旧版渠道插件；这些渠道不再包含在 dsh-im 中。');
     }
   } else if (command === 'uninstall') {
     if (args.length > 0) throw new Error(`无法识别的参数：${args.join(' ')}`);

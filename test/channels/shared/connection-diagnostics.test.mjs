@@ -7,13 +7,12 @@ import { atConnectionStage, connectionErrorChain, connectionStageError, createCo
 import { normalizeDiagnosticDetails, DIAGNOSTIC_CHANNELS } from '../../../src/channels/shared/diagnostic-details.mjs';
 import { ConnectionError, formatConnectionDiagnostic } from '../../../plugin-src/client/connection-error.js';
 import { TokenBotController } from '../../../src/channels/shared/token-bot-controller.mjs';
-import { RegistrationManager } from '../../../src/channels/feishu/registration-manager.mjs';
 import { publicConnectionTestResult } from '../../../src/channels/shared/connection-test.mjs';
 import { classifyMessageFailure, publicMessageFailure } from '../../../src/channels/shared/message-failure.mjs';
 import { callManagementRpc } from '../../../plugin-src/management-rpc.mjs';
 
 const cause = code => Object.assign(new Error('private-token https://user:password@private.example/?secret=secret'), { code });
-function fixture(channel = 'qq') {
+function fixture(channel = 'telegram') {
   const logs = [];
   const logger = Object.fromEntries(['error', 'warn', 'info'].map(level => [level, (...args) => logs.push({ level, text: args.join(' ') })]));
   return { logs, logger, diagnostics: createConnectionDiagnostics({ channel, logger }) };
@@ -74,7 +73,7 @@ test('RPC diagnostic facts are allowlisted and direct evidence takes precedence'
 test('Controller and RPC share a reference; retries deduplicate until recovery while user actions remain distinct', () => {
   let time = 0;
   const logs = [];
-  const diagnostics = createConnectionDiagnostics({ channel: 'qq', now: () => time, logger: { error: s => logs.push(s), info: s => logs.push(s), warn: s => logs.push(s) } });
+  const diagnostics = createConnectionDiagnostics({ channel: 'telegram', now: () => time, logger: { error: s => logs.push(s), info: s => logs.push(s), warn: s => logs.push(s) } });
   const raw = cause('ECONNRESET');
   const first = diagnostics.report(raw, { operation: 'connection.monitor', automatic: true, botId: 'one' });
   const rpc = diagnosticRpcResult(diagnostics, raw, { ok: false, error: { code: 'legacy-code', message: '安全提示' } }, { operation: 'bot.reconnect' });
@@ -174,20 +173,6 @@ test('credential read failure remains per account; another account restores and 
   assert.equal(removed.warnings[0].details.reason, 'EPERM');
 });
 
-test('background Feishu QR failures retain a log reference and cancellation stays quiet', async () => {
-  const fx = fixture('feishu');
-  const manager = new RegistrationManager({ diagnostics: fx.diagnostics, registerApp: async () => { throw new Error('outer', { cause: cause('ENOTFOUND') }); }, onCredentials: async () => {} });
-  manager.start();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(manager.status().error.details.stage, 'qr.begin');
-  assert.equal(manager.status().error.details.reason, 'ENOTFOUND');
-  assert.equal(fx.logs.length, 1);
-  const pending = new RegistrationManager({ diagnostics: fx.diagnostics, registerApp: async ({ signal }) => new Promise((_, reject) => signal.addEventListener('abort', () => reject(new DOMException('Abort', 'AbortError')))), onCredentials: async () => {} });
-  pending.start(); await Promise.resolve(); pending.cancel(); await Promise.resolve();
-  assert.equal(pending.status().state, 'cancelled');
-  assert.equal(fx.logs.length, 1);
-});
-
 test('test-message errors and message failures retain diagnostics without replacing business codes', () => {
   const fx = fixture();
   const result = publicConnectionTestResult(cause('ECONNRESET'), { diagnostics: fx.diagnostics });
@@ -201,7 +186,7 @@ test('test-message errors and message failures retain diagnostics without replac
 });
 
 test('management transport failures stay distinct from provider failures and cancellation is preserved', async () => {
-  await assert.rejects(callManagementRpc({ rpc: { call: async () => { throw Object.assign(cause('ENOTFOUND'), { status: 403 }); } } }, '/weixin', 'provision.begin', {}), error => {
+  await assert.rejects(callManagementRpc({ rpc: { call: async () => { throw Object.assign(cause('ENOTFOUND'), { status: 403 }); } } }, '/telegram', 'provision.begin', {}), error => {
     assert.equal(error.code, 'management-unreachable');
     assert.equal(error.details.stage, 'management.request');
     assert.equal(error.details.referenceId, undefined);
@@ -212,7 +197,7 @@ test('management transport failures stay distinct from provider failures and can
     return true;
   });
   const abort = new DOMException('Cancelled', 'AbortError');
-  await assert.rejects(callManagementRpc({ rpc: { call: async () => { throw abort; } } }, '/weixin', 'provision.begin', {}), error => error === abort);
+  await assert.rejects(callManagementRpc({ rpc: { call: async () => { throw abort; } } }, '/telegram', 'provision.begin', {}), error => error === abort);
 });
 
 test('copying diagnostics falls back to selectable text when the clipboard is unavailable', async t => {
@@ -225,8 +210,6 @@ test('copying diagnostics falls back to selectable text when the clipboard is un
 });
 
 const transportCases = [
-  ['weixin', async fetchImpl => (await import('../../../src/channels/weixin/weixin-api.mjs')).createWeixinApi({ fetchImpl }).beginLogin()],
-  ['dingtalk', async fetchImpl => new (await import('../../../src/channels/dingtalk/device-auth.mjs')).DingtalkDeviceAuth({ fetch: fetchImpl }).start()],
   ['slack', async fetchImpl => new (await import('../../../src/channels/slack/slack-api.mjs')).SlackApi({ botToken: `xoxb-${'a'.repeat(30)}`, fetchImpl }).authTest()],
   ['discord', async fetchImpl => new (await import('../../../src/channels/discord/discord-api.mjs')).DiscordApi({ token: `${'a'.repeat(25)}.aaaa.${'b'.repeat(25)}`, fetchImpl }).getCurrentUser()],
   ['telegram', async fetchImpl => new (await import('../../../src/channels/telegram/telegram-api.mjs')).TelegramApi({ token: `123456:${'a'.repeat(30)}`, fetchImpl }).getMe()],
@@ -250,8 +233,8 @@ for (const [channel, request] of transportCases) {
   });
 }
 
-test('DingTalk and Office retain HTTP rejection status instead of only a generic failure', async () => {
-  for (const [channel, request] of transportCases.filter(([channel]) => ['dingtalk', 'office'].includes(channel))) {
+test('Office retains HTTP rejection status instead of only a generic failure', async () => {
+  for (const [channel, request] of transportCases.filter(([channel]) => channel === 'office')) {
     await assert.rejects(request(async () => new Response('{}', { status: 403 })), error => {
       assert.equal(fixture(channel).diagnostics.report(error).publicError.details.httpStatus, 403);
       return true;

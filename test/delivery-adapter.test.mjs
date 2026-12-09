@@ -4,17 +4,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
-import { DingtalkStateStore } from '../src/channels/dingtalk/state-store.mjs';
 import { DiscordStateStore } from '../src/channels/discord/state-store.mjs';
 import { normalizeEmail } from '../src/channels/email/email-runtime.mjs';
-import { StateStore as FeishuStateStore } from '../src/channels/feishu/state-store.mjs';
-import { QqStateStore } from '../src/channels/qq/state-store.mjs';
+import { IMessageStateStore } from '../src/channels/imessage/state-store.mjs';
 import { SlackStateStore } from '../src/channels/slack/state-store.mjs';
 import { TelegramStateStore } from '../src/channels/telegram/state-store.mjs';
-import { WecomStateStore } from '../src/channels/wecom/state-store.mjs';
-import { WecomAppStateStore } from '../src/channels/wecom-app/state-store.mjs';
-import { WeixinStateStore } from '../src/channels/weixin/state-store.mjs';
 import { WhatsappStateStore } from '../src/channels/whatsapp/state-store.mjs';
+import { ConversationStateStore } from '../src/channels/shared/conversation-state-store.mjs';
 import {
   createDeliveryAdapter,
   normalizeDeliveryTarget,
@@ -26,14 +22,6 @@ import {
 } from '../plugin-src/host/delivery-suggestions.mjs';
 
 const TARGETS = {
-  weixin: { targetId: 'daily', kind: 'user', route: { toUserId: 'wx-user' } },
-  feishu: { targetId: 'daily', kind: 'group', route: { chatId: 'oc_group' } },
-  dingtalk: {
-    targetId: 'daily', kind: 'group', route: { openConversationId: 'cid_group' },
-  },
-  wecom: { targetId: 'daily', kind: 'user', route: { chatId: 'wecom-user' } },
-  'wecom-app': { targetId: 'daily', kind: 'user', route: { chatId: 'wecomapp-user' } },
-  qq: { targetId: 'daily', kind: 'group', route: { groupOpenId: 'qq-group' } },
   slack: {
     targetId: 'daily', kind: 'thread', route: { channelId: 'C123', threadTs: '123.456' },
   },
@@ -44,62 +32,28 @@ const TARGETS = {
   whatsapp: {
     targetId: 'daily', kind: 'group', route: { jid: '123456789-120363000000000000@g.us' },
   },
+  imessage: {
+    targetId: 'daily', kind: 'user', route: { chatGuid: 'iMessage;-;user@example.com' },
+  },
+  matrix: {
+    targetId: 'daily', kind: 'room', route: { roomId: '!room:example.org' },
+  },
 };
 
 const STATE_STORES = {
-  weixin: WeixinStateStore,
-  feishu: FeishuStateStore,
-  dingtalk: DingtalkStateStore,
-  wecom: WecomStateStore,
-  'wecom-app': WecomAppStateStore,
-  qq: QqStateStore,
   slack: SlackStateStore,
   telegram: TelegramStateStore,
   discord: DiscordStateStore,
   whatsapp: WhatsappStateStore,
+  imessage: IMessageStateStore,
+  matrix: ConversationStateStore,
 };
 
 const SESSION_SUGGESTIONS = {
   matrix: { sessions: { 'direct:dm:@alice:example.org': 'session-matrix' }, suggestions: [{ kind: 'dm', route: { userId: '@alice:example.org' } }] },
-  weixin: {
-    sessions: { 'p2p:wx-user': 'session-weixin', 'group:ignored': 'session-ignored' },
-    suggestions: [{ kind: 'user', route: { toUserId: 'wx-user' } }],
-  },
-  feishu: {
-    sessions: {
-      'p2p:ou_user': 'session-user',
-      'p2p:legacy-user-id': 'session-without-open-id',
-      'group:oc_group': 'session-group',
-    },
-    suggestions: [
-      { kind: 'user', route: { openId: 'ou_user' } },
-      { kind: 'group', route: { chatId: 'oc_group' } },
-    ],
-  },
-  dingtalk: {
-    sessions: { 'p2p:staff-one': 'session-user', 'group:cid_group': 'session-group' },
-    suggestions: [
-      { kind: 'user', route: { userId: 'staff-one' } },
-      { kind: 'group', route: { openConversationId: 'cid_group' } },
-    ],
-  },
-  wecom: {
-    sessions: { 'direct:member-one': 'session-user', 'group:wr_group': 'session-group' },
-    suggestions: [
-      { kind: 'user', route: { chatId: 'member-one' } },
-      { kind: 'group', route: { chatId: 'wr_group' } },
-    ],
-  },
-  'wecom-app': {
-    sessions: { 'p2p:wecomapp-user': 'session-user' },
-    suggestions: [{ kind: 'user', route: { chatId: 'wecomapp-user' } }],
-  },
-  qq: {
-    sessions: { 'c2c:user-openid': 'session-user', 'group:group-openid': 'session-group' },
-    suggestions: [
-      { kind: 'user', route: { userOpenId: 'user-openid' } },
-      { kind: 'group', route: { groupOpenId: 'group-openid' } },
-    ],
+  imessage: {
+    sessions: { 'direct:iMessage;-;user@example.com': 'session-user' },
+    suggestions: [{ kind: 'user', route: { chatGuid: 'iMessage;-;user@example.com' } }],
   },
   slack: {
     sessions: {
@@ -147,12 +101,7 @@ const SESSION_SUGGESTIONS = {
 
 const PRIVATE_TARGETS = {
   matrix: { targetId: 'private', kind: 'dm', route: { userId: '@alice:example.org' } },
-  weixin: { targetId: 'private', kind: 'user', route: { toUserId: 'wx-user' } },
-  feishu: { targetId: 'private', kind: 'user', route: { openId: 'ou_user' } },
-  dingtalk: { targetId: 'private', kind: 'user', route: { userId: 'staff-one' } },
-  wecom: { targetId: 'private', kind: 'user', route: { chatId: 'member-one' } },
-  'wecom-app': { targetId: 'private', kind: 'user', route: { chatId: 'wecomapp-user' } },
-  qq: { targetId: 'private', kind: 'user', route: { userOpenId: 'user-openid' } },
+  imessage: { targetId: 'private', kind: 'user', route: { chatGuid: 'iMessage;-;user@example.com' } },
   slack: { targetId: 'private', kind: 'conversation', route: { channelId: 'D123456' } },
   telegram: { targetId: 'private', kind: 'chat', route: { chatId: '88' } },
   discord: {
@@ -163,7 +112,7 @@ const PRIVATE_TARGETS = {
   },
 };
 
-test('all ten delivery adapters validate and forward one stable target', async () => {
+test('all six delivery adapters validate and forward one stable target', async () => {
   for (const [channel, target] of Object.entries(TARGETS)) {
     const calls = [];
     const workspaces = {
@@ -375,27 +324,27 @@ test('delivery adapter delegates target CRUD to the existing workspace store', a
     deleteDeliveryTarget: async (...args) => calls.push(['delete', ...args]),
   };
   const adapter = createDeliveryAdapter({
-    channel: 'feishu',
+    channel: 'slack',
     workspaces,
     coreController: { sendProactiveText() {} },
     stateFor: async () => ({ snapshot: () => ({ sessions: {} }) }),
   });
   const target = {
-    targetId: 'ops', name: '  Ops  ', kind: 'user', route: { openId: 'ou_ops' },
+    targetId: 'ops', name: '  Ops  ', kind: 'conversation', route: { channelId: 'D123456' },
   };
 
   await adapter.createTarget('bot-one', target);
   await adapter.updateTarget('bot-one', 'ops', {
-    name: 'On call', kind: 'group', route: { chatId: 'oc_oncall' },
+    name: 'On call', kind: 'thread', route: { channelId: 'C123456', threadTs: '1712345678.123456' },
   });
   await adapter.deleteTarget('bot-one', 'ops');
 
   assert.deepEqual(calls, [
     ['create', 'bot-one', {
-      targetId: 'ops', name: 'Ops', kind: 'user', route: { openId: 'ou_ops' },
+      targetId: 'ops', name: 'Ops', kind: 'conversation', route: { channelId: 'D123456' },
     }],
     ['update', 'bot-one', 'ops', {
-      name: 'On call', kind: 'group', route: { chatId: 'oc_oncall' },
+      name: 'On call', kind: 'thread', route: { channelId: 'C123456', threadTs: '1712345678.123456' },
     }],
     ['delete', 'bot-one', 'ops'],
   ]);
@@ -426,7 +375,7 @@ test('suggestion parser strictly filters malformed keys, de-duplicates routes, a
   assert.deepEqual(deliverySuggestionsFromSessions('unknown', sessions), []);
 });
 
-test('all ten adapters list suggestions from reloaded bot state while no runtime is connected', async (t) => {
+test('all six adapters list suggestions from reloaded bot state while no runtime is connected', async (t) => {
   const directory = await mkdtemp(join(tmpdir(), 'dsh-delivery-suggestions-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
   for (const [channel, StateStore] of Object.entries(STATE_STORES)) {
@@ -469,8 +418,8 @@ test('every channel rejects unknown or transient route fields', () => {
 
 test('channel-specific route kinds stay strict', () => {
   assert.throws(
-    () => normalizeDeliveryTarget('weixin', {
-      targetId: 'group', kind: 'group', route: { toUserId: 'wx-user' },
+    () => normalizeDeliveryTarget('discord', {
+      targetId: 'dm', kind: 'dm', route: { channelId: '123456789' },
     }),
     (error) => error?.code === 'invalid-target',
   );

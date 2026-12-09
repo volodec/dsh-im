@@ -102,34 +102,10 @@ const COMPOSED = [
     ru: '1/2 онлайн',
   },
   {
-    key: '已接入 {configured} 个机器人，其中 {connected} 个在线',
-    values: { connected: 1, configured: 2 },
-    en: '1 of 2 bots online',
-    ru: '1 из 2 ботов онлайн',
-  },
-  {
     key: '从 DeepSeek Harness 移除“{name}”？',
     values: { name: 'My Bot' },
     en: 'Remove “My Bot” from DeepSeek Harness?',
     ru: 'Удалить «My Bot» из DeepSeek Harness?',
-  },
-  {
-    key: '从 DeepSeek Harness 移除{name}',
-    values: { name: 'My Bot' },
-    en: 'Remove My Bot from DeepSeek Harness',
-    ru: 'Удалить My Bot из DeepSeek Harness',
-  },
-  {
-    key: '移除{name}',
-    values: { name: 'My Bot' },
-    en: 'Remove My Bot',
-    ru: 'Убрать My Bot',
-  },
-  {
-    key: '二维码剩余 {remaining}',
-    values: { remaining: '00:30' },
-    en: 'QR code expires in 00:30',
-    ru: 'QR-код истекает через 00:30',
   },
   {
     key: '请输入 -1、0 或 1~{max} 之间的整数。',
@@ -138,102 +114,10 @@ const COMPOSED = [
     ru: 'Введите -1, 0 или целое число от 1 до 24.',
   },
   {
-    key: '操作失败：{error}',
-    // A captured reason is a phrase of its own, so the caller localises it before
-    // substituting it — the reference number and bot names stay as they are.
-    values: { error: '网络中断' },
-    en: 'Operation failed: network down',
-    ru: 'Операция не удалась: сеть недоступна',
-  },
-  {
-    key: '状态刷新失败：{error}',
-    values: { error: '请求超时' },
-    en: 'Status refresh failed: request timed out',
-    ru: 'Не удалось обновить состояние: истекло время ожидания',
-  },
-  {
-    key: '状态自动刷新失败：{error}',
-    values: { error: '服务不可用' },
-    en: 'Automatic status refresh failed: service unavailable',
-    ru: 'Не удалось обновить состояние автоматически: сервис недоступен',
-  },
-  {
     key: '连接检查失败：{error}',
     values: { error: '连接被拒绝' },
     en: 'Connection check failed: connection refused',
     ru: 'Проверка подключения не удалась: соединение отклонено',
-  },
-  {
-    key: '连接检查失败：{error}（参考号：{reference}）',
-    values: { error: '网络中断', reference: 'abc' },
-    en: 'Connection check failed: network down (reference: abc)',
-    ru: 'Проверка подключения не удалась: сеть недоступна (код обращения: abc)',
-  },
-  {
-    key: '{bot}的飞书授权流程',
-    values: { bot: 'My App' },
-    en: 'Feishu authorization flow for My App',
-    ru: 'Авторизация Feishu для My App',
-  },
-  {
-    key: '用于为{bot}补全权限与回调的一次性授权二维码',
-    values: { bot: 'My App' },
-    en: 'One-time QR code for completing permissions and the callback for My App',
-    ru: 'Одноразовый QR-код для дополнения разрешений и обратного вызова для My App',
-  },
-  {
-    key: '用于为{bot}开通群消息权限的一次性授权二维码',
-    values: { bot: 'My App' },
-    en: 'One-time QR code for granting group-message permission to My App',
-    ru: 'Одноразовый QR-код для выдачи разрешения на групповые сообщения для My App',
-  },
-  {
-    key: '正在为「{bot}」补全权限与回调',
-    values: { bot: 'My App' },
-    en: 'Completing permissions and the callback for “My App”',
-    ru: 'Дополняем разрешения и обратный вызов для «My App»',
-  },
-  {
-    key: '正在为「{bot}」开通群消息权限',
-    values: { bot: 'My App' },
-    en: 'Granting group-message permission to “My App”',
-    ru: 'Выдаём «My App» разрешение на групповые сообщения',
-  },
-  {
-    key: '为{bot}补全权限与回调',
-    values: { bot: 'My App' },
-    en: 'Complete permissions and the callback for My App',
-    ru: 'Дополнить разрешения и обратный вызов для My App',
-  },
-  {
-    key: '{bot}的权限与回调已补全。',
-    values: { bot: 'My App' },
-    en: 'Permissions and the callback completed for My App.',
-    ru: 'Разрешения и обратный вызов для My App дополнены.',
-  },
-  {
-    key: '{bot}的权限补全二维码已生成，请使用飞书扫码。',
-    values: { bot: 'My App' },
-    en: 'Permission-completion QR code generated for My App. Scan it with Feishu.',
-    ru: 'QR-код дополнения разрешений для My App создан. Отсканируйте его в Feishu.',
-  },
-  {
-    key: '{bot}的群消息权限二维码已生成，请使用飞书确认。',
-    values: { bot: 'My App' },
-    en: 'Group-message permission QR code generated for My App. Confirm it with Feishu.',
-    ru: 'QR-код разрешения на групповые сообщения для My App создан. Подтвердите его в Feishu.',
-  },
-  {
-    key: '{bot}已开通群消息权限，并启用“响应所有群消息”。',
-    values: { bot: 'My App' },
-    en: 'My App now has group-message permission and “Respond to all group messages” is enabled.',
-    ru: 'My App: разрешение на групповые сообщения выдано, включено «Отвечать на все групповые сообщения».',
-  },
-  {
-    key: '检查连接{name}',
-    values: { name: 'My Bot' },
-    en: 'Check connection My Bot',
-    ru: 'Проверить подключение My Bot',
   },
   {
     key: '这会停止消息连接，并删除本机保存的 {credentials}、机器人配置及会话映射。{platform}中的机器人不会被自动删除。',
@@ -262,14 +146,15 @@ const FROM_HOST = [
     ru: 'Не удалось скачать изображение (HTTP 404). Отправьте его заново.',
   },
   {
-    zh: '微信配置格式错误：config.json。请查看诊断详情，修复后重启 DSH。',
-    en: 'The WeChat configuration is invalid: config.json. See the diagnostic details, fix the file, and restart DSH.',
-    ru: 'Неверный формат конфигурации WeChat: config.json. Смотрите подробности диагностики, исправьте файл и перезапустите DSH.',
+    // Host status sentences no rule recognises: the fragment table renders them.
+    zh: 'WhatsApp 已连接，可以开始发送消息',
+    en: 'WhatsApp is connected and ready for messages',
+    ru: 'WhatsApp подключён и готов отправлять сообщения',
   },
   {
-    zh: '请检查微信渠道数据目录中的 config.json，修复后重启 DSH；“重新读取”不会重新加载配置。',
-    en: 'Check config.json in the WeChat channel data directory, fix it, and restart DSH; refreshing the status does not reload configuration.',
-    ru: 'Проверьте config.json в каталоге данных канала WeChat, исправьте его и перезапустите DSH; «перечитать» не перезагружает конфигурацию.',
+    zh: 'Telegram 仍未连接，插件会继续自动重试',
+    en: 'Telegram is still offline; the plugin will keep retrying',
+    ru: 'Telegram всё ещё не подключён, плагин продолжит попытки',
   },
 ];
 
@@ -438,21 +323,15 @@ test('a reason embedded in a host message is localised, not pasted through', (t)
     assert.equal(localizeText(reason), expected);
     assert.doesNotMatch(expected, HAN);
   }
-  // The sentence the reviewer saw with Chinese inside it, now translated end to end.
-  const rendered = localizeTemplate(
-    '连接检查失败：{error}（参考号：{reference}）',
-    { error: localizeText('网络中断'), reference: 'abc' },
-  );
-  assert.equal(rendered, 'Проверка подключения не удалась: сеть недоступна (код обращения: abc)');
+  // A composed sentence with a localised reason embedded, translated end to end.
+  const rendered = localizeTemplate('读取失败：{error}', { error: localizeText('网络中断') });
+  assert.equal(rendered, 'Не удалось прочитать сеанс: сеть недоступна');
   assert.doesNotMatch(rendered, HAN);
 
   asLocale(ENGLISH);
   assert.equal(
-    localizeTemplate('连接检查失败：{error}（参考号：{reference}）', {
-      error: localizeText('网络中断'),
-      reference: 'abc',
-    }),
-    'Connection check failed: network down (reference: abc)',
+    localizeTemplate('读取失败：{error}', { error: localizeText('网络中断') }),
+    'Could not read the session: network down',
   );
 });
 

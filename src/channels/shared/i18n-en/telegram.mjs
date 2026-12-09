@@ -44,4 +44,5 @@ export default {
     'This approval was superseded by a newer prompt; use the latest one.',
   '该审批已失效，请等待新的审批提示。':
     'This approval is no longer valid; wait for a new approval prompt.',
+  '❌ 拒绝': '❌ Reject',
 };

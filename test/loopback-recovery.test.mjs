@@ -14,12 +14,12 @@ import {
   replacePageLocation,
 } from '../plugin-src/client/loopback-recovery.js';
 
-const WEIXIN_FORBIDDEN = new Error(
-  'transport failure for /weixin/connection.status: HTTP 403',
+const TELEGRAM_FORBIDDEN = new Error(
+  'transport failure for /telegram/connection.status: HTTP 403',
 );
 
 test('creates a localhost recovery target for the known loopback transport 403', () => {
-  const recovery = createLoopbackRecovery(WEIXIN_FORBIDDEN, {
+  const recovery = createLoopbackRecovery(TELEGRAM_FORBIDDEN, {
     href: 'http://127.0.0.1:3080/settings',
   });
 
@@ -27,7 +27,7 @@ test('creates a localhost recovery target for the known loopback transport 403',
     url: 'http://localhost:3080/settings',
     origin: 'http://localhost:3080',
   });
-  assert.deepEqual(createLoopbackRecovery(WEIXIN_FORBIDDEN, {
+  assert.deepEqual(createLoopbackRecovery(TELEGRAM_FORBIDDEN, {
     href: 'http://127.8.9.10:4111/',
   }), {
     url: 'http://localhost:4111/',
@@ -37,12 +37,12 @@ test('creates a localhost recovery target for the known loopback transport 403',
 
 test('does not reinterpret unrelated 403s, protocols, or hosts', () => {
   const cases = [
-    [new Error('transport failure for /weixin/connection.status: HTTP 404'), 'http://127.0.0.1:3080/'],
+    [new Error('transport failure for /telegram/connection.status: HTTP 404'), 'http://127.0.0.1:3080/'],
     [new Error('request failed: HTTP 403'), 'http://127.0.0.1:3080/'],
-    [WEIXIN_FORBIDDEN, 'http://localhost:3080/'],
-    [WEIXIN_FORBIDDEN, 'http://192.168.1.20:3080/'],
-    [WEIXIN_FORBIDDEN, 'https://127.0.0.1:3080/'],
-    [WEIXIN_FORBIDDEN, 'not a URL'],
+    [TELEGRAM_FORBIDDEN, 'http://localhost:3080/'],
+    [TELEGRAM_FORBIDDEN, 'http://192.168.1.20:3080/'],
+    [TELEGRAM_FORBIDDEN, 'https://127.0.0.1:3080/'],
+    [TELEGRAM_FORBIDDEN, 'not a URL'],
   ];
 
   for (const [error, href] of cases) {
@@ -85,20 +85,20 @@ test('RPC wrappers preserve successful results, unrelated errors, and missing op
     args: ['connection.status', { botId: 'bot-1' }],
   });
 
-  const original = new Error('transport failure for /weixin/connection.status: HTTP 500');
+  const original = new Error('transport failure for /telegram/connection.status: HTTP 500');
   const failing = createLoopbackAwareRpcCall(async () => { throw original; }, {
     location: { href: 'http://127.0.0.1:3080/' },
   });
   await assert.rejects(failing(), (error) => error === original);
 
   const calls = createLoopbackAwareRpcCalls({
-    weixinRpcCall: async () => result,
+    telegramRpcCall: async () => result,
     optionalRpcCall: undefined,
   }, {
     location: { href: 'http://127.0.0.1:3080/' },
   });
   assert.equal(calls.optionalRpcCall, undefined);
-  assert.equal(await calls.weixinRpcCall(), result);
+  assert.equal(await calls.telegramRpcCall(), result);
 });
 
 test('recovery notice exposes one localized navigation action', () => {

@@ -47,24 +47,6 @@ function whatsappNumberJids(values) {
  */
 export function initialAccessPolicyFor(channel, config = {}) {
   const key = String(channel ?? '').trim().toLowerCase();
-  if (key === 'weixin') {
-    return createAccessPolicy({
-      direct: allowlistScope(),
-      group: allowlistScope(),
-    });
-  }
-  if (key === 'feishu') {
-    const owners = cleanIds(config.ownerOpenIds ?? config.ownerOpenId);
-    const scope = owners.includes('*') ? openScope() : allowlistScope();
-    return createAccessPolicy({ direct: scope, group: scope });
-  }
-  if (key === 'qq') {
-    const owners = cleanIds(config.ownerUserOpenid);
-    return createAccessPolicy({
-      direct: owners.includes('*') ? openScope() : allowlistScope(),
-      group: openScope(),
-    });
-  }
   if (key === 'telegram') {
     const users = cleanIds(config.allowedUsers);
     if ((config.accessMode ?? 'compatible') === 'private-allowlist') {
@@ -91,7 +73,7 @@ export function initialAccessPolicyFor(channel, config = {}) {
       group: allowlistScope(),
     });
   }
-  if (['dingtalk', 'wecom', 'wecom-app', 'slack', 'discord', 'imessage', 'matrix'].includes(key)) {
+  if (['slack', 'discord', 'imessage', 'matrix'].includes(key)) {
     return createAccessPolicy({ direct: openScope(), group: openScope() });
   }
   throw new TypeError(`Unsupported access-policy channel: ${channel}`);
@@ -99,8 +81,8 @@ export function initialAccessPolicyFor(channel, config = {}) {
 
 /**
  * Seed newly connected bots after startup has migrated existing bots with
- * initialAccessPolicyFor(). Open Feishu/QQ messages and commands in both chat
- * types; workspace ensure() preserves any policy already saved.
+ * initialAccessPolicyFor(). Workspace ensure() preserves any policy already
+ * saved.
  */
 export function newBotAccessPolicyFor(channel, config = {}) {
   const key = String(channel ?? '').trim().toLowerCase();
@@ -113,23 +95,11 @@ export function newBotAccessPolicyFor(channel, config = {}) {
       group: allowlistScope(users),
     });
   }
-  if (key === 'feishu' || key === 'qq') {
-    return createAccessPolicy({ direct: openScope(), group: openScope() });
-  }
   return initialAccessPolicyFor(channel, config);
 }
 
 export function privilegedSenderIdsFor(channel, config = {}) {
   const key = String(channel ?? '').trim().toLowerCase();
-  if (key === 'weixin') return cleanIds(config.ownerUserId);
-  if (key === 'feishu') {
-    return cleanIds(config.ownerOpenIds ?? config.ownerOpenId).filter((id) => id !== '*');
-  }
-  if (key === 'dingtalk') {
-    const approved = Array.isArray(config.approvedSenders) ? config.approvedSenders : [];
-    return cleanIds(approved.map((entry) => entry?.staffId));
-  }
-  if (key === 'qq') return cleanIds(config.ownerUserOpenid).filter((id) => id !== '*');
   if (key === 'whatsapp') return cleanIds(config.accountJid);
   if (key === 'discord') return cleanIds(config.ownerUserId);
   return [];

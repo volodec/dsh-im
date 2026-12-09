@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { BotWorkspaceStore } from '../../../src/channels/shared/bot-workspace-store.mjs';
 
-const channels = ['weixin', 'wecom', 'wecom-app', 'feishu', 'dingtalk', 'qq', 'slack', 'telegram', 'discord', 'whatsapp', 'imessage'];
+const channels = ['slack', 'telegram', 'discord', 'whatsapp', 'imessage'];
 
 for (const channel of channels) {
   test(channel + ' creates the IM directory only for bots that select it, including after reload', async (t) => {
@@ -46,18 +46,12 @@ for (const channel of channels) {
         constructor(options) { controllerOptions = options; }
         async close() {}
       }
-      class CallbackServer {
-        registerRoute() {}
-        unregisterRoute() {}
-        async stop() {}
-      }
       const start = () => createProductionController({
         credentials: {}, typertGateway: { invoke() {}, stream() {} },
         logger: () => ({ error() {}, warn() {}, info() {}, debug() {} }),
         effect: (setup) => { disposers.push(setup()); },
       }, { dshHome, workspacesPath, ...(mode === 'channel' ? { workspace } : {}) }, {
-        ConfigStore, StateStore, HarnessClient: Harness, Controller, Runtime, FeishuRuntime: Runtime,
-        CallbackServer, api: {}, qrAuth: {}, deviceAuth: {}, lark: {}, proxyEnv: {},
+        ConfigStore, StateStore, HarnessClient: Harness, Controller, Runtime,
         createConnectionSupervisor: () => ({
           ready: Promise.resolve(), start() { return this; }, async close() {},
         }),

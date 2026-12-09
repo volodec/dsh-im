@@ -3,10 +3,6 @@ export default {
   '请先在“绑定 DS Bot”中解除绑定，再切换会话或工作目录。': 'Unbind in “Bind DS Bot” before switching the Session or working directory.',
   '当前会话日志已损坏，无法继续读取。请先到 DSH 查看任务状态，再发送 /new 创建新会话；原会话记录会保留。': 'The current Session log is corrupt and cannot be read. Check the task status in DSH before sending /new to create a new Session; the original records will be preserved.',
   '绑定会话的日志已损坏，已切换到新会话并继续处理本条消息。原会话记录已保留，历史上下文不会自动带入。': 'The bound Session log is corrupt. Switched to a new Session to continue processing this message. The original records are preserved; previous context is not carried over automatically.',
-  '微信': 'Weixin',
-  '飞书': 'Feishu',
-  '钉钉': 'DingTalk',
-  '企业微信': 'Enterprise WeChat',
   '{channel}正在初始化，请稍后重新读取。': '{channel} is initializing. Please reload shortly.',
   '{channel}配置格式错误。请检查其数据目录中的 config.json 和 workspaces.json，修复后重启 DSH。详细原因请查看启动日志。': 'The {channel} configuration is invalid. Check config.json and workspaces.json in its data directory, then restart DSH. See the startup log for details.',
   '{channel}配置格式错误。请检查其数据目录中的 config.json，修复后重启 DSH。详细原因请查看启动日志。': 'The {channel} configuration is invalid. Check config.json in its data directory, then restart DSH. See the startup log for details.',
@@ -211,4 +207,21 @@ export default {
     'Batch submission failed; {count} messages were retained.\nSend /send to retry or /cancel to cancel.',
   '你可以发送普通消息，但没有执行命令的权限。请联系管理员在 DSH 设置 → IM机器人 → 对应机器人 → 访问设置中，为你开启当前私聊或群聊场景的命令权限后重试。':
     'You can send regular messages, but you do not have permission to run commands. Ask an administrator to grant you command permission for the current direct or group chat under DSH Settings → IM Bots → the relevant bot → Access Settings, then try again.',
+
+// Shared host strings whose translations previously lived in per-channel
+// dictionaries; kept here because the shared modules still pass them to t().
+  '磁盘空间不足，请释放空间后重试。': 'The disk is full. Free up space and retry.',
+  '操作未完成，已恢复之前的本机状态。请处理上述问题后重试。': 'The operation did not complete. The previous local state was restored. Resolve the problem above before retrying.',
+  '原账号状态尚未确认，请重新读取状态，并反馈诊断信息。': 'The previous account state has not been confirmed. Refresh the status and share the diagnostic information.',
+  '已请求停止后台任务。': 'Requested to stop the background task.',
+  '无法安全停止后台任务，请在 Harness 中查看并停止对应任务。': 'Unable to safely stop the background task. Please inspect and stop the matching task in Harness.',
+  '已停止': 'Stopped',
+  '已中止': 'Aborted',
+  '任务失败': 'Failed',
+  '已结束': 'Ended',
+  '后台任务已结束（{reason}），没有可推送的最终结果。': 'The background task has finished ({reason}); there is no final result to deliver.',
+  '已开启全新 Harness 会话。': 'A brand-new Harness session has started.',
+  '跟随 Host 默认': 'Follow Host default',
+  '当前模型：{model}': 'Current model: {model}',
+  '扫码接入已取消。': 'QR code setup has been cancelled.',
 };

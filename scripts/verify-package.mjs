@@ -27,7 +27,6 @@ const required = [
   'README.md',
   'PROACTIVE_DELIVERY.md',
   'THIRD_PARTY_NOTICES.md',
-  'plugin-src/client/channels/dingtalk/index.js',
   'plugin-src/client/channels/slack/index.js',
   'plugin-src/client/i18n.js',
   'plugin-src/client/update-panel.js',
@@ -35,23 +34,13 @@ const required = [
   'plugin-src/host/update-service.mjs',
   'plugin-src/host/update-runtime.mjs',
   'plugin-src/host/update-rpc.mjs',
-  'plugin-src/host/channels/feishu/index.mjs',
-  'plugin-src/host/channels/weixin/index.mjs',
-  'plugin-src/host/channels/dingtalk/index.mjs',
-  'plugin-src/host/channels/qq/index.mjs',
   'plugin-src/host/channels/slack/index.mjs',
-  'plugin-src/host/channels/wecom/index.mjs',
   'plugin-src/host/channels/telegram/index.mjs',
   'plugin-src/host/channels/discord/index.mjs',
   'plugin-src/host/channels/whatsapp/index.mjs',
   'plugin-src/host/channels/matrix/index.mjs',
   'plugin-src/client/channels/matrix/index.js',
-  'src/channels/feishu/feishu-runtime.mjs',
-  'src/channels/weixin/weixin-runtime.mjs',
-  'src/channels/dingtalk/dingtalk-runtime.mjs',
-  'src/channels/qq/qq-runtime.mjs',
   'src/channels/slack/slack-runtime.mjs',
-  'src/channels/wecom/wecom-runtime.mjs',
   'src/channels/telegram/telegram-runtime.mjs',
   'src/channels/telegram/telegram-http.mjs',
   'src/channels/discord/discord-runtime.mjs',
@@ -174,25 +163,21 @@ if (client.includes('settings.plugins.tab') || clientSources.includes('settings.
 }
 // Connections still have no channel-enable toggle. Checkable inputs are owned
 // only by the shared context editor, the saved-target Session sync row, the
-// email settings, the Telegram thinking-traces block, Feishu panel settings,
-// the conversation-directory settings form, the delivery-target picker, and
-// the general Delivery tab.
+// email settings, the Telegram thinking-traces block, the delivery-target
+// picker, and the general Delivery tab.
 // The context editor contains one switch template and one mapped field-input
 // template; the delivery target adds one ordinary checkbox template; the
 // delivery-target picker adds one checkbox template mapped over suggestions.
 // Telegram thinking-traces block adds two ordinary checkbox templates (traces
-// and frame numbering). General settings adds two mapped switch templates: one
-// for the shared reply-content switches, one for the two Feishu panel
-// preferences. Conversation-directory settings adds one
-// switch template reused for the bot override and channel default. The Delivery
-// tab adds one ordinary checkbox template mapped over its two switches (mirror
-// Web input, deliver model answers).
+// and frame numbering). General settings adds one mapped switch template for
+// the shared reply-content switches. The Delivery tab adds one ordinary
+// checkbox template mapped over its two switches (mirror Web input, deliver
+// model answers).
 const contextEditorSource = await readFile(resolve(root, 'plugin-src/client/context-enhancement.js'), 'utf8');
 const deliverySettingsSource = await readFile(resolve(root, 'plugin-src/client/delivery-settings.js'), 'utf8');
 const emailSettingsSource = await readFile(resolve(root, 'plugin-src/client/channels/email/index.js'), 'utf8');
 const thinkingTracesSource = await readFile(resolve(root, 'plugin-src/client/channels/telegram/thinking-traces.js'), 'utf8');
 const botGeneralSettingsSource = await readFile(resolve(root, 'plugin-src/client/bot-general-settings.js'), 'utf8');
-const conversationDirectorySettingsSource = await readFile(resolve(root, 'plugin-src/client/channels/feishu/conversation-directory-settings.js'), 'utf8');
 const deliverySyncSettingsSource = await readFile(
   resolve(root, 'plugin-src/client/delivery-sync-settings.js'),
   'utf8',
@@ -203,27 +188,19 @@ const otherClientSources = clientSources
   .replace(emailSettingsSource, '')
   .replace(thinkingTracesSource, '')
   .replace(botGeneralSettingsSource, '')
-  .replace(conversationDirectorySettingsSource, '')
   .replace(deliverySyncSettingsSource, '');
 if (/role:\s*["']switch|type:\s*["']checkbox/.test(otherClientSources)
   || (deliverySettingsSource.match(/type:\s*["']checkbox["']/g) ?? []).length !== 2
   || /role:\s*["']switch["']/u.test(deliverySettingsSource)
   || (thinkingTracesSource.match(/type:\s*["']checkbox["']/g) ?? []).length !== 2
   || /role:\s*["']switch["']/u.test(thinkingTracesSource)
-  || (botGeneralSettingsSource.match(/type:\s*["']checkbox["']/g) ?? []).length !== 2
-  || (botGeneralSettingsSource.match(/role:\s*["']switch["']/g) ?? []).length !== 2
-  || (conversationDirectorySettingsSource.match(/type:\s*["']checkbox["']/g) ?? []).length !== 1
-  || (conversationDirectorySettingsSource.match(/role:\s*["']switch["']/g) ?? []).length !== 1
+  || (botGeneralSettingsSource.match(/type:\s*["']checkbox["']/g) ?? []).length !== 1
+  || (botGeneralSettingsSource.match(/role:\s*["']switch["']/g) ?? []).length !== 1
   || (deliverySyncSettingsSource.match(/type:\s*["']checkbox["']/g) ?? []).length !== 1
   || /role:\s*["']switch["']/u.test(deliverySyncSettingsSource)
-  || (client.match(/role:\s*["']switch["']/g) ?? []).length !== 4
-  || (client.match(/type:\s*["']checkbox["']/g) ?? []).length !== 10) {
-  throw new Error('checkable inputs must be limited to context enhancement, Session sync, email settings, Telegram thinking traces, Feishu panel settings, reply content, conversation-directory settings, the delivery-target picker, and the Delivery tab');
-}
-for (const marker of ['bot.conversation-directory.set', 'bot.conversation-directory.default.set']) {
-  if (!host.includes(marker) || !client.includes(marker)) {
-    throw new Error(`conversation-directory RPC endpoint missing from Host or Client bundle: ${marker}`);
-  }
+  || (client.match(/role:\s*["']switch["']/g) ?? []).length !== 2
+  || (client.match(/type:\s*["']checkbox["']/g) ?? []).length !== 8) {
+  throw new Error('checkable inputs must be limited to context enhancement, Session sync, email settings, Telegram thinking traces, reply content, the delivery-target picker, and the Delivery tab');
 }
 for (const marker of ['bot.context-enhancement.set', '<dsh_im_source>', '<dsh_im_source_guidance>']) {
   if (!host.includes(marker) || !client.includes(marker)) {
@@ -232,9 +209,9 @@ for (const marker of ['bot.context-enhancement.set', '<dsh_im_source>', '<dsh_im
 }
 if (!client.includes('container-type: inline-size')
   || !client.includes('@container (max-width: 680px)')) {
-  throw new Error('client bundle does not contain the narrow-panel DingTalk QR layout');
+  throw new Error('client bundle does not contain the narrow-panel channel page layout');
 }
-for (const marker of ['/feishu', '/weixin', '/dingtalk', '/wecom', '/qq', '/slack', '/telegram', '/discord', '/whatsapp', '/matrix']) {
+for (const marker of ['/slack', '/telegram', '/discord', '/whatsapp', '/matrix']) {
   if (!host.includes(marker)) {
     throw new Error(`host bundle does not contain the internal ${marker} RPC provider`);
   }
@@ -263,16 +240,7 @@ if (/@xmanrui\/dsh-(?:feishu|weixin|dingtalk)/.test(
 if (!patch.includes("name: '@xmanrui/dsh-im'") || /dsh-(?:feishu|weixin|dingtalk)/.test(patch)) {
   throw new Error('bundle patch must activate only dsh-im');
 }
-for (const name of ['@xmanrui/dsh-feishu', '@xmanrui/dsh-weixin', '@xmanrui/dsh-dingtalk']) {
-  if (manifest.dependencies?.[name]) {
-    throw new Error(`${name} must not remain an external dependency`);
-  }
-}
 const directDependencies = {
-  'dingtalk-stream': '2.1.4',
-  '@tencent-connect/qqbot-connector': '1.2.0',
-  '@tencent-connect/qqbot-nodejs': '1.0.4',
-  '@wecom/aibot-node-sdk': '1.0.7',
   qrcode: '1.5.4',
   undici: '7.30.1',
 };
@@ -282,9 +250,7 @@ for (const [name, version] of Object.entries(directDependencies)) {
   }
 }
 const bundledBuildDependencies = {
-  '@larksuiteoapi/node-sdk': '1.73.0',
   '@whiskeysockets/baileys': '7.0.0-rc14',
-  'https-proxy-agent': '5.0.1',
 };
 for (const [name, version] of Object.entries(bundledBuildDependencies)) {
   if (manifest.dependencies?.[name] !== undefined) {
@@ -300,8 +266,8 @@ if (lock.packages?.['node_modules/protobufjs']?.dev !== true) {
 if (manifest.bin?.['dsh-im'] !== 'bin/dsh-im.mjs') {
   throw new Error('package manifest must publish the dsh-im executable');
 }
-if (/(?:from\s*|import\s*\(|require\s*\()\s*["'](?:@larksuiteoapi\/node-sdk|@whiskeysockets\/baileys|https-proxy-agent|protobufjs)(?:\/[^"']*)?["']/.test(host)) {
-  throw new Error('host bundle must not import a bundled SDK, proxy agent, or protobufjs at runtime');
+if (/(?:from\s*|import\s*\(|require\s*\()\s*["'](?:@whiskeysockets\/baileys|protobufjs)(?:\/[^"']*)?["']/.test(host)) {
+  throw new Error('host bundle must not import a bundled SDK or protobufjs at runtime');
 }
 if (!/(?:from\s*|import\s*\()\s*["']undici["']/.test(host)) {
   throw new Error('host bundle must retain undici as an external runtime dependency');

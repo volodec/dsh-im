@@ -7,20 +7,20 @@ import test from 'node:test';
 import { runSessionNavCommand } from '../../../src/channels/shared/session-nav-command.mjs';
 
 /**
- * The six channels that assemble their own state store used to have no session
- * ring at all: `/ls` answered "no sessions in this chat yet" while the binding
- * itself was written, because `workspace-session.mjs` calls
- * `state.ensureSessionRing?.()` optionally. The ring now comes from
- * `shared/session-ring-support.mjs`; this table is what proves each store really
- * got it, including that the ring survives a reload.
+ * Every channel that assembles its own state store must own a session ring:
+ * `/ls` answered "no sessions in this chat yet" while the binding itself was
+ * written, because `workspace-session.mjs` calls `state.ensureSessionRing?.()`
+ * optionally. The ring comes from `shared/session-ring-support.mjs`; this table
+ * is what proves each store really got it, including that the ring survives a
+ * reload.
  */
 const STORES = [
-  { channel: 'weixin', module: '../../../src/channels/weixin/state-store.mjs', export: 'WeixinStateStore', key: 'p2p:o9cq@im.wechat' },
-  { channel: 'wecom', module: '../../../src/channels/wecom/state-store.mjs', export: 'WecomStateStore', key: 'p2p:zhangsan' },
-  { channel: 'wecom-app', module: '../../../src/channels/wecom-app/state-store.mjs', export: 'WecomAppStateStore', key: 'p2p:zhangsan' },
-  { channel: 'feishu', module: '../../../src/channels/feishu/state-store.mjs', export: 'StateStore', key: 'p2p:ou_1' },
-  { channel: 'qq', module: '../../../src/channels/qq/state-store.mjs', export: 'QqStateStore', key: 'c2c:openid-1' },
-  { channel: 'dingtalk', module: '../../../src/channels/dingtalk/state-store.mjs', export: 'DingtalkStateStore', key: 'p2p:staff-1' },
+  { channel: 'slack', module: '../../../src/channels/slack/state-store.mjs', export: 'SlackStateStore', key: 'group:C0123ABC' },
+  { channel: 'telegram', module: '../../../src/channels/telegram/state-store.mjs', export: 'TelegramStateStore', key: 'direct:161161619' },
+  { channel: 'discord', module: '../../../src/channels/discord/state-store.mjs', export: 'DiscordStateStore', key: 'group:1000000000000000001' },
+  { channel: 'whatsapp', module: '../../../src/channels/whatsapp/state-store.mjs', export: 'WhatsappStateStore', key: 'direct:16505550123@s.whatsapp.net' },
+  { channel: 'imessage', module: '../../../src/channels/imessage/state-store.mjs', export: 'IMessageStateStore', key: 'direct:chat123456789' },
+  { channel: 'email', module: '../../../src/channels/email/state-store.mjs', export: 'EmailStateStore', key: 'direct:thread-one@example.com' },
 ];
 
 const RING_METHODS = [

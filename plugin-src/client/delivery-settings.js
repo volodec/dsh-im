@@ -4,10 +4,6 @@ import { AccessPolicySettingsPage } from './access-policy-settings.js';
 import { BotGeneralSettingsPage } from './bot-general-settings.js';
 import { BotSettingsTabs } from './bot-settings-tabs.js';
 import { DsBotSettingsPage } from './ds-bot-settings.js';
-import { FeishuGroupSettingsPage } from './channels/feishu/group-settings.js';
-import { FeishuVoiceSettingsPage } from './channels/feishu/voice-settings.js';
-import { FeishuSlashPanelSettingsPage } from './channels/feishu/slash-panel-settings.js';
-import { FeishuConversationDirectorySettingsPage } from './channels/feishu/conversation-directory-settings.js';
 import { TelegramGroupTriggersSettings } from './channels/telegram/group-triggers-settings.js';
 import { h, imLocale, localizeTemplate, localizeText } from './i18n.js';
 
@@ -36,70 +32,17 @@ export const BOT_SETTINGS_TABS = Object.freeze([
   Object.freeze({ id: 'access', label: '访问设置' }),
 ]);
 
-export const FEISHU_BOT_SETTINGS_TABS = Object.freeze([
-  ...BOT_SETTINGS_TABS,
-  Object.freeze({ id: 'conversation-directory', label: '会话目录' }),
-  Object.freeze({ id: 'group', label: '群聊' }),
-  Object.freeze({ id: 'slash', label: '指令面板' }),
-  Object.freeze({ id: 'voice', label: '语音交互' }),
-]);
-
 export const TELEGRAM_BOT_SETTINGS_TABS = Object.freeze([
   ...BOT_SETTINGS_TABS,
   Object.freeze({ id: 'groups', label: '机器人群聊行为' }),
 ]);
 
 export function botSettingsTabsForChannel(channel) {
-  if (channel === 'feishu') return FEISHU_BOT_SETTINGS_TABS;
   if (channel === 'telegram') return TELEGRAM_BOT_SETTINGS_TABS;
   return BOT_SETTINGS_TABS;
 }
 
 const CHANNEL_DEFINITIONS = Object.freeze({
-  weixin: {
-    label: '微信',
-    kinds: [{ value: 'user', label: '用户' }],
-    fields: { user: [{ key: 'toUserId', label: '微信用户 ID', placeholder: '填写接收消息的用户 ID' }] },
-  },
-  feishu: {
-    label: '飞书',
-    kinds: [{ value: 'user', label: '私聊' }, { value: 'group', label: '群聊' }],
-    fields: {
-      user: [{ key: 'openId', label: 'Open ID', placeholder: 'ou_xxx' }],
-      group: [{ key: 'chatId', label: '群 Chat ID', placeholder: 'oc_xxx' }],
-    },
-  },
-  dingtalk: {
-    label: '钉钉',
-    kinds: [{ value: 'user', label: '用户' }, { value: 'group', label: '群聊' }],
-    fields: {
-      user: [{ key: 'userId', label: '用户 ID', placeholder: '填写钉钉用户 ID' }],
-      group: [{ key: 'openConversationId', label: '群 Open Conversation ID', placeholder: 'cidxxx' }],
-    },
-  },
-  wecom: {
-    label: '企业微信',
-    kinds: [{ value: 'user', label: '私聊' }, { value: 'group', label: '群聊' }],
-    fields: {
-      user: [{ key: 'chatId', label: '用户 ID', placeholder: '填写企业微信用户 ID' }],
-      group: [{ key: 'chatId', label: '群 Chat ID', placeholder: '填写群 chatid' }],
-    },
-  },
-  wecomApp: {
-    label: '企业微信应用',
-    kinds: [{ value: 'user', label: '私聊' }],
-    fields: {
-      user: [{ key: 'chatId', label: '用户 ID', placeholder: '填写企业微信用户 ID' }],
-    },
-  },
-  qq: {
-    label: 'QQ',
-    kinds: [{ value: 'user', label: '单聊' }, { value: 'group', label: '群聊' }],
-    fields: {
-      user: [{ key: 'userOpenId', label: '用户 Open ID', placeholder: '填写 user_openid' }],
-      group: [{ key: 'groupOpenId', label: '群 Open ID', placeholder: '填写 group_openid' }],
-    },
-  },
   slack: {
     label: 'Slack',
     kinds: [{ value: 'conversation', label: '会话' }, { value: 'thread', label: '线程' }],
@@ -744,19 +687,11 @@ export function DeliveryTargetSettingsPage({
   const [saving, setSaving] = React.useState(false);
   const [botCopyState, setBotCopyState] = React.useState(null);
   const [accessPolicy, setAccessPolicy] = React.useState(account.accessPolicy);
-  // The slash panel page re-reads its baseline from this snapshot after a save,
-  // so the saved panel has to land here — a stale account would put the
-  // pre-save list back on screen and into the next "copy to other bots" payload.
-  const [slashPanel, setSlashPanel] = React.useState(account.slashPanel);
   const mounted = React.useRef(true);
 
   React.useEffect(() => {
     setAccessPolicy(account.accessPolicy);
   }, [account.botId, account.accessPolicy]);
-
-  React.useEffect(() => {
-    setSlashPanel(account.slashPanel);
-  }, [account.botId, account.slashPanel]);
 
   const invoke = React.useCallback(async (endpoint, payload = {}, signal) => {
     if (typeof rpcCall !== 'function') throw new Error('投递目标设置暂不可用。');
@@ -964,7 +899,7 @@ export function DeliveryTargetSettingsPage({
     'aria-labelledby': activeTabDomId,
   },
   activeTab.id === 'general'
-    ? h(BotGeneralSettingsPage, { key: `${channel}:${account.botId}`, channel, account, rpcCall: accessRpcCall })
+    ? h(BotGeneralSettingsPage, { key: `${channel}:${account.botId}`, account, rpcCall: accessRpcCall })
     : activeTab.id === 'ds-bot'
     ? h(DsBotSettingsPage, {
         key: account.botId, botId: account.botId, rpcCall: invoke,
@@ -976,28 +911,9 @@ export function DeliveryTargetSettingsPage({
         rpcCall: accessRpcCall,
         onSaved: setAccessPolicy,
       })
-    : activeTab.id === 'conversation-directory' && channel === 'feishu'
-      ? h(FeishuConversationDirectorySettingsPage, { account, rpcCall: accessRpcCall })
     : activeTab.id === 'groups' && channel === 'telegram'
       ? h(TelegramGroupTriggersSettings, {
           key: `${channel}:${account.botId}:groups`,
-          account,
-          rpcCall: accessRpcCall,
-        })
-    : activeTab.id === 'group' && channel === 'feishu'
-      ? h(FeishuGroupSettingsPage, {
-          account,
-          rpcCall: accessRpcCall,
-        })
-    : activeTab.id === 'slash' && channel === 'feishu'
-      ? h(FeishuSlashPanelSettingsPage, {
-          account: { ...account, slashPanel },
-          rpcCall: accessRpcCall,
-          onSaved: setSlashPanel,
-        })
-    : activeTab.id === 'voice' && channel === 'feishu'
-      ? h(FeishuVoiceSettingsPage, {
-          key: account.botId,
           account,
           rpcCall: accessRpcCall,
         })

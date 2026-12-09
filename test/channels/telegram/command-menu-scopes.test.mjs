@@ -60,7 +60,7 @@ test('scope lists filter hidden entries, private-only aliases and other channels
     ] }),
     entry('private_base', { privateOnly: true, aliases: [{ name: 'private_alias' }] }),
     entry('hidden', { menuVisible: false }),
-    entry('feishu_only', { channels: ['feishu'] }),
+    entry('slack_only', { channels: ['slack'] }),
   ];
   const [privateMenu, groupMenu] = telegramCommandMenuScopes(catalog);
   assert.deepEqual(privateMenu.commands.map((item) => item.command),

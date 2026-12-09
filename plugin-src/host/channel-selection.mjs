@@ -2,8 +2,8 @@
  * Build-time channel selection.
  *
  * The published package ships every channel in one Host bundle. `DSH_IM_CHANNELS`
- * (or `--channels=`) narrows that to a list, which is what a Feishu-only or
- * Telegram-only deployment actually loads: the build stubs every channel module
+ * (or `--channels=`) narrows that to a list, which is what a Telegram-only or
+ * Slack-only deployment actually loads: the build stubs every channel module
  * it was not asked for and the Host array drops the same keys, so esbuild never
  * walks the dropped channel's own import graph.
  *
@@ -12,13 +12,6 @@
 
 /** Host channel keys and the directory each one lives in. */
 export const CHANNELS = Object.freeze([
-  { key: 'feishu', dir: 'feishu' },
-  { key: 'weixin', dir: 'weixin' },
-  { key: 'dingtalk', dir: 'dingtalk' },
-  { key: 'wecom', dir: 'wecom' },
-  // The Host key is camel-cased; its directory is not.
-  { key: 'wecomApp', dir: 'wecom-app' },
-  { key: 'qq', dir: 'qq' },
   { key: 'slack', dir: 'slack' },
   { key: 'telegram', dir: 'telegram' },
   { key: 'discord', dir: 'discord' },
@@ -39,7 +32,7 @@ export function findChannel(token) {
 /**
  * Resolve one selection string into the channels to keep and the ones to stub.
  *
- * Accepts commas, spaces and both spellings (`wecomApp` / `wecom-app`), so a
+ * Accepts commas, spaces and both spellings, so a
  * shell that cannot carry a comma-separated env var still has a way in.
  * An unknown name is an error: silently shipping a bundle without the channel
  * the caller asked for is worse than failing the build.

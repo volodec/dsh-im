@@ -1,9 +1,9 @@
 /**
- * One-consumption registry for conversation roots (Feishu topic roots, Matrix
+ * One-consumption registry for conversation roots (topic roots, Matrix
  * thread roots): the first message of a thread is context for that thread's AI
  * conversation, but it must not be re-fed on every turn.
  *
- * The contract mirrors the behavior shipped for Feishu topics in CHANGELOG
+ * The contract mirrors the behavior shipped for topic roots in CHANGELOG
  * 4.24.1: the root rides along only until one turn using it completes
  * successfully — commands, rejected messages, and failed lookups or requests
  * never consume it — and a cleared, switched, or rebuilt session receives it

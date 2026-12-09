@@ -19,30 +19,27 @@ import {
   TokenBotConfigStore,
   deriveTokenBotIdentity,
 } from '../src/channels/shared/token-config-store.mjs';
-import { createWecomRpcHandler, WECOM_ENDPOINTS } from '../plugin-src/host/channels/wecom/rpc.mjs';
-import { createWeixinRpcHandler, WEIXIN_ENDPOINTS } from '../plugin-src/host/channels/weixin/rpc.mjs';
-import { createFeishuRpcHandler, FEISHU_ENDPOINTS } from '../plugin-src/host/channels/feishu/rpc.mjs';
-import { createDingtalkRpcHandler, DINGTALK_ENDPOINTS } from '../plugin-src/host/channels/dingtalk/rpc.mjs';
-import { createQqRpcHandler, QQ_ENDPOINTS } from '../plugin-src/host/channels/qq/rpc.mjs';
 import { createSlackRpcHandler, SLACK_ENDPOINTS } from '../plugin-src/host/channels/slack/rpc.mjs';
 import { createTelegramRpcHandler, TELEGRAM_ENDPOINTS } from '../plugin-src/host/channels/telegram/rpc.mjs';
 import { createDiscordRpcHandler, DISCORD_ENDPOINTS } from '../plugin-src/host/channels/discord/rpc.mjs';
 import { createWhatsappRpcHandler, WHATSAPP_ENDPOINTS } from '../plugin-src/host/channels/whatsapp/rpc.mjs';
+import { createIMessageRpcHandler, IMESSAGE_ENDPOINTS } from '../plugin-src/host/channels/imessage/rpc.mjs';
+import { createEmailRpcHandler, EMAIL_ENDPOINTS } from '../plugin-src/host/channels/email/rpc.mjs';
+import { createMatrixRpcHandler, MATRIX_ENDPOINTS } from '../plugin-src/host/channels/matrix/rpc.mjs';
 import {
   SET_CONTEXT_ENHANCEMENT_ENDPOINT,
   validContextEnhancementPayload,
 } from '../plugin-src/host/channels/shared/context-enhancement-rpc.mjs';
 
+// Office has no per-bot context-enhancement endpoint, so it is not listed.
 const CHANNELS = [
-  ['wecom', createWecomRpcHandler, WECOM_ENDPOINTS],
-  ['weixin', createWeixinRpcHandler, WEIXIN_ENDPOINTS],
-  ['feishu', createFeishuRpcHandler, FEISHU_ENDPOINTS],
-  ['dingtalk', createDingtalkRpcHandler, DINGTALK_ENDPOINTS],
-  ['qq', createQqRpcHandler, QQ_ENDPOINTS],
   ['slack', createSlackRpcHandler, SLACK_ENDPOINTS],
   ['telegram', createTelegramRpcHandler, TELEGRAM_ENDPOINTS],
   ['discord', createDiscordRpcHandler, DISCORD_ENDPOINTS],
   ['whatsapp', createWhatsappRpcHandler, WHATSAPP_ENDPOINTS],
+  ['imessage', createIMessageRpcHandler, IMESSAGE_ENDPOINTS],
+  ['email', createEmailRpcHandler, EMAIL_ENDPOINTS],
+  ['matrix', createMatrixRpcHandler, MATRIX_ENDPOINTS],
 ];
 
 const enabled = (overrides = {}) => {
@@ -93,6 +90,8 @@ function fakeController(botIds) {
     setAccessPolicy: unavailable,
     approveSender: unavailable,
     revokeSender: unavailable,
+    // iMessage merges a permissions projection into its status response.
+    permissions: async () => ({ granted: true }),
   };
 }
 
@@ -224,7 +223,7 @@ test('pending and failed writes never publish an uncommitted context snapshot', 
   await rm(`${path}.tmp`, { recursive: true });
   await store.setContextEnhancement('bot_one', enabled({ groupEnabled: false, directEnabled: false, fields: [], guidance: '' }));
   assert.equal(captureContextEnhancement(provider, 'group'), null);
-  const text = enhanceContextContent('queued text', queuedMessage, () => ({ channel: 'qq' }));
+  const text = enhanceContextContent('queued text', queuedMessage, () => ({ channel: 'slack' }));
   assert.match(text, /saved guidance/);
   assert.match(text, /"botId":"bot_one"/);
   assert.equal(Object.isFrozen(first), true);
@@ -481,8 +480,9 @@ test('shared context RPC payload validator rejects unknown keys and incomplete s
   ]) assert.equal(validContextEnhancementPayload(payload), false);
 });
 
+// WhatsApp is the only remaining channel that still projects a QR flow.
 for (const [channel, createHandler, endpoints] of CHANNELS.filter(([name]) => (
-  !['slack', 'telegram', 'discord'].includes(name)
+  name === 'whatsapp'
 ))) {
   test(`${channel} QR/status projection failure happens before a context save commits`, async (t) => {
     const { path, store } = await fixture(t);
@@ -497,7 +497,7 @@ for (const [channel, createHandler, endpoints] of CHANNELS.filter(([name]) => (
         verificationUrl: 'https://example.test/qr', qrValue: 'whatsapp-qr',
       },
       registration: {
-        state: 'qr_ready', attempt: 1, qrCodeUrl: 'https://accounts.feishu.cn/fixture',
+        state: 'qr_ready', attempt: 1, qrCodeUrl: 'https://accounts.example.test/fixture',
       },
     });
     let projections = 0;

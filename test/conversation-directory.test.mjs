@@ -74,7 +74,7 @@ test('group directories stay beside a generated private directory and repair nes
   const privateKey = 'p2p:alice';
   const nestedKey = 'group:chat:managed:member';
   const freshKey = 'group:other:managed:member';
-  const config = { enabled: true, strategy: 'per-conversation', prefix: 'feishu-' };
+  const config = { enabled: true, strategy: 'per-conversation', prefix: 'telegram-' };
   const store = await new BotWorkspaceStore(path, { defaultWorkspace: root }).load();
   await store.ensure(botId);
   await store.setConversationDirectory(botId, config);

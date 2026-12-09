@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -22,7 +21,7 @@ async function putState(root, channel, botId, value, container = 'bots') {
   await writeFile(join(dir, 'state.json'), typeof value === 'string' ? value : JSON.stringify(value));
 }
 
-test('buildList reads standard bot, Weixin account, and configured Feishu legacy state', async t => {
+test('buildList reads standard bot state', async t => {
   const root = await temporaryHome(t);
   await putState(root, 'matrix', 'matrix-bot', {
     sessions: { 'group:room:!room:example.org': 'session-matrix' },
@@ -31,30 +30,6 @@ test('buildList reads standard bot, Weixin account, and configured Feishu legacy
     sessions: { z_chat: 'session-z', a_chat: 'session-a' },
   });
   await putState(root, 'telegram', 'telegram-empty', { sessions: {} });
-  await putState(root, 'wecom-app', 'wecom-a', {
-    sessions: { 'group:room:42': 'session-wecom' },
-  });
-  await putState(root, 'weixin', 'wx-account', {
-    sessions: { 'direct:wx-user': 'session-weixin' },
-  }, 'accounts');
-  await putState(root, 'feishu', 'feishu-modern', {
-    sessions: { 'group:modern': 'session-feishu-modern' },
-  });
-  await putState(root, 'feishu', 'feishu-legacy', {
-    sessions: { decoy: 'session-feishu-decoy' },
-  });
-  const feishuRoot = join(root, 'integrations', 'dsh-feishu');
-  await mkdir(feishuRoot, { recursive: true });
-  await writeFile(join(feishuRoot, 'config.json'), JSON.stringify({
-    version: 2,
-    bots: [
-      { id: 'feishu-modern', appId: 'cli-modern', secretRef: 'FEISHU_MODERN_SECRET', ownerOpenIds: ['ou-modern'] },
-      { id: 'feishu-legacy', appId: 'cli-legacy', secretRef: 'DSH_FEISHU_APP_SECRET', ownerOpenIds: ['ou-legacy'] },
-    ],
-  }));
-  await writeFile(join(feishuRoot, 'state.json'), JSON.stringify({
-    sessions: { 'group:legacy': 'session-feishu-legacy' },
-  }));
   await putState(root, 'discord', 'broken-bot', '{not-json');
 
   // A legacy/top-level JSON lookalike must not be mistaken for a bot binding.
@@ -63,35 +38,21 @@ test('buildList reads standard bot, Weixin account, and configured Feishu legacy
   }));
 
   const result = await buildList({ dshHome: root });
-  assert.deepEqual(result.channels.map(group => group.channel), ['feishu', 'matrix', 'telegram', 'wecom-app', 'weixin']);
-  assert.equal(result.scannedFiles, 7);
+  assert.deepEqual(result.channels.map(group => group.channel), ['matrix', 'telegram']);
+  // The broken bot warns instead of counting as a scanned file.
+  assert.equal(result.scannedFiles, 3);
   assert.equal(result.warnings.length, 1);
   assert.match(result.warnings[0], /dsh-discord\/broken-bot/);
 
-  const feishu = result.channels[0];
-  assert.deepEqual(feishu.sessions, [
-    { key: 'group:legacy', sessionId: 'session-feishu-legacy', botId: 'feishu-legacy' },
-    { key: 'group:modern', sessionId: 'session-feishu-modern', botId: 'feishu-modern' },
-  ]);
-
-  const matrix = result.channels[1];
+  const matrix = result.channels[0];
   assert.deepEqual(matrix.sessions, [{
     key: 'group:room:!room:example.org', sessionId: 'session-matrix', botId: 'matrix-bot',
   }]);
 
-  const telegram = result.channels[2];
+  const telegram = result.channels[1];
   assert.deepEqual(telegram.sessions.map(row => row.key), ['a_chat', 'z_chat']);
   assert.ok(telegram.sessions.every(row => row.botId === 'telegram-a'));
   assert.ok(!telegram.sessions.some(row => row.sessionId === 'must-not-appear'));
-
-  const wecom = result.channels[3];
-  assert.equal(wecom.sessions[0].botId, 'wecom-a');
-  assert.equal(wecom.sessions[0].sessionId, 'session-wecom');
-
-  const weixin = result.channels[4];
-  assert.deepEqual(weixin.sessions, [
-    { key: 'direct:wx-user', sessionId: 'session-weixin', botId: 'wx-account' },
-  ]);
 });
 
 test('buildList returns an empty directory when integrations do not exist', async t => {
@@ -99,88 +60,23 @@ test('buildList returns an empty directory when integrations do not exist', asyn
   assert.deepEqual(await buildList({ dshHome: root }), { channels: [], scannedFiles: 0, warnings: [] });
 });
 
-test('buildList derives the Feishu v1 legacy identity without migrating its config', async t => {
+test('buildList ignores integration root state without a bot binding', async t => {
   const root = await temporaryHome(t);
-  const integrationRoot = join(root, 'integrations', 'dsh-feishu');
+  await putState(root, 'slack', 'slack-modern', {
+    sessions: { 'group:modern': 'session-slack-modern' },
+  });
+  const integrationRoot = join(root, 'integrations', 'dsh-slack');
   await mkdir(integrationRoot, { recursive: true });
-  const configText = JSON.stringify({ appId: 'cli_v1_legacy', ownerOpenId: 'ou_owner' });
-  await writeFile(join(integrationRoot, 'config.json'), configText);
-  await writeFile(join(integrationRoot, 'state.json'), JSON.stringify({
-    sessions: { 'group:legacy-v1': 'session-feishu-v1' },
-  }));
-  const result = await buildList({ dshHome: root });
-  const botId = `bot_${createHash('sha256').update('cli_v1_legacy').digest('hex').slice(0, 24)}`;
-  assert.deepEqual(result.channels, [{ channel: 'feishu', sessions: [
-    { key: 'group:legacy-v1', sessionId: 'session-feishu-v1', botId },
-  ] }]);
-  assert.equal(await readFile(join(integrationRoot, 'config.json'), 'utf8'), configText);
-});
-
-test('buildList trims Feishu v2 legacy identity fields without rewriting config', async t => {
-  const root = await temporaryHome(t);
-  const integrationRoot = join(root, 'integrations', 'dsh-feishu');
-  await putState(root, 'feishu', 'feishu-legacy', {
-    sessions: { decoy: 'session-feishu-decoy' },
-  });
-  const configText = JSON.stringify({
-    version: 2,
-    bots: [{
-      id: '  feishu-legacy  ',
-      appId: '  cli-legacy  ',
-      secretRef: '  DSH_FEISHU_APP_SECRET  ',
-      ownerOpenIds: ['ou-legacy'],
-    }],
-  });
-  await writeFile(join(integrationRoot, 'config.json'), configText);
-  await writeFile(join(integrationRoot, 'state.json'), JSON.stringify({
-    sessions: { 'group:legacy': 'session-feishu-legacy' },
-  }));
-  const result = await buildList({ dshHome: root });
-  assert.deepEqual(result.channels, [{ channel: 'feishu', sessions: [
-    { key: 'group:legacy', sessionId: 'session-feishu-legacy', botId: 'feishu-legacy' },
-  ] }]);
-  assert.equal(await readFile(join(integrationRoot, 'config.json'), 'utf8'), configText);
-});
-
-test('buildList trims Feishu v1 legacy identity fields without rewriting config', async t => {
-  const root = await temporaryHome(t);
-  const integrationRoot = join(root, 'integrations', 'dsh-feishu');
-  await putState(root, 'feishu', 'feishu-v1-id', {
-    sessions: { decoy: 'session-feishu-decoy' },
-  });
-  const configText = JSON.stringify({
-    id: '  feishu-v1-id  ',
-    appId: '  cli-v1-legacy  ',
-    secretRef: '  DSH_FEISHU_APP_SECRET  ',
-    ownerOpenId: 'ou-owner',
-  });
-  await writeFile(join(integrationRoot, 'config.json'), configText);
-  await writeFile(join(integrationRoot, 'state.json'), JSON.stringify({
-    sessions: { 'group:legacy-v1': 'session-feishu-v1' },
-  }));
-  const result = await buildList({ dshHome: root });
-  assert.deepEqual(result.channels, [{ channel: 'feishu', sessions: [
-    { key: 'group:legacy-v1', sessionId: 'session-feishu-v1', botId: 'feishu-v1-id' },
-  ] }]);
-  assert.equal(await readFile(join(integrationRoot, 'config.json'), 'utf8'), configText);
-});
-
-test('buildList ignores Feishu root state without a legacy bot config', async t => {
-  const root = await temporaryHome(t);
-  await putState(root, 'feishu', 'feishu-modern', {
-    sessions: { 'group:modern': 'session-feishu-modern' },
-  });
-  const integrationRoot = join(root, 'integrations', 'dsh-feishu');
   await writeFile(join(integrationRoot, 'config.json'), JSON.stringify({
     version: 2,
-    bots: [{ id: 'feishu-modern', appId: 'cli-modern', secretRef: 'FEISHU_MODERN_SECRET', ownerOpenIds: ['ou-modern'] }],
+    bots: [{ id: 'slack-modern', appId: 'T0MODERN', ownerOpenIds: ['ou-modern'] }],
   }));
   await writeFile(join(integrationRoot, 'state.json'), JSON.stringify({
-    sessions: { decoy: 'session-feishu-decoy' },
+    sessions: { decoy: 'session-slack-decoy' },
   }));
   const result = await buildList({ dshHome: root });
-  assert.deepEqual(result.channels, [{ channel: 'feishu', sessions: [
-    { key: 'group:modern', sessionId: 'session-feishu-modern', botId: 'feishu-modern' },
+  assert.deepEqual(result.channels, [{ channel: 'slack', sessions: [
+    { key: 'group:modern', sessionId: 'session-slack-modern', botId: 'slack-modern' },
   ] }]);
   assert.equal(result.scannedFiles, 1);
 });
@@ -217,9 +113,9 @@ test('session.read returns only the bound session append-origin human transcript
   const root = await temporaryHome(t);
   await putState(root, 'matrix', 'matrix-bot', { sessions: { room: 'session-matrix' } });
   await putState(root, 'matrix', 'matrix-other', { sessions: { room: 'session-other' } });
-  await putState(root, 'weixin', 'wx-account', {
-    sessions: { 'direct:wx-user': 'session-weixin' },
-  }, 'accounts');
+  await putState(root, 'slack', 'slack-account', {
+    sessions: { 'direct:slack-user': 'session-slack' },
+  });
   const reads = [];
   const events = [
     { type: 'user/message', seq: 0, time: 100, surfaceOp: 'append', data: {
@@ -295,12 +191,12 @@ test('session.read returns only the bound session append-origin human transcript
   assert.equal(earlier.value.hasMore, false);
   assert.deepEqual(earlier.value.messages.map(message => message.text), ['第一条用户消息', '第一条助手回复']);
 
-  const weixin = await call({
-    channel: 'weixin', key: 'direct:wx-user', botId: 'wx-account', sessionId: 'session-weixin',
+  const slack = await call({
+    channel: 'slack', key: 'direct:slack-user', botId: 'slack-account', sessionId: 'session-slack',
   });
-  assert.equal(weixin.ok, true);
-  assert.equal(weixin.value.total, 3);
-  assert.deepEqual(weixin.value.messages.map(message => message.text), [
+  assert.equal(slack.ok, true);
+  assert.equal(slack.value.total, 3);
+  assert.deepEqual(slack.value.messages.map(message => message.text), [
     '第一条用户消息', '第一条助手回复', '第二条用户消息',
   ]);
 
@@ -313,7 +209,7 @@ test('session.read returns only the bound session append-origin human transcript
     assert.equal(denied.ok, false);
     assert.equal(denied.error.code, 'channel-session/not-bound');
   }
-  assert.deepEqual(reads, ['session-matrix', 'session-matrix', 'session-weixin']);
+  assert.deepEqual(reads, ['session-matrix', 'session-matrix', 'session-slack']);
 });
 
 test('installer disposes both the RPC route and the Cordis query injection', () => {

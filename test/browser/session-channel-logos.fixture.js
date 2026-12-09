@@ -27,7 +27,7 @@ const initial = Object.entries(SESSION_CHANNEL_LABELS).map(([channel, labels], i
 }));
 initial.push({ id: 'web', title: '普通 Web 会话' });
 let rows = initial;
-let selected = 'weixin';
+let selected = 'telegram';
 let expanded = true;
 let editing = false;
 let unsupported = false;
@@ -48,7 +48,7 @@ function render() {
       },
       h('span', { className: 'status', 'aria-label': '已完成' }, '·'),
       h('span', { className: productionNames ? '_dsh_title' : '_title_dsh_170', id: `title-${row.id}` },
-        editing && row.id === 'weixin' ? h('input', { defaultValue: row.title, 'aria-label': '重命名' }) : row.title),
+        editing && row.id === 'telegram' ? h('input', { defaultValue: row.title, 'aria-label': '重命名' }) : row.title),
       h('span', { className: 'time' }, '刚刚'),
       h('button', { 'aria-label': `会话操作 ${row.title}`, onClick: (event) => { event.stopPropagation(); menus += 1; } }, '⋯')))
         : null)),
@@ -57,11 +57,11 @@ function render() {
       h('h1', null, '渠道，一眼可见'),
       h('p', null, '复用现有渠道 Logo，保留 DSH 自动生成的标题。'),
       h('div', { className: 'message' }, h('strong', null, '聊天正文保持原样'),
-        h('p', { id: 'chat-prefix' }, '微信 · 这是一条普通聊天消息'), h('div', { id: 'stream' })),
+        h('p', { id: 'chat-prefix' }, 'Telegram · 这是一条普通聊天消息'), h('div', { id: 'stream' })),
       h('section', { className: 'search' }, h('h2', null, '搜索结果'),
         h('button', { id: 'search-row', className: '_searchResultRow_dsh_25', role: 'treeitem', 'aria-selected': false },
           h('span', { className: '_searchResultHeading_dsh_305' },
-            h('span', { id: 'search-title', className: '_searchResultTitle_dsh_313' }, '飞书 · 分析客户反馈')),
+            h('span', { id: 'search-title', className: '_searchResultTitle_dsh_313' }, 'Telegram · 分析客户反馈')),
           h('small', null, 'dsh-im · 找到一条相关会话'))),
       h('p', { className: 'note' }, '测试页面，非运行中的 DSH 会话。'))));
 }
@@ -72,41 +72,41 @@ const decorated = () => initial.slice(0, -1).every((row) => title(row.id)?.getAt
 
 async function run() {
   render();
-  await until(() => title('weixin'), 'React fixture did not mount');
-  const originalNode = title('weixin').firstChild;
-  const originalText = title('weixin').textContent;
+  await until(() => title('telegram'), 'React fixture did not mount');
+  const originalNode = title('telegram').firstChild;
+  const originalText = title('telegram').textContent;
   let dispose = installSessionChannelLogos();
   await until(decorated, 'channel logos did not load');
-  assert(title('weixin').firstChild === originalNode && title('weixin').textContent === originalText, 'React text was changed');
+  assert(title('telegram').firstChild === originalNode && title('telegram').textContent === originalText, 'React text was changed');
   assert(!title('web').hasAttribute(mark) && !document.getElementById('chat-prefix').hasAttribute(mark), 'unrelated text was decorated');
   assert(document.querySelectorAll('svg').length === 0, 'SVG nodes were inserted into the React tree');
-  const before = getComputedStyle(title('weixin'), '::before');
-  const after = getComputedStyle(title('weixin'), '::after');
+  const before = getComputedStyle(title('telegram'), '::before');
+  const after = getComputedStyle(title('telegram'), '::after');
   assert(before.backgroundImage.startsWith('url("data:image/svg+xml,'), 'logo is not a local SVG');
   assert(before.width === '16px' && before.pointerEvents === 'none', 'logo changes the hit target');
-  assert(after.content.includes(titles[0]) && after.content.endsWith('/ ""'), 'visual title or accessible alternative is wrong');
-  assert(getComputedStyle(title('weixin')).fontSize === '14px', 'Host typography changed');
-  assert(title('weixin').getBoundingClientRect().height === 20, 'row title height changed');
-  await until(() => document.getElementById('search-title').getAttribute(mark) === 'feishu', 'search result is missing its logo');
+  assert(after.content.includes(titles[1]) && after.content.endsWith('/ ""'), 'visual title or accessible alternative is wrong');
+  assert(getComputedStyle(title('telegram')).fontSize === '14px', 'Host typography changed');
+  assert(title('telegram').getBoundingClientRect().height === 20, 'row title height changed');
+  await until(() => document.getElementById('search-title').getAttribute(mark) === 'telegram', 'search result is missing its logo');
   assert(document.getElementById('search-title').getBoundingClientRect().width > 100, 'content-sized search title collapsed');
   checks.push('all channel SVGs, original text/node identity, typography, accessibility CSS, Web/chat exclusion, search');
 
-  title('qq').click();
+  title('discord').click();
   await tick();
-  assert(opens === 1 && selected === 'qq', 'opening the original row stopped working');
-  document.querySelector('#row-qq button').click();
+  assert(opens === 1 && selected === 'discord', 'opening the original row stopped working');
+  document.querySelector('#row-discord button').click();
   await tick();
   assert(menus === 1 && opens === 1, 'row action click propagation changed');
-  assert(document.getElementById('row-qq').draggable, 'drag support was changed');
+  assert(document.getElementById('row-discord').draggable, 'drag support was changed');
   checks.push('original row clicks, menu propagation, and draggable state');
 
   // DSH's useTitleMarquee scrolls this same span and publishes these fade hooks.
   // A fixed, ellipsized replacement must not hide the tail during that scroll.
   const longTitle = '检查滚动标题的完整内容与最后字符 · '.repeat(8) + 'END';
-  rows = initial.map((row) => row.id === 'weixin' ? { ...row, title: `微信 · ${longTitle}` } : row);
+  rows = initial.map((row) => row.id === 'telegram' ? { ...row, title: `Telegram · ${longTitle}` } : row);
   render();
-  await until(() => title('weixin').getAttribute(text) === longTitle, 'long title was not reflected');
-  const scrolling = title('weixin');
+  await until(() => title('telegram').getAttribute(text) === longTitle, 'long title was not reflected');
+  const scrolling = title('telegram');
   const scrollingNode = scrolling.firstChild;
   const range = scrolling.scrollWidth - scrolling.clientWidth;
   assert(range > 16, 'long title does not overflow');
@@ -140,32 +140,32 @@ async function run() {
   assert(scrolling.scrollLeft === 0, 'leaving did not return the title to its start');
   checks.push('long-title marquee start, middle, far edge, and resting ellipsis');
 
-  rows = initial.map((row) => row.id === 'weixin' ? { ...row, title: '微信 · 更新后的标题 👨‍👩‍👧‍👦 <img src=x> "原样显示"' } : row);
+  rows = initial.map((row) => row.id === 'telegram' ? { ...row, title: 'Telegram · 更新后的标题 👨‍👩‍👧‍👦 <img src=x> "原样显示"' } : row);
   render();
-  await until(() => title('weixin').getAttribute(text)?.includes('更新后的标题'), 'React title update was not reflected');
-  assert(title('weixin').firstChild === originalNode, 'React had to replace its text node');
-  assert(!title('weixin').querySelector('img'), 'title content became HTML');
-  rows = initial.map((row) => row.id === 'weixin' ? { ...row, title: 'Slack · Reused row' } : row);
+  await until(() => title('telegram').getAttribute(text)?.includes('更新后的标题'), 'React title update was not reflected');
+  assert(title('telegram').firstChild === originalNode, 'React had to replace its text node');
+  assert(!title('telegram').querySelector('img'), 'title content became HTML');
+  rows = initial.map((row) => row.id === 'telegram' ? { ...row, title: 'Slack · Reused row' } : row);
   render();
-  await until(() => title('weixin').getAttribute(mark) === 'slack', 'reused row retained stale logo');
-  rows = initial.map((row) => row.id === 'weixin' ? { ...row, title: '普通更新标题' } : row);
+  await until(() => title('telegram').getAttribute(mark) === 'slack', 'reused row retained stale logo');
+  rows = initial.map((row) => row.id === 'telegram' ? { ...row, title: '普通更新标题' } : row);
   render();
-  await until(() => !title('weixin').hasAttribute(mark), 'unprefixed title stayed hidden');
+  await until(() => !title('telegram').hasAttribute(mark), 'unprefixed title stayed hidden');
   rows = initial;
   render();
   await until(decorated, 'prefix did not restore');
   editing = true;
   render();
-  await until(() => !title('weixin').hasAttribute(mark), 'inline rename input was covered');
+  await until(() => !title('telegram').hasAttribute(mark), 'inline rename input was covered');
   editing = false;
   render();
   await until(decorated, 'logo did not return after rename input');
   checks.push('automatic title updates, reused rows, plain titles, literal markup, inline rename');
 
-  const removed = title('weixin');
+  const removed = title('telegram');
   expanded = false;
   render();
-  await until(() => !title('weixin'), 'collapse did not unmount rows');
+  await until(() => !title('telegram'), 'collapse did not unmount rows');
   await tick();
   assert(!removed.hasAttribute(mark), 'detached row retained adapter attributes');
   expanded = true;
@@ -173,7 +173,7 @@ async function run() {
   await until(decorated, 'expanded rows were not decorated');
   unsupported = true;
   render();
-  await until(() => !title('weixin').hasAttribute(mark), 'unknown Host structure did not fall back');
+  await until(() => !title('telegram').hasAttribute(mark), 'unknown Host structure did not fall back');
   unsupported = false;
   productionNames = true;
   render();
@@ -182,7 +182,7 @@ async function run() {
 
   let titleMutations = 0;
   const observer = new MutationObserver((records) => { titleMutations += records.length; });
-  observer.observe(title('weixin'), { attributes: true, childList: true, characterData: true, subtree: true });
+  observer.observe(title('telegram'), { attributes: true, childList: true, characterData: true, subtree: true });
   for (let index = 0; index < 100; index += 1) document.getElementById('stream').appendChild(document.createTextNode('.'));
   await tick();
   observer.disconnect();
@@ -199,19 +199,19 @@ async function run() {
   assert(!document.querySelector('[data-plugin-css="dsh-im-session-channel-logos"]'), 'unload left a stylesheet');
   render();
   await tick();
-  assert(!title('weixin').hasAttribute(mark), 'unloaded observer is still running');
+  assert(!title('telegram').hasAttribute(mark), 'unloaded observer is still running');
   checks.push('shared lifecycle, complete unload, no zombie observer');
 
   const RealImage = window.Image;
   window.Image = class BlockedImage { set src(value) { this.value = value; } };
   dispose = installSessionChannelLogos();
   await tick();
-  assert(!title('weixin').hasAttribute(mark), 'a blocked logo hid its text fallback');
+  assert(!title('telegram').hasAttribute(mark), 'a blocked logo hid its text fallback');
   dispose();
   window.Image = RealImage;
   checks.push('blocked image/CSP fallback');
 
-  selected = 'weixin';
+  selected = 'telegram';
   render();
   dispose = installSessionChannelLogos();
   await until(decorated, 'reload did not restore all logos');

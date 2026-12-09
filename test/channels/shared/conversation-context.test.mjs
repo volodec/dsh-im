@@ -43,15 +43,6 @@ test('conversation key codecs reproduce the established on-disk keys byte for by
     chatId: '!BrESOucPXQfqxaQTiw:el.weetar.com',
     threadId: '$FWLVNgabc:el.weetar.com',
   })), 'group:room:!BrESOucPXQfqxaQTiw:el.weetar.com$$FWLVNgabc:el.weetar.com');
-  deepStrictEqual(encodeConversationRouteKey(buildConversationRoute({
-    channel: 'feishu',
-    chatId: 'oc_abc',
-  })), 'group:oc_abc');
-  deepStrictEqual(encodeConversationRouteKey(buildConversationRoute({
-    channel: 'feishu',
-    chatId: 'oc_abc',
-    threadId: 'om_root',
-  })), 'group:oc_abc:thread:om_root');
 });
 
 test('route building freezes the scope discriminant and refuses keys it cannot encode', () => {
@@ -61,9 +52,6 @@ test('route building freezes the scope discriminant and refuses keys it cannot e
   throws(() => buildConversationRoute({ channel: '', chatId: '!r:x' }), TypeError);
   throws(() => buildConversationRoute({ channel: 'matrix' }), TypeError);
   throws(() => encodeConversationRouteKey({ channel: 'nope', scope: 'group', chatId: 'x' }), TypeError);
-  throws(() => encodeConversationRouteKey(buildConversationRoute({
-    channel: 'feishu', chatId: '@user:x', senderId: '@user:x', kind: 'direct',
-  })), TypeError);
 });
 
 test('the trigger table encodes the whole product rule set', () => {

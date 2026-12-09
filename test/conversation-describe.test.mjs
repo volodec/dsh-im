@@ -48,9 +48,9 @@ test('a telegram forum topic yields chat id and thread id', () => {
   });
 });
 
-test('a feishu thread keeps both ids', () => {
-  assert.deepEqual(parseConversationKey('group:oc_abc:thread:om_1'), {
-    chatType: 'thread', chatId: 'oc_abc', threadId: 'om_1', senderId: null,
+test('an explicit thread form keeps both ids', () => {
+  assert.deepEqual(parseConversationKey('group:chat-42:thread:msg-7'), {
+    chatType: 'thread', chatId: 'chat-42', threadId: 'msg-7', senderId: null,
   });
 });
 
@@ -74,9 +74,9 @@ test('a matrix direct chat keeps the whole user id, colons included', () => {
 
 test('p2p and c2c private keys name the sender', () => {
   for (const [key, channel, id] of [
-    ['p2p:ou_abc', 'feishu', 'ou_abc'],
-    ['p2p:wxid_1', 'weixin', 'wxid_1'],
-    ['c2c:OPENID1', 'qq', 'OPENID1'],
+    ['p2p:user-a', 'telegram', 'user-a'],
+    ['p2p:user-b', 'slack', 'user-b'],
+    ['c2c:user-c', 'discord', 'user-c'],
   ]) {
     assert.deepEqual(parseConversationKey(key, { channel }), {
       chatType: 'dm', chatId: null, threadId: null, senderId: id,

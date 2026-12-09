@@ -488,15 +488,15 @@ test('DeliveryService marks explicit remote Harness channels unavailable for Ses
 
 function checkedFixture() {
   const service = createDeliveryService();
-  const adapter = memoryAdapter({channel: 'feishu'});
+  const adapter = memoryAdapter({channel: 'telegram'});
   const fingerprint = 'a'.repeat(64);
-  adapter.describeAccount = async () => ({version: 1, botId: 'bot_one', channel: 'feishu',
+  adapter.describeAccount = async () => ({version: 1, botId: 'bot_one', channel: 'telegram',
     connected: true, capabilities: ['proactive-text-checked'], account: {fingerprint}});
   return {service, adapter, fingerprint};
 }
 
 async function checkedTarget(fx) {
-  const target = {targetId: 'self', kind: 'user', route: {openId: 'ou_self'}};
+  const target = {targetId: 'self', kind: 'chat', route: {chatId: '88'}};
   await fx.service.createTarget('bot_one', target);
   const {createHash} = await import('node:crypto');
   return createHash('sha256').update(JSON.stringify({kind: target.kind, route: target.route})).digest('hex');
@@ -508,7 +508,7 @@ test('checked sending rejects changed targets and account identities before a si
   await assert.rejects(fx.service.sendChecked('bot_one', 'self', 'hello', {
     expectedFingerprint: 'b'.repeat(64), expectedTargetDigest: digest,
   }), {code: 'account-changed'});
-  await fx.service.updateTarget('bot_one', 'self', {kind: 'user', route: {openId: 'ou_other'}});
+  await fx.service.updateTarget('bot_one', 'self', {kind: 'chat', route: {chatId: '99'}});
   await assert.rejects(fx.service.sendChecked('bot_one', 'self', 'hello', {
     expectedFingerprint: fx.fingerprint, expectedTargetDigest: digest,
   }), {code: 'target-changed'});
@@ -520,13 +520,13 @@ test('checked sending freezes the authorized route across an alias edit during a
   const digest = await checkedTarget(fx);
   const describe = fx.adapter.describeAccount;
   fx.adapter.describeAccount = async () => {
-    await fx.adapter.updateTarget('bot_one', 'self', {kind: 'user', route: {openId: 'ou_other'}});
+    await fx.adapter.updateTarget('bot_one', 'self', {kind: 'chat', route: {chatId: '99'}});
     return describe();
   };
   assert.deepEqual(await fx.service.sendChecked('bot_one', 'self', 'hello', {
     expectedFingerprint: fx.fingerprint, expectedTargetDigest: digest,
   }), {sent: true});
-  assert.deepEqual(fx.adapter.sends[0][1].route, {openId: 'ou_self'});
+  assert.deepEqual(fx.adapter.sends[0][1].route, {chatId: '88'});
   assert.equal(fx.adapter.sends[0][3].expectedFingerprint, fx.fingerprint);
 });
 
@@ -560,27 +560,6 @@ test('checked account discovery fences replacement even when the same adapter ob
   await assert.rejects(service.describeBot('bot_one'), {code: 'capability-unavailable'});
   assert.equal(calls, 1);
   assert.equal(adapter.sends.length, 0);
-});
-
-test('checked receipt requires capability and exact frozen group correspondence, never resends', async () => {
-  const fx = checkedFixture(); fx.service.registerAdapter(fx.adapter);
-  const target = { targetId: 'group', kind: 'group', route: { chatId: 'oc_group' } };
-  await fx.service.createTarget('bot_one', target);
-  const { createHash } = await import('node:crypto');
-  const expectedTargetDigest = createHash('sha256').update(JSON.stringify({ kind: target.kind, route: target.route })).digest('hex');
-  const options = { expectedFingerprint: fx.fingerprint, expectedTargetDigest, receipt: true };
-  await assert.rejects(fx.service.sendChecked('bot_one', 'group', 'report', options), { code: 'capability-unavailable' });
-  assert.equal(fx.adapter.sends.length, 0);
-  fx.adapter.describeAccount = async () => ({ version: 1, capabilities: ['proactive-text-checked', 'proactive-receipt-checked'], account: { fingerprint: fx.fingerprint } });
-  let calls = 0;
-  fx.adapter.sendText = async (_id, saved, _text, opts) => {
-    calls++; assert.equal(saved.route.chatId, 'oc_group'); assert.equal(opts.receipt, true);
-    return { sent: true, receipt: { version: 1, messageId: 'om_report', conversationId: 'oc_group', secret: 'not exposed' } };
-  };
-  assert.deepEqual(await fx.service.sendChecked('bot_one', 'group', 'report', options), { sent: true, receipt: { version: 1, messageId: 'om_report', conversationId: 'oc_group' } });
-  fx.adapter.sendText = async () => { calls++; return { sent: true, receipt: { version: 1, messageId: 'om_other', conversationId: 'oc_other' } }; };
-  await assert.rejects(fx.service.sendChecked('bot_one', 'group', 'report', options), { code: 'send-result-unknown' });
-  assert.equal(calls, 2);
 });
 
 test('consumer replacement aborts the old account lease and stale dispose cannot remove its successor', async () => {
@@ -623,7 +602,7 @@ test('a reply waiting for provider preflight cannot send after its Registration 
 test('optional checked history refuses legacy adapters and preserves public read refusals', async () => {
  const fx=checkedFixture();fx.service.registerAdapter(fx.adapter);
  await assert.rejects(fx.service.historyChecked('bot_one',{}, {}, {expectedFingerprint:fx.fingerprint}),{code:'capability-unavailable'});
- for(const code of ['history-permission-denied','stale-route','thread-unavailable','untrusted-source']) {
+ for(const code of ['history-unavailable']) {
   fx.adapter.historyChecked=async()=>{throw Object.assign(new Error('refused'),{code});};
   await assert.rejects(fx.service.historyChecked('bot_one',{}, {}, {expectedFingerprint:fx.fingerprint}),{code});
  }
@@ -660,8 +639,8 @@ function approvalAdapter(channel, keys, { present = async () => true } = {}) {
 for (const scenario of ['aliases', 'multiple-chats', 'unresolved', 'unsupported', 'failed']) {
   test(`synced questions: ${scenario} routes to one private chat or sends a desktop notice`, async () => {
     const service = createDeliveryService();
-    const keys = scenario === 'multiple-chats' ? ['p2p:a', 'p2p:b'] : ['p2p:a', 'p2p:a'];
-    const { adapter, notices } = approvalAdapter('feishu', keys);
+    const keys = scenario === 'multiple-chats' ? ['direct:1', 'direct:2'] : ['direct:1', 'direct:1'];
+    const { adapter, notices } = approvalAdapter('telegram', keys);
     const offered = [];
     adapter.describeSessionSyncQuestionTarget = (_bot, id) => {
       if (scenario === 'unresolved' && id === 'target1') throw new Error('binding unavailable');
@@ -682,7 +661,7 @@ for (const scenario of ['aliases', 'multiple-chats', 'unresolved', 'unsupported'
   });
 }
 
-for (const channel of ['feishu', 'weixin', 'dingtalk', 'wecom', 'wecom-app', 'qq', 'telegram', 'slack', 'discord', 'whatsapp', 'matrix']) {
+for (const channel of ['telegram', 'slack', 'discord', 'whatsapp', 'matrix']) {
   test(`${channel}: one real bound private chat gets one approval despite target aliases`, async () => {
     const service = createDeliveryService();
     const { adapter, offers, notices } = approvalAdapter(channel, ['private:actor', 'private:actor']);
@@ -699,7 +678,7 @@ for (const channel of ['feishu', 'weixin', 'dingtalk', 'wecom', 'wecom-app', 'qq
 
 test('multiple bound chats receive a Web notice and cannot compete for approval', async () => {
   const service = createDeliveryService();
-  const first = approvalAdapter('feishu', ['p2p:a']);
+  const first = approvalAdapter('slack', ['direct:1']);
   const second = approvalAdapter('telegram', ['direct:2']);
   service.registerAdapter(first.adapter);
   service.registerAdapter(second.adapter);
@@ -726,7 +705,7 @@ for (const channel of ['imessage', 'email', 'office']) {
 
 test('an unresolved second binding cannot make the first chat look unique', async () => {
   const service = createDeliveryService();
-  const first = approvalAdapter('feishu', ['p2p:a']);
+  const first = approvalAdapter('slack', ['direct:1']);
   const second = approvalAdapter('telegram', ['direct:2']);
   second.adapter.describeSessionSyncApprovalTarget = () => { throw new Error('state unavailable'); };
   service.registerAdapter(first.adapter);

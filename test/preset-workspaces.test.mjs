@@ -12,8 +12,6 @@ import {
 import { ConversationStateStore } from '../src/channels/shared/conversation-state-store.mjs';
 import { askInWorkspaceSession } from '../src/channels/shared/workspace-session.mjs';
 import { runWorkspaceCommand, workspacePathSnapshot } from '../src/channels/shared/workspace-command.mjs';
-import { qqMenuView } from '../src/channels/qq/qq-menu.mjs';
-import { dingtalkMenuSnapshot } from '../src/channels/dingtalk/dingtalk-menu.mjs';
 
 const catalog = {
   defaultId: 'standard',
@@ -201,7 +199,7 @@ test('grouping is off by default, including preset changes and subsequent new se
   assert.equal(f.sessions[0].options.agentPreset, 'research');
 });
 
-test('conversation overrides and Feishu directory isolation take precedence over grouping', async (t) => {
+test('conversation overrides and conversation directory isolation take precedence over grouping', async (t) => {
   const f = await fixture(t);
   const workspaces = await new BotWorkspaceStore(join(f.root, 'workspaces.json'), {
     defaultWorkspace: f.base, groupByAgentPreset: true,
@@ -290,18 +288,6 @@ test('after /new the list follows the next preset without creating a session', a
   assert.ok(listing.message.includes(f.grouped.sessionId), listing.message);
   assert.equal(f.sessions.length, 2);
   assert.equal(f.state.sessionFor('grouped'), null);
-});
-
-test('QQ and DingTalk menu session choices resolve the group after restart', async (t) => {
-  const f = await conversationFixture(t);
-  const scope = await f.reload();
-  const qq = await qqMenuView('sessions', scope.harness, scope.state, 'grouped');
-  assert.ok(JSON.stringify(qq).includes(`/session ${f.grouped.sessionId}`));
-  assert.ok(!JSON.stringify(qq).includes(`/session ${f.old.sessionId}`));
-  const dingtalk = await dingtalkMenuSnapshot(scope.harness, scope.state, 'grouped');
-  assert.equal(dingtalk.sessionWorkspace, join(f.base, 'presets', 'research'));
-  assert.ok(dingtalk.selections.session.some(([, command]) => command === `/session ${f.grouped.sessionId}`));
-  assert.ok(!dingtalk.selections.session.some(([, command]) => command === `/session ${f.old.sessionId}`));
 });
 
 test('a workspace switch during registry lookup cannot publish a stale group', async (t) => {

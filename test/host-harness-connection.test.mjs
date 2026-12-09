@@ -6,8 +6,7 @@ import { inject as hostInject } from '../plugin-src/host/index.mjs';
 import { toPosixPath } from './support/filesystem.mjs';
 
 const IM_CHANNELS = [
-  'weixin', 'feishu', 'dingtalk', 'wecom', 'qq',
-  'slack', 'telegram', 'discord', 'whatsapp', 'matrix', 'wecom-app', 'imessage', 'email',
+  'slack', 'telegram', 'discord', 'whatsapp', 'matrix', 'imessage', 'email',
 ];
 
 function modernContext(extra = {}) {
@@ -89,12 +88,6 @@ async function assembledHarness(channel, ctx, config = {}, inspect) {
     HarnessClient: Harness,
     Controller,
     Runtime,
-    FeishuRuntime: Runtime,
-    api: {},
-    deviceAuth: {},
-    qrAuth: {},
-    lark: {},
-    proxyEnv: {},
     workspaces: {
       async reconcile() {},
       async ensure() {},

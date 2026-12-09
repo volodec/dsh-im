@@ -7,10 +7,9 @@ import { setImHostLanguage } from '../src/channels/shared/i18n.mjs';
 import { createImHostPlugin, inject, name } from '../plugin-src/host/index.mjs';
 
 const NO_CHANNELS = Object.freeze({
-  applyFeishu: async () => {}, applyWeixin: async () => {}, applyDingtalk: async () => {},
-  applyWecom: async () => {}, applyWecomApp: async () => {}, applyQq: async () => {},
-  applySlack: async () => {}, applyDiscord: async () => {}, applyWhatsapp: async () => {},
-  applyIMessage: async () => {}, applyOffice: async () => {},
+  applySlack: async () => {}, applyTelegram: async () => {}, applyDiscord: async () => {},
+  applyWhatsapp: async () => {}, applyIMessage: async () => {}, applyEmail: async () => {},
+  applyMatrix: async () => {}, applyOffice: async () => {},
 });
 
 test('Host forwards its management authority to both general settings and updates', async () => {
@@ -108,32 +107,26 @@ test('Host composes IM channels and the AI Office connector inside one plugin co
   const deliveryService = { marker: 'shared-delivery-service' };
   const plugin = createImHostPlugin({
     createDeliveryService: () => deliveryService,
-    applyFeishu: async (ctx, config) => calls.push(['feishu', ctx, config]),
-    applyWeixin: async (ctx, config) => calls.push(['weixin', ctx, config]),
-    applyDingtalk: async (ctx, config) => calls.push(['dingtalk', ctx, config]),
-    applyWecom: async (ctx, config) => calls.push(['wecom', ctx, config]),
-    applyQq: async (ctx, config) => calls.push(['qq', ctx, config]),
     applySlack: async (ctx, config) => calls.push(['slack', ctx, config]),
     applyTelegram: async (ctx, config) => calls.push(['telegram', ctx, config]),
     applyDiscord: async (ctx, config) => calls.push(['discord', ctx, config]),
     applyWhatsapp: async (ctx, config) => calls.push(['whatsapp', ctx, config]),
     applyIMessage: async (ctx, config) => calls.push(['imessage', ctx, config]),
+    applyEmail: async (ctx, config) => calls.push(['email', ctx, config]),
+    applyMatrix: async (ctx, config) => calls.push(['matrix', ctx, config]),
     applyOffice: async (ctx, config) => calls.push(['office', ctx, config]),
   });
   const ctx = { marker: 'shared-context' };
   const config = {
     rpcAuthority: 'trusted-host',
     groupByAgentPreset: true,
-    feishu: { domain: 'feishu', groupByAgentPreset: false },
-    weixin: { timeout: 30 },
-    dingtalk: { replyTimeoutMs: 60_000 },
-    wecom: { replyTimeoutMs: 60_000 },
-    qq: { replyTimeoutMs: 60_000 },
     slack: { replyTimeoutMs: 60_000 },
     telegram: { replyTimeoutMs: 60_000 },
     discord: { replyTimeoutMs: 60_000 },
     whatsapp: { replyTimeoutMs: 60_000 },
     imessage: { replyTimeoutMs: 60_000 },
+    email: { replyTimeoutMs: 60_000 },
+    matrix: { replyTimeoutMs: 60_000 },
     office: { heartbeatSeconds: 30 },
   };
 
@@ -146,16 +139,13 @@ test('Host composes IM channels and the AI Office connector inside one plugin co
     'typertGateway',
   ]);
   assert.deepEqual(calls, [
-    ['feishu', ctx, { groupByAgentPreset: true, ...config.feishu, rpcAuthority: 'trusted-host', deliveryService }],
-    ['weixin', ctx, { groupByAgentPreset: true, ...config.weixin, rpcAuthority: 'trusted-host', deliveryService }],
-    ['dingtalk', ctx, { groupByAgentPreset: true, ...config.dingtalk, rpcAuthority: 'trusted-host', deliveryService }],
-    ['wecom', ctx, { groupByAgentPreset: true, ...config.wecom, rpcAuthority: 'trusted-host', deliveryService }],
-    ['qq', ctx, { groupByAgentPreset: true, ...config.qq, rpcAuthority: 'trusted-host', deliveryService }],
     ['slack', ctx, { groupByAgentPreset: true, ...config.slack, rpcAuthority: 'trusted-host', deliveryService }],
     ['telegram', ctx, { groupByAgentPreset: true, ...config.telegram, rpcAuthority: 'trusted-host', deliveryService }],
     ['discord', ctx, { groupByAgentPreset: true, ...config.discord, rpcAuthority: 'trusted-host', deliveryService }],
     ['whatsapp', ctx, { groupByAgentPreset: true, ...config.whatsapp, rpcAuthority: 'trusted-host', deliveryService }],
     ['imessage', ctx, { groupByAgentPreset: true, ...config.imessage, rpcAuthority: 'trusted-host', deliveryService }],
+    ['email', ctx, { groupByAgentPreset: true, ...config.email, rpcAuthority: 'trusted-host', deliveryService }],
+    ['matrix', ctx, { groupByAgentPreset: true, ...config.matrix, rpcAuthority: 'trusted-host', deliveryService }],
     ['office', ctx, { groupByAgentPreset: true, ...config.office, rpcAuthority: 'trusted-host' }],
   ]);
 });
@@ -330,7 +320,7 @@ test('Host installs channel prefixes through the real Cordis sessions dependency
   const data = { title: '自动标题', messageSeqs: [0], source: { kind: 'fallback' } };
   const events = [{ type: 'session/title', seq: 1, data }];
   const session = {
-    id: 'weixin-old-session',
+    id: 'telegram-old-session',
     snapshotEvents: () => events.slice(),
     append(type, value) { events.push({ type, data: value, seq: events.length + 1 }); },
   };
@@ -349,7 +339,7 @@ test('Host installs channel prefixes through the real Cordis sessions dependency
   t.after(() => host.dispose());
   await host.await();
   await new Promise((done) => setTimeout(done, 0));
-  assert.deepEqual(events.at(-1).data, { ...data, title: '微信 · 自动标题' });
+  assert.deepEqual(events.at(-1).data, { ...data, title: 'Telegram · 自动标题' });
   assert.equal(events.length, 2);
 });
 
@@ -379,12 +369,6 @@ test('Session title injection returns a valid Cordis startup effect', async () =
 });
 
 const CHANNELS = [
-  ['feishu', 'applyFeishu'],
-  ['weixin', 'applyWeixin'],
-  ['dingtalk', 'applyDingtalk'],
-  ['wecom', 'applyWecom'],
-  ['wecomApp', 'applyWecomApp'],
-  ['qq', 'applyQq'],
   ['slack', 'applySlack'],
   ['telegram', 'applyTelegram'],
   ['discord', 'applyDiscord'],

@@ -193,7 +193,7 @@ test('/steer carries the source block of whoever issued it', async () => {
       group: { enabled: true, fields: ['channel', 'senderId'], guidance: '' },
       direct: { enabled: false, fields: [], guidance: '' },
     }),
-  }, 'group', () => ({ channel: 'weixin', senderId: 'wx-1' }));
+  }, 'group', () => ({ channel: 'telegram', senderId: 'u-1' }));
   assert.notEqual(enhancement, null);
 
   const control = { owner: {}, key: 'group:g1' };
@@ -205,7 +205,7 @@ test('/steer carries the source block of whoever issued it', async () => {
   assert.deepEqual(calls.find(([method]) => method === 'steerActiveTurn'), [
     'steerActiveTurn',
     'session-one',
-    '<dsh_im_source>{"channel":"weixin","senderId":"wx-1"}</dsh_im_source>\n\n别删这个文件',
+    '<dsh_im_source>{"channel":"telegram","senderId":"u-1"}</dsh_im_source>\n\n别删这个文件',
     control,
     {},
   ]);
@@ -226,5 +226,5 @@ test('a scope that is off captures no enhancement for a command', () => {
       group: { enabled: false, fields: [], guidance: '' },
       direct: { enabled: false, fields: [], guidance: '' },
     }),
-  }, 'group', () => ({ channel: 'weixin' })), null);
+  }, 'group', () => ({ channel: 'telegram' })), null);
 });

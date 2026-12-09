@@ -13,12 +13,6 @@ import { withSessionBindingLock } from '../../src/channels/shared/session-bindin
 import { dsBotError } from './ds-bot-client.mjs';
 
 const CHANNELS = new Set([
-  'weixin',
-  'feishu',
-  'dingtalk',
-  'wecom',
-  'wecom-app',
-  'qq',
   'slack',
   'telegram',
   'discord',
@@ -82,24 +76,6 @@ function oneOf(value, choices) {
 
 function normalizeRoute(channel, kind, route) {
   switch (channel) {
-    case 'weixin':
-      oneOf(kind, ['user']);
-      return routeWithStrings(route, ['toUserId']);
-    case 'feishu':
-      oneOf(kind, ['user', 'group']);
-      return routeWithStrings(route, kind === 'user' ? ['openId'] : ['chatId']);
-    case 'dingtalk':
-      oneOf(kind, ['user', 'group']);
-      return routeWithStrings(route, kind === 'user' ? ['userId'] : ['openConversationId']);
-    case 'wecom':
-      oneOf(kind, ['user', 'group']);
-      return routeWithStrings(route, ['chatId']);
-    case 'wecom-app':
-      oneOf(kind, ['user']);
-      return routeWithStrings(route, ['chatId']);
-    case 'qq':
-      oneOf(kind, ['user', 'group']);
-      return routeWithStrings(route, kind === 'user' ? ['userOpenId'] : ['groupOpenId']);
     case 'slack': {
       oneOf(kind, ['conversation', 'thread']);
       const normalized = routeWithStrings(
