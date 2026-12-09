@@ -1,6 +1,6 @@
-# Checked Lark nearby context
+# Проверенный близкий контекст Lark
 
-For a registered same-Host exclusive consumer, `historyChecked` retains the existing account fingerprint, registration lifetime, live consumer and cancellation checks. This increment extends its `nearby` query; it does not add a standalone Session command or automatic subscription.
+Для зарегистрированного эксклюзивного потребителя того же Host `historyChecked` сохраняет существующие проверки отпечатка аккаунта, времени жизни регистрации, активного потребителя и отмены. Данный инкремент расширяет его запрос `nearby`; он не добавляет отдельную команду Session и автоматическую подписку.
 
 ```js
 await delivery.historyChecked(botId, authenticatedRoute, {
@@ -10,10 +10,10 @@ await delivery.historyChecked(botId, authenticatedRoute, {
 }, { expectedFingerprint, signal });
 ```
 
-The checked original Human message anchors the inclusive +/-5-minute Chat window. Every visible supported Human text record in that window remains eligible, even when the window exceeds the count minima. The reader then supplements missing preceding/following records with the nearest older/newer supported messages. The anchor does not count toward either side. Each minimum defaults to 10/5 and accepts an integer 0–20; these options apply only to nearby queries.
+Проверенное исходное сообщение Human задаёт якорь включительного окна Chat в пределах +/-5 минут. Каждая видимая поддерживаемая текстовая запись Human в этом окне остаётся допустимой, даже если окно превышает минимальные количества записей. Затем читатель дополняет отсутствующие предшествующие и последующие записи ближайшими более старыми или более новыми поддерживаемыми сообщениями. Якорь не засчитывается ни в одну из сторон. Каждый минимум по умолчанию равен 10/5 и принимает целое значение 0–20; эти опции применяются только к запросам `nearby`.
 
-Each call lists at most `limit` raw records (1–20). Empty pages can still carry `nextCursor`; continue until it is absent. Keep the same anchor, limit and minima. The composite cursor retains phase, side counts and the native page token. Unsupported records are omitted explicitly and do not satisfy minima. Exhausted history can return fewer records; future messages are never awaited. A fresh anchor's newer supplement ends without sending a future-start request, which Lark would reject when its default end time is now.
+За один вызов выдаётся не более `limit` сырых записей (1–20). Пустые страницы всё равно могут содержать `nextCursor`; продолжайте, пока он не исчезнет. Сохраняйте те же якорь, limit и минимумы. Композитный курсор сохраняет фазу, счётчики сторон и нативный токен страницы. Неподдерживаемые записи явно пропускаются и не засчитываются в минимумы. Исчерпанная история может вернуть меньше записей; будущие сообщения никогда не ожидаются. Дополнение более новыми записями для свежего якоря завершается без отправки запроса с началом в будущем — такой запрос Lark отклонил бы, поскольку его время окончания по умолчанию равно текущему моменту.
 
-Results cover provider-visible supported Human text only. Lark Chat listing can omit topic replies, so use the separate `thread` scope for topic content; this reader does not synthesize a missing anchor or combine native Chat and Thread listings. Group/Thread query behavior remains unchanged. Application consumers continue to own durable storage, authorization, attention and any explicit reply.
+Результаты охватывают только поддерживаемый текст Human, видимый провайдеру. Список Chat в Lark может опускать ответы в темах, поэтому для содержимого тем используйте отдельный scope `thread`; этот читатель не достраивает отсутствующий якорь и не объединяет нативные списки Chat и Thread. Поведение запросов Group/Thread не изменяется. Прикладные потребители и дальше сами владеют постоянным хранилищем, авторизацией, вниманием и любым явным ответом.
 
-Validated through BotHarness issue [#798](https://github.com/BotHarness/BotHarness/issues/798), including sparse/dense windows, timestamp boundaries, omissions, cursor binding, fresh-source exhaustion and real same-topic reply. This contribution is stacked on upstream PR #315, which is stacked on #313; neither is assumed merged.
+Проверено через issue [#798](https://github.com/BotHarness/BotHarness/issues/798) в BotHarness, включая разреженные и плотные окна, граничные метки времени, пропуски, привязку курсора, исчерпание свежего источника и реальный ответ в той же теме. Этот вклад построен поверх upstream PR #315, который, в свою очередь, построен поверх #313; ни один из них не считается слитым.

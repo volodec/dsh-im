@@ -1,7 +1,7 @@
-# Telegram access defaults
+# Значения доступа Telegram по умолчанию
 
-Newly connected Telegram bots start with allowlists for both private chats and groups. The configured `allowedUsers` seed both lists and retain command permission. An empty list denies inbound traffic until the owner configures access in the IM settings UI. Opening group access must be an explicit operator choice.
+Новые подключаемые Telegram-боты стартуют сразу с белыми списками и для личных чатов, и для групповых чатов. Настроенный `allowedUsers` заполняет оба списка и сохраняет право на выполнение команд. Пустой список отклоняет входящий трафик, пока владелец не настроит доступ в интерфейсе настроек IM. Открытие доступа к группам должно быть явным решением оператора.
 
-Existing saved access policies are not overwritten by this default. The backwards-compatible startup migration is unchanged for legacy bot records. Newly saved Telegram identities carry a durable `senderAccessDefault: 'allowlist'` marker so an interrupted bind (config saved before the workspace policy) recovers to the safe default on restart. Operators upgrading existing bots should review both private and group access settings; a previously saved open group policy remains open until changed explicitly.
+Сохранённые ранее политики доступа этим значением по умолчанию не перезаписываются. Совместимая с предыдущими версиями миграция при запуске для старых записей ботов осталась без изменений. Новые сохраняемые Telegram-идентичности несут стойкий маркер `senderAccessDefault: 'allowlist'`: если привязка прервалась (конфигурация сохранена раньше политики рабочей области), после перезапуска значение восстанавливается к безопасному значению по умолчанию. Операторам, обновляющим существующих ботов, стоит проверить настройки доступа и к личным чатам, и к группам; ранее сохранённая открытая политика для групп остаётся открытой, пока её явно не изменят.
 
-This is a sender admission default, not an OS sandbox. Permitted users still have the capabilities of the selected host/session permission preset.
+Это значение по умолчанию для допуска отправителей, а не песочница ОС. Разрешённым пользователям по-прежнему доступны возможности выбранного пресета прав host/session.

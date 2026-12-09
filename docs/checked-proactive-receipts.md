@@ -1,9 +1,9 @@
-# Checked proactive group receipts
+# Проверенные проактивные квитанции групповых чатов
 
-`dshIm.receiptVersion === 1` advertises an optional `sendChecked(..., { receipt: true })` contract. Existing sends still return `{ sent: true }`.
+`dshIm.receiptVersion === 1` объявляет необязательный контракт `sendChecked(..., { receipt: true })`. Существующие отправки по-прежнему возвращают `{ sent: true }`.
 
-The account must advertise `proactive-receipt-checked`. The saved target must be a group; account fingerprint, target digest, Registration and the existing `beforeSend` fence are checked before dispatch. Lark/Feishu SDK message creation returns a minimal `{ sent: true, receipt: { version: 1, messageId, conversationId } }`, validated against the frozen target. No full provider response or credentials are exposed.
+Аккаунт должен объявлять `proactive-receipt-checked`. Сохранённая цель должна быть группой; перед отправкой проверяются отпечаток аккаунта, дайджест цели, Registration и существующий барьер `beforeSend`. Создание сообщения через SDK Lark/Feishu возвращает минимальный `{ sent: true, receipt: { version: 1, messageId, conversationId } }`, сверенный с зафиксированной целью. Полный ответ провайдера и учётные данные не раскрываются.
 
-A missing or mismatched receipt after dispatch raises `send-result-unknown`. It can mean the platform accepted the message: callers must retain an unknown outcome and must not automatically retry. The receipt proves platform acceptance, not delivery or Human read status. Consumers may retain these IDs in their own canonical Outbox to associate future topic replies with the original report.
+Если после отправки квитанция отсутствует или не совпадает, возникает `send-result-unknown`. Это может означать, что платформа приняла сообщение: вызывающая сторона должна сохранить результат как неизвестный и не должна автоматически повторять отправку. Квитанция подтверждает принятие сообщения платформой, но не доставку и не статус прочтения Human. Потребители могут сохранять эти ID в собственном каноническом Outbox, чтобы связывать будущие ответы в темах с исходным отчётом.
 
-This increment adds no inbound consumer, self-echo callback, scheduler, or retry mechanism.
+Данный инкремент не добавляет ни входящего потребителя, ни обратный вызов self-echo, ни планировщик, ни механизм повторов.

@@ -15,7 +15,8 @@ export const DELIVERY_RPC_CHANNEL = '/dsh-im-delivery';
 
 const DELIVERY_DOCS_URL = Object.freeze({
   zh: 'https://github.com/xmanrui/dsh-im/blob/main/PROACTIVE_DELIVERY.md',
-  en: 'https://github.com/xmanrui/dsh-im/blob/main/PROACTIVE_DELIVERY.en.md',
+  en: 'https://github.com/xmanrui/dsh-im/blob/main/PROACTIVE_DELIVERY.md',
+  ru: 'https://github.com/xmanrui/dsh-im/blob/main/PROACTIVE_DELIVERY.md',
 });
 
 export const DELIVERY_ENDPOINTS = Object.freeze({
@@ -1007,7 +1008,7 @@ export function DeliveryTargetSettingsPage({
         account.botName || '机器人设置'),
       h('a', {
         className: 'dim-deliveryDocsLink',
-        href: imLocale() === 'zh' ? DELIVERY_DOCS_URL.zh : DELIVERY_DOCS_URL.en,
+        href: DELIVERY_DOCS_URL[imLocale()] ?? DELIVERY_DOCS_URL.en,
         target: '_blank',
         rel: 'noopener noreferrer',
         'aria-label': '打开主动投递使用文档',

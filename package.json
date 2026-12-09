@@ -66,12 +66,10 @@
     "scripts/verify-session-title-prefix.mjs",
     "src",
     "PROACTIVE_DELIVERY.md",
-    "PROACTIVE_DELIVERY.en.md",
     "docs/client-integration.md",
     "docs/preset-workspaces.md",
     "LICENSE",
     "README.md",
-    "README.en.md",
     "THIRD_PARTY_NOTICES.md"
   ],
   "dsh": {

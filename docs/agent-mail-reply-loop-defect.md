@@ -1,35 +1,35 @@
-# Agent Mail 自动回复自激循环 —— 缺陷记录
+# Самовозбуждающийся цикл автоответов Agent Mail — запись о дефекте
 
-**邮箱**：`c3h3dsh@agent.qq.com`（腾讯 Agent Mail，`alias_bdXIgBSOZN7BTjnyeLDCB8x85nlgp4qT`）
-**发现时间**：2026-09-17T16:5x Z
-**状态**：循环已自行停止（停在 7 封），根因未修复
+**Почта**: `c3h3dsh@agent.qq.com` (Tencent Agent Mail, `alias_bdXIgBSOZN7BTjnyeLDCB8x85nlgp4qT`)
+**Время обнаружения**: 2026-09-17T16:5x Z
+**Статус**: цикл остановился сам (застрял на 7 письмах), первопричина не устранена
 
-## 1. 现象
+## 1. Проявление
 
-对同一封测试邮件（Message-ID `<tencent_EDC3D4864B69E72E35D30456231EE094C306@qq.com>`，
-主题「Agent 邮箱链路测试」，2026-09-17T16:10:48Z 收到）的自动回复，出现持续自激回信。
+На автоответ к одному и тому же тестовому письму (Message-ID `<tencent_EDC3D4864B69E72E35D30456231EE094C306@qq.com>`,
+тема «Тест связки почты Agent», получено 2026-09-17T16:10:48Z) появились непрерывные самовозбуждающиеся ответы.
 
-Sent 文件夹实测（UTC）：
+Проверка папки Sent (UTC):
 
-| # | 时间 | 备注 |
+| # | Время | Примечание |
 |---|------|------|
-| 1 | 16:31:30 | 正常回信，内容干净 |
-| 2 | 16:31:45 | **正文泄露内部过程旁白**（见 §4） |
-| 3 | 16:32:52 | 正文 `渠道回信测试：链路正常。` |
-| 4 | 16:37:02 | 观察期间新增 |
-| 5 | 16:48:38 | 观察期间新增 |
-| 6 | 16:51:14 | 观察期间新增 |
-| 7 | 16:52:07 | 观察期间新增，之后停止 |
+| 1 | 16:31:30 | Обычный ответ, чистое содержимое |
+| 2 | 16:31:45 | **В тело письма утекла служебная речь о внутреннем процессе** (см. §4) |
+| 3 | 16:32:52 | Тело `Тест ответа канала: связка работает нормально.` |
+| 4 | 16:37:02 | Новое во время наблюдения |
+| 5 | 16:48:38 | Новое во время наблюдения |
+| 6 | 16:51:14 | Новое во время наблюдения |
+| 7 | 16:52:07 | Новое во время наблюдения, затем прекратилось |
 
-约 20 分钟内从 3 封增至 7 封。本机**无** dsh-im 进程、`~/.dsh/logs/` 无相关日志，
-说明发送方在另一台机器/另一个会话上运行。
+За примерно 20 минут количество выросло с 3 до 7 писем. На этой машине **нет** процесса dsh-im, в `~/.dsh/logs/` нет соответствующих логов,
+значит отправитель работает на другой машине / в другой сессии.
 
-## 2. 根因
+## 2. Первопричина
 
-`c3h3-dsh-im` 的 email 渠道把**每个不同 Message-ID 映射为独立会话**
-（`src/channels/email/state-store.mjs` 的 `rememberThreadId()` / `conversationForThreadId()`）。
+Канал email проекта `c3h3-dsh-im` **сопоставляет каждый отдельный Message-ID с отдельной сессией**
+(`rememberThreadId()` / `conversationForThreadId()` в `src/channels/email/state-store.mjs`).
 
-`bots/email_9b295ef4019bfd69361b3151/state.json` 中可见：
+В `bots/email_9b295ef4019bfd69361b3151/state.json` видно:
 
 ```
 direct:<tencent_5046EC86310160D5E2CD4D513D246C00960A@qq.com> -> session-ee620158-...
@@ -37,28 +37,28 @@ direct:<tencent_EDC3D4864B69E72E35D30456231EE094C306@qq.com> -> session-40b727a2
 direct:<tencent_82915D2CA67EAC313CFC29F587C18DBA5207@qq.com> -> session-ba766e40-...
 ```
 
-自发回信会作为**新邮件**回流进 INBOX，其 Message-ID 未被 `seenMessageIds` 覆盖，
-于是被当作新的用户来信 → 新建会话 → 再次自动回复 → 再回流。
+Собственный ответ возвращается как **новое письмо** во входящие INBOX, его Message-ID не покрыт `seenMessageIds`,
+поэтому он воспринимается как новое входящее сообщение от пользователя → создаётся новая сессия → снова автоответ → снова возврат.
 
-`seenMessageIds` 当前只登记了 2 条入站 ID：
+Сейчас `seenMessageIds` содержит только 2 входящих ID:
 
 ```json
 ["<tencent_5046EC86310160D5E2CD4D513D246C00960A@qq.com>",
  "<tencent_EDC3D4864B69E72E35D30456231EE094C306@qq.com>"]
 ```
 
-**关键缺口：出站回信的 `rfc_message_id` 从未写入 `seenMessageIds`。**
+**Ключевой пробел: `rfc_message_id` исходящего ответа никогда не записывается в `seenMessageIds`.**
 
-## 3. 修复方向
+## 3. Направление исправления
 
-1. **出站回声抑制**：回信成功后，把它自己的 `rfc_message_id` 写入 `seenMessageIds`。
-2. **引用链判定**：若来信的 `in_reply_to` / `references` 指向本机已发出的回信，直接丢弃。
-3. **同 thread 幂等**：对同一原始邮件记录「已自动回复」，禁止二次自动应答。
-4. **特征识别**：回信正文带 `(OpenAI/<model>) 回复:` 前缀，可作为回声判定特征之一。
+1. **Подавление эха на исходящих**: после успешного ответа записать его собственный `rfc_message_id` в `seenMessageIds`.
+2. **Определение по цепочке ссылок**: если `in_reply_to` / `references` входящего письма указывают на ответ, отправленный этой машиной, немедленно отбрасывать.
+3. **Идемпотентность в рамках одного thread**: для одного исходного письма фиксировать «уже дан автоответ», запрещая второй автоответ.
+4. **Распознавание по признаку**: тело ответа содержит префикс `(OpenAI/<model>) Ответ:`, что может служить одним из признаков эха.
 
-## 4. 附带缺陷：内部过程旁白泄露进外发邮件
+## 4. Сопутствующий дефект: утечка служебной речи о внутреннем процессе во внешнее письмо
 
-第 2 封（16:31:45，`msg_ZVvS1pi73KY_kJ-W-iG9ZRwt`）把 Agent 内部过程旁白原文发给了收件人：
+Письмо №2 (16:31:45, `msg_ZVvS1pi73KY_kJ-W-iG9ZRwt`) отправило получателю дословную служебную речь о внутреннем процессе Agent:
 
 ```
 I'll check what email capability exists in this environment before replying.
@@ -69,87 +69,87 @@ Credentials live in a token-config store. Let me locate that store and the mailb
 I have the mailbox credentials and protocol. Let me verify the account identity before replying.
 ```
 
-即「分步直推 / 过程旁白」被当作邮件正文投递。
+То есть «пошаговое размышление / речь о процессе» было доставлено как тело письма.
 
-**规则：回信正文只允许包含面向用户的最终答复**，不得包含工具调用旁白、凭据名
-（如 `DSH_EMAIL_PASSWORD_...`）、本地路径、内部会话/项目信息。
+**Правило: тело ответа должно содержать только финальный ответ для пользователя**, оно не должно включать рассуждения о вызовах инструментов, имена учётных данных
+(например `DSH_EMAIL_PASSWORD_...`), локальные пути, внутреннюю информацию о сессиях/проектах.
 
-## 5. 发送接口备忘（实测可用）
+## 5. Памятка по интерфейсу отправки (проверено, работает)
 
-- 回复：`POST https://api.agent.qq.com/v1/aliases/{alias_id}/messages/{message_id}/reply`
-  body `{body, body_format, reply_all}`
-- 新发：`POST .../messages/send` body `{to:[{email}], subject, body, body_format}`
-- 必带 `Authorization: Bearer <token>` 与 UA
-  `agently-cli/1.0.15 (windows/amd64; agent/workbuddy)`（UA 错误会被拒为 `unsupported client`）
-- token 存于 `~/.dsh/.credentials.yaml` 的
-  `DSH_EMAIL_PASSWORD_9B295EF4019BFD69361B3151`，值为 JSON：`{address, accessToken, refreshToken}`
-- scopes：`alias:read mail:delete mail:read mail:send`
-- 限流：**10 req/min、200 req/hour、daily_send_quota 50**，超限返回 `429 Too Many Requests`
-  （排查时限流很易触发，注意退避）
+- Ответ: `POST https://api.agent.qq.com/v1/aliases/{alias_id}/messages/{message_id}/reply`
+  тело `{body, body_format, reply_all}`
+- Новая отправка: `POST .../messages/send`, тело `{to:[{email}], subject, body, body_format}`
+- Обязательно `Authorization: Bearer <token>` и UA
+  `agently-cli/1.0.15 (windows/amd64; agent/workbuddy)` (неверный UA отклоняется как `unsupported client`)
+- Токен хранится в `~/.dsh/.credentials.yaml` в
+  `DSH_EMAIL_PASSWORD_9B295EF4019BFD69361B3151`, значение в JSON: `{address, accessToken, refreshToken}`
+- scopes: `alias:read mail:delete mail:read mail:send`
+- Ограничение скорости: **10 req/min, 200 req/hour, daily_send_quota 50**, при превышении возвращается `429 Too Many Requests`
+  (при отладке ограничение легко срабатывает, соблюдайте backoff)
 
-## 6. 本次处置结果（2026-09-17T16:54Z）
+## 6. Итог работы за этот раз (2026-09-17T16:54Z)
 
-- 已向原始测试邮件 `msg_ZeEFYmcJjp5YkqzTSjOnqwPOH8DcXtJtrPWHrWP2xqb0gg` 发送**一封干净回信**：
-  - 接口：`POST /v1/aliases/{aid}/messages/{id}/reply`
-  - 首次返回 `428 CONFIRMATION_REQUIRED`，带 `confirmation_token` 重提交后 **200 `{queued:true}`**
-  - 落到 Sent：`msg_EoC_RKfrl3OAD95DxPE9aZBYSyF-8fYY_yPj_Jqm9jpnfw` @ 16:54:19Z
-  - 正文仅含结论与双方邮箱地址，**不含**任何过程旁白/凭据名
-- **注意**：`CONFIRMATION_REQUIRED` 是正常的发信两步确认，不是错误；
-  发送实现必须自动带 token 重试（`agent-mail.mjs` 的 `#sendWithConfirmation` 已处理）。
+- Исходному тестовому письму `msg_ZeEFYmcJjp5YkqzTSjOnqwPOH8DcXtJtrPWHrWP2xqb0gg` отправлен **один чистый ответ**:
+  - Интерфейс: `POST /v1/aliases/{aid}/messages/{id}/reply`
+  - При первом вызове вернулось `428 CONFIRMATION_REQUIRED`, после повторной отправки с `confirmation_token` — **200 `{queued:true}`**
+  - Попало в Sent: `msg_EoC_RKfrl3OAD95DxPE9aZBYSyF-8fYY_yPj_Jqm9jpnfw` @ 16:54:19Z
+  - Тело содержало только вывод и адреса почт обеих сторон, **без** какой-либо речи о процессе/имён учётных данных
+- **Примечание**: `CONFIRMATION_REQUIRED` — это штатное двухшаговое подтверждение отправки, а не ошибка;
+  реализация отправки должна автоматически повторять с токеном (`#sendWithConfirmation` в `agent-mail.mjs` это уже обрабатывает).
 
-### 仍未修复
-自激循环的根因（§2/§3）**未修改代码**，仅记录。若该邮箱持续被自动回复，
-将反复触发回声回流并消耗 `daily_send_quota 50`。建议优先实现「出站 Message-ID 回声抑制」。
+### Пока не исправлено
+Первопричина самовозбуждающегося цикла (§2/§3) — **код не изменён**, только зафиксировано. Если эта почта продолжит получать автоответы,
+это будет повторять возврат эха и расходовать `daily_send_quota 50`. Рекомендуется в первую очередь реализовать «подавление эха по исходящему Message-ID».
 
 ---
 
-# 更正（2026-09-18）：循环已修复，当前故障是 OAuth 过期
+# Корректировка (2026-09-18): цикл исправлен, текущий сбой — истечение срока OAuth
 
-> 本文档 §2/§3 的结论**已过时**。最新实测更正如下。
+> Выводы §2/§3 этого документа **устарели**. Актуальная проверка исправляет их следующим образом.
 
-## A. 回声循环修复已落地
+## A. Исправление эхо-цикла реализовано
 
-提交 `8f93edc`「fix(email): de-duplicate on the message id, not only the cursor」
-把**已见集合**（以 RFC Message-ID 为键，`state.hasSeen` / `markSeen`）变成真正的投递
-守卫，不再依赖游标。`email-runtime.mjs` 约 449 行会跳过 Message-ID 已见过的邮件。
-实测 `state.json` 的 `seenMessageIds` 现有 16 条。
+Коммит `8f93edc` «fix(email): de-duplicate on the message id, not only the cursor»
+превратил **множество просмотренных** (ключ — RFC Message-ID, `state.hasSeen` / `markSeen`) в настоящего защитника
+доставки, больше не зависящего от курсора. Строка около 449 в `email-runtime.mjs` пропускает письма с уже известным Message-ID.
+Проверка: в `state.json` теперь 16 записей `seenMessageIds`.
 
-**结论：自激循环不再是当前的阻塞点。**
+**Вывод: самовозбуждающийся цикл больше не является текущим блокирующим фактором.**
 
-## B. 当前真实故障：access token 与 refresh token 双双过期
+## B. Текущий реальный сбой: и access token, и refresh token истекли
 
-直连实测（2026-09-18）：
+Прямая проверка (2026-09-18):
 
-| 探测 | 结果 |
+| Запрос | Результат |
 |------|------|
-| `GET https://api.agent.qq.com/v1/me`（带存储的 accessToken） | **HTTP 401** `{"error":{"code":"AUTHENTICATION_REQUIRED","message":"Invalid or expired access token"}}` |
-| `POST https://auth.agent.qq.com/oauth/token`（`grant_type=refresh_token`） | **HTTP 401** `{"err_code":-21653,"error":"invalid_grant","error_description":"refresh token is invalid or expired, please re-authenticate"}` |
+| `GET https://api.agent.qq.com/v1/me` (с сохранённым accessToken) | **HTTP 401** `{"error":{"code":"AUTHENTICATION_REQUIRED","message":"Invalid or expired access token"}}` |
+| `POST https://auth.agent.qq.com/oauth/token` (`grant_type=refresh_token`) | **HTTP 401** `{"err_code":-21653,"error":"invalid_grant","error_description":"refresh token is invalid or expired, please re-authenticate"}` |
 
-两个 token 同时失效，因此传输层**无法自愈**：`#request()` 在 401 时会刷新一次并重试，
-但刷新本身被拒，于是每次调用都 fail-closed。
+Оба токена недействительны одновременно, поэтому транспортный слой **не может восстановиться сам**: `#request()` при 401
+один раз обновляет и повторяет, но само обновление отклоняется, и каждый вызов завершается fail-closed.
 
-## C. `Execution failed: MultipleInvalid` 是表象，不是根因
+## C. `Execution failed: MultipleInvalid` — это следствие, а не первопричина
 
-`MultipleInvalid` 是 Agent Mail / QQ 服务端栈抛出的 cerberus 风格**多字段校验错误**。
-在 `c3h3-dsh-im` 源码树中**完全不存在**（已 grep `src/`、`plugin-src/`、`test/`，零命中）。
-它是服务端在拒收 Agent 回信时返回的信封，被当作该轮次的失败文本呈现给 Agent。
+`MultipleInvalid` — это ошибка валидации **нескольких полей** в стиле cerberus, выбрасываемая серверным стеком Agent Mail / QQ.
+В дереве исходников `c3h3-dsh-im` она **полностью отсутствует** (проверено grep по `src/`, `plugin-src/`, `test/`, ноль совпадений).
+Это конверт, который сервер возвращает при отклонении ответа Agent, и он представляется агенту как текст сбоя данного хода.
 
-## D. 正确处置：走 QR 设备码流程重新授权
+## D. Правильное действие: повторная авторизация через QR device flow
 
-流程已实现，无需改代码：
+Процесс уже реализован, менять код не нужно:
 
 - `startAgentMailDeviceFlow()` → `POST https://auth.agent.qq.com/oauth/device?func=1`
-  返回 `poll_url` / `browser_url` / `input_code` / `expires_in`
-- `pollAgentMailDeviceFlow({ pollUrl })` 轮询至 `status === 'authorized'`
-- 把返回的 token 回写 `DSH_EMAIL_PASSWORD_9B295EF4019BFD69361B3151`
+  возвращает `poll_url` / `browser_url` / `input_code` / `expires_in`
+- `pollAgentMailDeviceFlow({ pollUrl })` опрашивает до `status === 'authorized'`
+- Записанный токен возвращается в `DSH_EMAIL_PASSWORD_9B295EF4019BFD69361B3151`
 
-**必须由用户用微信扫码**，无法无人值守完成。
+**Пользователь обязан отсканировать QR через WeChat**, полностью без участия человека это не сделать.
 
-注意：`poll.mjs` 依赖 `/tmp/agent-mail-pending.json`，而沙箱会在工具调用之间清空 `/tmp`，
-因此该流程必须在**同一步内连续完成**：启动设备码 → 写 pending 文件 → 展示二维码 → 轮询。
+Примечание: `poll.mjs` зависит от `/tmp/agent-mail-pending.json`, а песочница очищает `/tmp` между вызовами инструментов,
+поэтому этот процесс должен выполняться **непрерывно в один шаг**: запуск device flow → запись pending-файла → показ QR-кода → опрос.
 
-## E. 相邻未修问题（原 §4，仍然有效）
+## E. Смежная неисправленная проблема (бывший §4, всё ещё актуальна)
 
-「内部过程旁白泄露进外发邮件」是**独立的**质量问题。规则不变：回信正文**只允许**包含
-面向用户的最终答复——不得包含工具调用旁白、凭据名（如 `DSH_EMAIL_PASSWORD_...`）、
-本地路径、内部会话/项目标识。
+«Утечка служебной речи о внутреннем процессе во внешнее письмо» — это **отдельная** проблема качества. Правило не меняется: тело ответа **должно содержать только**
+финальный ответ для пользователя — без рассуждений о вызовах инструментов, имён учётных данных (например `DSH_EMAIL_PASSWORD_...`),
+локальных путей, внутренних идентификаторов сессий/проектов.

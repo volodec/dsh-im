@@ -6,80 +6,26 @@
 ---
 
 <div align="center">
-  <p><strong>让 DeepSeek Harness 触手可及</strong></p>
+  <p><strong>DeepSeek Harness теперь под рукой</strong></p>
   <p><strong>Connecting DeepSeek Harness</strong></p>
 
   <p>
-    <img src="https://dsh-im-random-badge.xmanrui-dsh-im.workers.dev" alt="滑动变祖器：今天是梁子或今天是梁圣（随机）">
-    <a href="LICENSE"><img src="https://img.shields.io/github/license/xmanrui/dsh-im" alt="MIT 许可证"></a>
-    <a href="#recognition"><img src="https://img.shields.io/badge/DeepSeek%20Harness-%E5%AE%98%E6%96%B9%E8%B5%9E%E5%8A%A9-4176E6?style=flat" alt="DeepSeek Harness 官方赞助"></a>
-    <a href="https://deepseek1024.com/"><img src="https://img.shields.io/badge/deepseek1024-%E4%B8%8B%E8%BD%BD%E9%87%8FTop%2010-D97706?style=flat" alt="deepseek1024 下载量Top 10"></a>
-    <a href="https://dshfind.com/zh/plugins/xmanrui/dsh-im"><img src="https://img.shields.io/badge/dshfind-%E5%88%86%E7%B1%BB%E7%AC%AC%E4%B8%80-d97706" alt="dshfind: 分类第一"></a>
-    <a href="https://dshfind.com/zh/plugins/xmanrui/dsh-im?ref=badge"><img src="https://dshfind.com/api/badge/xmanrui/dsh-im?metric=downloads&amp;lang=zh" alt="dshfind downloads"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/xmanrui/dsh-im" alt="Лицензия MIT"></a>
   </p>
-
-  <p>
-    <img src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1-07C160?logo=wechat&amp;logoColor=white" alt="微信">
-    <img src="https://img.shields.io/badge/%E9%A3%9E%E4%B9%A6-3370FF?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTcuMiA0LjVoNy42YzEuMiAwIDIuMS41NSAyLjcgMS41OCAxLjA1IDEuOCAxLjU1IDMuNDUgMS41OCA0Ljk1LTIuMDQtLjYyLTQuMi0uMTUtNi4yMiAxLjQ1QzExLjMgOS43IDkuNDIgNy4wNCA3LjIgNC41WiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMC44IDEzLjU1YzMuMy0yLjkzIDUuNzItNC4yNCA5LjQ3LTIuNTItMS4yIDEuNDUtMi4yNyA0LjE4LTMuODYgNS40My0xLjY3IDEuMzEtMy45LjUtNS42MS0uNjR2LTIuMjdaIi8%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTQuNCA4LjM1YzMuNDcgMy42MSA3LjI1IDYuMSAxMC4zMyA1LjcgMS4wNi0uMTQgMi4yLS43MiAzLjQtMS43Mi0xLjA0IDIuNjUtMi42IDQuOC01LjA2IDYtMi40NiAxLjItNS41Ni41Mi03LjQyLS43MkEyLjc2IDIuNzYgMCAwIDEgNC40IDE1LjNWOC4zNVoiLz48L3N2Zz4%3D" alt="飞书">
-    <img src="https://img.shields.io/badge/%E9%92%89%E9%92%89-1677FF?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTM3LjA1IDIyLjc4M2MtNi43NTgtNS4yMTYtMTQuMzc4LTEyLjEyOC0yMi43My0xOS41MzgtLjY1NS0uNTg1LTEuMjQyLS4zNTQtMS41MzYuNDItMS44OCA0Ljk3My0uMDU4IDkuMzg2IDIuODg5IDExLjkzMnM3LjM2OCA0LjkxMiAxMC4wNTggNi4xNTVjLjEwNS4wNDkuMDEzLjIwMy0uMDkzLjE2My00Ljk1My0yLjE4Mi04LjM5Ny0zLjc2NS0xMy4wNy03LjM2OC0uNDk3LS4zODgtMS4wMS0uMjQyLTEuMDcuNTIxLS4zODQgNC43NDggMi42NTcgOC40ODMgNi4wNTggOS43NDUgMi4xLjc4MSA0LjM5OCAxLjIxMiA2LjUzIDEuNDc0LjEwOS4wMTUuMDg0LjE3OC0uMDI3LjE3OC0yLjc0Ny4wMS02LjA1OC0uNjU0LTguOTM1LTEuNzUxLS42MDYtLjIzMy0uODE4LjI1LS43MjIuNjMzLjQ5MSAyLjAwOCAyLjk3NCA1LjA3NiA2LjkyNiA1LjczYTEyIDEyIDAgMCAwIDIuMjI4LjExNWMuMTY0IDAgLjIwOC4wODkuMTU0LjIxN3EtMi42ODUgNC42LTIuODAzIDQuNzk3Yy0uMDkxLjE1Mi0uMDM2LjI3NS4xNTYuMjc1aDMuNTQzYy4xNjQgMCAuMjY0LjEwNi4xOC4yNDZsLTQuOTU4IDguMTk2Yy0uMTkxLjMyOC4wMzUuNTY1LjM5NS4zMDFzMTUuMjEyLTExLjEzMyAxNS42MzYtMTEuNDQ4Yy4xOTUtLjE0Mi4xNDgtLjMyNy0uMTI0LS4zMjdoLTMuMThjLS4yMDYgMC0uMjUyLS4xNC0uMTExLS4yOC4xNC0uMTQxIDMuNjAyLTMuNTk0IDQuODM3LTQuODg4IDEuMjgzLTEuMzUgMS45MzgtMy44MjUtLjIzMS01LjQ5OCIvPjwvc3ZnPg%3D%3D" alt="钉钉">
-    <img src="https://img.shields.io/badge/%E4%BC%81%E4%B8%9A%E5%BE%AE%E4%BF%A1-3370FF?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMzUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTTE3LjcgMTQuNWMxLjA1LTEuMTIgMS42NS0yLjUyIDEuNjUtNC4wMyAwLTMuODItMy41OC02LjkyLTgtNi45MnMtOCAzLjEtOCA2LjkyIDMuNTggNi45MiA4IDYuOTJjMS4xNyAwIDIuMjgtLjIyIDMuMjgtLjYyIi8%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE2LjEgMTUuMTVjLjctLjcgMS44My0uNyAyLjUzIDBzLjcgMS44MyAwIDIuNTMtMS44My43LTIuNTMgMC0uNy0xLjgzIDAtMi41M1pNMTkuMjUgMTMuNDVhMS4zNiAxLjM2IDAgMSAxIDEuOTIgMS45MiAxLjM2IDEuMzYgMCAwIDEtMS45Mi0xLjkyWk0xOS41NSAxOC4wNWExLjE2IDEuMTYgMCAxIDEgMS42NCAxLjY0IDEuMTYgMS4xNiAwIDAgMS0xLjY0LTEuNjRaTTE1LjI1IDE4Ljc1YS45Mi45MiAwIDEgMSAxLjMgMS4zLjkyLjkyIDAgMCAxLTEuMy0xLjNaIi8%2BPC9zdmc%2B" alt="企业微信">
-    <img src="https://img.shields.io/badge/QQ-1EBAFC?logo=qq&amp;logoColor=white" alt="QQ">
-    <img src="https://img.shields.io/badge/Slack-4A154B?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTYgMTVhMiAyIDAgMSAxLTItMmgydjJabTEgMGEyIDIgMCAxIDEgNCAwdjVhMiAyIDAgMSAxLTQgMHYtNVptMi04YTIgMiAwIDEgMSAyLTJ2Mkg5Wm0wIDFhMiAyIDAgMSAxIDAgNEg0YTIgMiAwIDEgMSAwLTRoNVptOCAyYTIgMiAwIDEgMSAyIDJoLTJ2LTJabS0xIDBhMiAyIDAgMSAxLTQgMFY1YTIgMiAwIDEgMSA0IDB2NVptLTIgOGEyIDIgMCAxIDEtMiAydi0yaDJabTAtMWEyIDIgMCAxIDEgMC00aDVhMiAyIDAgMSAxIDAgNGgtNVoiLz48L3N2Zz4%3D" alt="Slack">
-    <img src="https://img.shields.io/badge/Telegram-26A5E4?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIzLjk1IDQuNTdjLS4zNi0xLjQ1LTEuNDMtMS43Ni0yLjgyLTEuMjRMMS41IDEwLjljLTEuMzQuNTItMS4zMiAxLjI3LS4yNCAxLjZsNS4wMyAxLjU3IDExLjY2LTcuMzZjLjU1LS4zNCAxLjA1LS4xNi42NC4yMWwtOS40NCA4LjUyLS4zNyA1LjEyYy41NCAwIC43OC0uMjQgMS4wOC0uNTNsMi41OS0yLjUxIDUuMzggMy45N2MuOTkuNTUgMS43LjI3IDEuOTUtLjkyTDIzLjk1IDQuNTdaIi8%2BPC9zdmc%2B" alt="Telegram">
-    <img src="https://img.shields.io/badge/Discord-5865F2?logo=discord&amp;logoColor=white" alt="Discord">
-    <img src="https://img.shields.io/badge/WhatsApp-25D366?logo=whatsapp&amp;logoColor=white" alt="WhatsApp">
-    <img src="https://img.shields.io/badge/iMessage-34C759?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyIDNDNS45MjUgMyAxIDcuMDI5IDEgMTJjMCAyLjc1MSAxLjUxNCA1LjIxNCAzLjkwMSA2Ljg2NS4yOTEgMS41MjYtLjE3NCAyLjY0OC0xLjI1OCAzLjY0IDIuMDQ3LjAyNSAzLjQ0Mi0uNTA5IDQuNjQzLTEuNThBMTMuMiAxMy4yIDAgMCAwIDEyIDIxYzYuMDc1IDAgMTEtNC4wMjkgMTEtOVMxOC4wNzUgMyAxMiAzWiIvPjwvc3ZnPg%3D%3D" alt="iMessage">
-  </p>
-
-  <p>
-    <a href="https://trendshift.io/repositories/169119#achievements">
-      <img src="https://trendshift.io/api/badge/repositories/169119" alt="DSH-IM — GitHub Trending JavaScript 日榜第 7 名" width="48%" align="middle">
-    </a>&nbsp;
-    <a href="https://trendshift.io/repositories/169119#achievements">
-      <img src="https://trendshift.io/api/badge/trendshift/repositories/169119/daily?language=JavaScript" alt="DSH-IM — Trendshift JavaScript 日榜第 3 名" width="48%" align="middle">
-    </a>
-  </p>
-
-  <p><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 </div>
 
 ---
 
-## ❤️ 赞助商
-
-<table width="100%">
-  <tr>
-    <td width="180" align="center" valign="middle">
-      <a href="https://88api.net/sign-up?aff=lJoL"><img src="assets/sponsors/88api.jpg" alt="88API Token聚合平台" width="150"></a>
-    </td>
-    <td valign="middle">
-      <a href="https://88api.net/sign-up?aff=lJoL"><strong>88API Token聚合平台</strong></a>赞助了本项目！88API 是一家由香港企业运营并且主要面向开发者、创作者与 AI 应用用户的一站式多模型 API 平台，通过统一接口接入文本、图片、语音和视频模型，覆盖 AI 编程、智能翻译、内容创作、配音、图像生成、视频生成等常见工作流。可提供高质量的折扣Deepseek官转算力和自有B300集群自部署Deepseek算力；支持国际主流付款方式，可提供发票，提供企业级稳定服务。<a href="https://88api.net/sign-up?aff=lJoL"><strong>通过此链接注册可以获取专属赠送额度！</strong></a>
-    </td>
-  </tr>
-  <tr>
-    <td width="180" align="center" valign="middle">
-      <a id="recognition"></a>
-      <a href="https://github.com/deepseek-ai/deepseek-harness"><strong>DeepSeek<br>Harness</strong></a>
-    </td>
-    <td valign="middle">
-      <strong>DSH-IM 已获得 <a href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness</a> 官方 Token 赞助</strong>。感谢官方对本项目的支持！
-      <p>本项目由社区开发者独立开发与维护。</p>
-    </td>
-  </tr>
-</table>
-
----
-
 > [!IMPORTANT]
-> **安装请认准完整包名：`@xmanrui/dsh-im`**
+> **Устанавливайте полный пакет: `@xmanrui/dsh-im`**
 >
-> 为避免名称混淆，在插件市场搜索、插件安装框中填写或使用命令安装时，请复制下方完整包名。
+> Чтобы избежать путаницы в названиях, при поиске в маркетплейсе плагинов, при заполнении поля установки плагина или при установке через команду копируйте полный пакет ниже.
 >
 > ```text
 > @xmanrui/dsh-im
 > ```
 >
-> 选择对应的一条命令：**Desktop** 在内置终端执行，**Web** 在启动当前 Harness 的终端执行。
+> Выберите подходящую команду: **Desktop** — во встроенном терминале, **Web** — в терминале, запустившем текущий Harness.
 >
 > ```sh
 > dsh plugin --profile desktop add -w @xmanrui/dsh-im
@@ -89,139 +35,138 @@
 > dsh plugin --profile web add -w @xmanrui/dsh-im
 > ```
 >
-> 安装后重启 Desktop 或 `dsh web`，Web 刷新浏览器，再打开「设置 → IM机器人」。
+> После установки перезапустите Desktop или `dsh web`, обновите браузер и откройте «Настройки → IM-боты».
 
-## 简介
+## Введение
 
-通过扫码、App Manifest 或已有机器人凭据把 IM 机器人接入 DeepSeek Harness，并让本机 Harness 主动连接公网 AI Office。一个插件、一个设置入口，统一管理内置 IM 渠道和 AI Office Connector。**每个 IM 渠道都支持接入多个机器人**，各机器人的连接状态、工作区、模型和会话绑定彼此独立；iMessage 是本机 Messages.app 身份接入的例外，详见[iMessage 渠道说明](docs/imessage.md)。
+Подключайте IM-ботов к DeepSeek Harness сканированием QR-кода, через App Manifest или с помощью существующих учётных данных бота, и позволяйте локальному Harness выходить в публичный AI Office. Один плагин и один раздел настроек управляют встроенными IM-каналами и AI Office Connector. **Каждый IM-канал поддерживает подключение нескольких ботов**: состояние подключения, рабочая область, модель и привязки сессий каждого бота независимы друг от друга; iMessage — исключение, подключаемое под локальной учётной записью Messages.app, подробности см. [в описании канала iMessage](docs/imessage.md).
 
 Connect IM bots to DeepSeek Harness by scanning a QR code, using an App Manifest, or entering existing bot credentials, and let the local Harness connect outward to a public AI Office. One plugin and one settings entry manage the built-in IM channels and the AI Office Connector.
 
-## 界面
+## Интерфейс
 
-![IM 机器人页面](docs/images/imbot.png)
+![Страница IM-бота](docs/images/imbot.png)
 
-<img src="docs/images/Context_enhancement.png" alt="上下文增强页面" width="49%"> <img src="docs/images/access_mode.png" alt="访问模式页面" width="49%">
+<img src="docs/images/Context_enhancement.png" alt="Страница усиления контекста" width="49%"> <img src="docs/images/access_mode.png" alt="Страница режимов доступа" width="49%">
 
-## 当前内置渠道
+## Текущие встроенные каналы
 
-| 渠道 | 接入方式 | 消息与回复 |
+| Канал | Способ подключения | Сообщения и ответы |
 | --- | --- | --- |
-| 飞书 | 扫码创建机器人，或使用 App ID + App Secret 手动绑定 | 长连接接收消息；可选择飞书原生“实时直播”、单张实时过程卡或逐步消息展示任务过程；每机器人可开启语音交互（可选渠道能力，默认关闭）：语音消息转写为文字走正常流程，答案同时以语音回复 |
-| 微信 | 使用微信扫码绑定机器人 | 腾讯 iLink 长轮询收发消息；等待 Harness 回答时显示“正在输入”，最终回复按 1,800 字符分段发送 |
-| 钉钉 | 扫码创建机器人，或使用 Client ID + Client Secret 手动绑定 | 钉钉 Stream 长连接；通过 AI Card 流式显示回答 |
-| 企业微信 | 使用企业微信 App 扫码创建智能机器人，或使用 Bot ID + Secret 手动绑定 | 官方 WebSocket 长连接；原生显示“正在思考中”、工具执行进度和流式回答 |
-| 企业微信应用 | 在企业微信管理后台创建自建应用，填写企业 ID、AgentId、Secret、Token、EncodingAESKey（可选代理地址） | HTTP 回调接收；私聊支持流式回复（微信端不支持时自动改为分段文本），支持图片输入与结果文件回传；成员的微信关注该企业的微信插件后可在微信中直接使用 |
-| QQ | 使用手机 QQ 扫码创建机器人，或使用 AppID + AppSecret 手动绑定 | WebSocket 长连接；私聊显示“正在输入”并以单条 Markdown 回复，群聊被 @ 后只发送最终答案 |
-| Slack | 使用预置 App Manifest 创建应用，再填写 Bot Token（`xoxb-`）和 App Token（`xapp-`） | Socket Mode 长连接；私聊直接回复，频道被 @ 后响应，优先使用官方流式消息 API |
-| Telegram | 使用 @BotFather 生成的 Bot Token | Bot API 长轮询；默认私聊直接响应、群聊被提及或回复时响应，也可为每个机器人独立启用私聊白名单安全模式；关闭思考过程留痕时，私聊、群聊和 Topic 均通过占位消息编辑展示进度并原位完成富文本回复，避免 Android 私聊 Draft 占用发送入口，平台不支持富文本时回退为普通文字 |
-| Discord | 使用 Developer Portal 生成的 Bot Token | Gateway v10 长连接；私信直接回复；服务器文字/公告频道首次 @ 后创建原生 Thread，后续在线程中无需重复 @，并通过编辑消息流式显示回答 |
-| WhatsApp | 使用手机 WhatsApp 扫码关联设备 | WhatsApp Web 长连接；默认仅响应账号自聊，也可切换到指定联系人或开放响应模式；群聊仅在被 @ 或回复机器人消息时触发，主人普通发言不触发；显示已读和“正在输入”，通过每秒编辑同一条消息显示工具进度和逐步生成的回答，长回复自动分段，编辑失败时回退为完整文字回复 |
-| iMessage | 在 macOS Messages.app 中登录 iMessage，并按[渠道说明](docs/imessage.md)授予本机权限 | 使用 macOS 原生 Messages.app 收发文本私聊；不依赖 BlueBubbles；每个 macOS 用户账户使用一个本机 iMessage 身份 |
-| Matrix（实验功能） | 填写 homeserver 地址，并提供访问令牌，或用户 ID 与密码 | CS API 长轮询接收；私聊直接回复，房间被 @ 后响应，支持线程回复、HTML 白名单富文本与编辑式流式输出，可回传图片和结果文件；包含实验性房间消息加解密，限制见下文 |
+| Feishu | Создание бота сканированием QR-кода или ручная привязка по App ID + App Secret | Приём сообщений по постоянному соединению; на выбор — нативный «прямой эфир» Feishu, одиночная карточка процесса в реальном времени или пошаговая отправка сообщений для показа хода задачи; для каждого бота можно включить голосовое взаимодействие (дополнительная возможность канала, по умолчанию выключено): голосовое сообщение транскрибируется в текст и проходит обычный поток, ответ одновременно отправляется голосом |
+| WeChat | Привязка бота сканированием QR-кода в WeChat | Обмен сообщениями через long polling Tencent iLink; во время ожидания ответа Harness отображается «печатает…», итоговый ответ отправляется сегментами по 1 800 символов |
+| DingTalk | Создание бота сканированием QR-кода или ручная привязка по Client ID + Client Secret | Постоянное соединение DingTalk Stream; ответ отображается потоково через AI Card |
+| WeCom | Создание интеллектуального бота сканированием QR-кода в приложении WeCom или ручная привязка по Bot ID + Secret | Официальное постоянное соединение WebSocket; нативный показ «думает…», хода выполнения инструментов и потокового ответа |
+| WeCom-приложение | Создание самостоятельно собранного приложения в консоли управления WeCom с заполнением Corp ID, AgentId, Secret, Token, EncodingAESKey (необязательный прокси-адрес) | Приём по HTTP-колбэку; в личном чате поддерживается потоковый ответ (если на стороне WeChat это не поддерживается, автоматически переключается на сегментированный текст), поддерживаются вход изображений и обратная отправка файлов результатов; участники могут использовать его прямо в WeChat после подписки на WeCom-плагин организации |
+| QQ | Создание бота сканированием QR-кода в мобильном QQ или ручная привязка по AppID + AppSecret | Постоянное соединение WebSocket; в личном чате отображается «печатает…» и ответ одним сообщением Markdown, в групповом чате после @ отправляется только итоговый ответ |
+| Slack | Создание приложения по готовому App Manifest с последующим вводом Bot Token (`xoxb-`) и App Token (`xapp-`) | Постоянное соединение Socket Mode; в личном чате прямой ответ, в канале — реакция после @; приоритет официальному API потоковых сообщений |
+| Telegram | Bot Token, сгенерированный через @BotFather | Long polling Bot API; по умолчанию прямой ответ в личном чате и реакция в групповом чате при упоминании или ответе, также для каждого бота можно отдельно включить безопасный режим белого списка в личных чатах; при отключении показа хода размышления прогресс в личном чате, групповом чате и Topic отображается через редактирование сообщения-заполнителя с завершением форматированного ответа на месте, чтобы Draft в личных чатах Android не занимал поле отправки; если платформа не поддерживает форматированный текст, происходит откат к обычному тексту |
+| Discord | Bot Token, сгенерированный в Developer Portal | Постоянное соединение Gateway v10; в личных сообщениях прямой ответ; в текстовых и новостных каналах сервера при первом @ создаётся нативный Thread, в дальнейшем повторный @ в треде не нужен, ответ отображается потоково через редактирование сообщений |
+| WhatsApp | Привязка устройства сканированием QR-кода в мобильном WhatsApp | Постоянное соединение WhatsApp Web; по умолчанию отвечает только на сообщения собственного аккаунта, можно переключиться на указанный контакт или открытый режим ответа; в групповом чате срабатывает только при @ или ответе на сообщение бота, обычные сообщения владельца не вызывают ответа; отображает «прочитано» и «печатает…», показывает ход инструментов и пошагово формируемый ответ путём редактирования одного и того же сообщения каждую секунду, длинные ответы автоматически делятся на сегменты, при сбое редактирования откатывается к полному текстовому ответу |
+| iMessage | Вход в iMessage в Messages.app на macOS и предоставление локальных разрешений согласно [описанию канала](docs/imessage.md) | Приём и отправка текстовых личных сообщений через нативный Messages.app macOS; не зависит от BlueBubbles; каждая учётная запись macOS использует один локальный идентификатор iMessage |
+| Matrix (экспериментальная функция) | Укажите адрес homeserver и предоставьте токен доступа, либо идентификатор пользователя и пароль | Приём по long polling CS API; в личном чате прямой ответ, в комнате — реакция после @; поддерживаются ответы в тредах, HTML-форматированный текст с белым списком и потоковый вывод через редактирование, обратная отправка изображений и файлов результатов; включает экспериментальное шифрование и расшифровку сообщений комнаты, ограничения см. ниже |
 
-WhatsApp 会保存最近 2,000 条机器人群消息的标识，重启后仍可通过引用这些消息唤醒机器人。升级前未记录或已超出保留范围的历史消息不会作为唤醒依据；请 @ 机器人或回复其新消息。
+WhatsApp сохраняет идентификаторы последних 2 000 групповых сообщений бота; после перезапуска их по-прежнему можно использовать для пробуждения бота через цитирование этих сообщений. Сообщения, не записанные до обновления или вышедшие за пределы срока хранения, не учитываются как основание для пробуждения; используйте @ бота или ответьте на его новое сообщение.
 
-Matrix 加密目前仅供非敏感测试：默认 optional 模式尝试启动加密引擎，失败时跳过收到的加密消息；required 模式在引擎启动失败时拒绝连接。尚未实现交互式设备验证、密钥备份、SSSS 或媒体附件内容加密，本次发布未验证真实 homeserver／Element 互通，请勿将其视为完整的端到端保密保障。
+Шифрование Matrix пока только для нетайных тестов: режим optional по умолчанию пытается запустить движок шифрования и при сбое пропускает полученные зашифрованные сообщения; режим required при сбое запуска движка отклоняет соединение. Интерактивная проверка устройств, резервное копирование ключей, SSSS и шифрование содержимого медиа-вложений пока не реализованы; в этом выпуске не проверялась реальная совместимость с homeserver и Element. Не рассматривайте это как полноценную сквозную защиту конфиденциальности.
 
-企业微信自建应用的回调基址、代理地址和企业可信 IP 配置，见[企业微信自建应用接入说明](docs/企业微信自建应用接入.md)。
+Параметры базового адреса колбэка, прокси-адреса и доверенных IP WeCom для самостоятельно собранного приложения см. в [руководстве по подключению WeCom-приложения](docs/wecom-self-built-app.md).
 
-其他 IM 平台可继续按同一渠道适配器结构接入。
+Другие IM-платформы могут подключаться по той же структуре адаптера канала.
 
-扫码新建的飞书和 QQ 机器人，默认允许所有用户在私聊和群聊中聊天及执行内置命令；可在机器人的访问设置中调整白名单和命令权限。已有机器人的访问设置保持不变。
+Созданные по сканированию QR-кода боты Feishu и QQ по умолчанию разрешают всем пользователям общаться в личных и групповых чатах и выполнять встроенные команды; белый список и права команд можно настроить в настройках доступа бота. Настройки доступа существующих ботов остаются без изменений.
 
-开放模式下可额外配置 `commandAllowlist`（命令名数组，不带斜杠）：当默认命令权限为“不可以执行命令”时，只有列表中的命令可由普通用户执行；`canExecuteCommands: true` 的用户和所有者仍然不受限制。命令名按首个 token 统一为小写，例如 `/SessionList --limit 5` 记为 `sessionlist`。旧配置缺少该字段时按空数组处理，行为不变。每个命令权限例外的用户也可以带自己的 `commandAllowlist`，与场景级列表取并集。
+В открытом режиме можно дополнительно настроить `commandAllowlist` (массив имён команд без слэша): если право по умолчанию — «нельзя выполнять команды», только команды из списка могут выполняться обычными пользователями; пользователи с `canExecuteCommands: true` и владелец неограничены. Имя команды нормализуется в нижний регистр по первому токену, например `/SessionList --limit 5` считается как `sessionlist`. Если в старой конфигурации поле отсутствует, оно трактуется как пустой массив, поведение не меняется. Пользователи с индивидуальным исключением права команды также могут иметь свой `commandAllowlist`, который объединяется со списком уровня сценария.
 
-飞书群聊默认接收其他机器人明确 @ 当前机器人的消息，无需额外开关；未 @、仅 @ 其他成员或全体、机器人自身发送的消息和机器人私聊消息仍会忽略，即使群聊响应方式设为“全部”。消息仍受群聊白名单与命令权限约束。飞书应用需要租户权限 `im:message.group_at_msg.include_bot:readonly`（“获取群组中其他机器人和用户@当前机器人的消息”）；扫码新建应用会默认申请，已有或手动绑定的应用可点击“补全权限”或私聊执行 `/repair`，扫码并完成飞书要求的发布审批后生效。详见[飞书接收消息权限说明](https://open.feishu.cn/document/server-docs/im-v1/message/events/receive)。
+Групповые чаты Feishu по умолчанию получают сообщения других ботов, которые явно упомянули текущего бота, без дополнительных переключателей; сообщения без @, @ только других участников или всех, сообщения, отправленные самим ботом, и личные сообщения бота по-прежнему игнорируются, даже если способ ответа в групповом чате задан как «все». Сообщения по-прежнему ограничены белым списком группового чата и правами команд. Приложению Feishu нужны разрешения арендатора `im:message.group_at_msg.include_bot:readonly` («получение сообщений, которыми другие боты и пользователи в группе упомянули текущего бота»); при создании приложения сканированием QR-кода они запрашиваются по умолчанию; для существующих или вручную привязанных приложений можно нажать «дополнить разрешения» или выполнить `/repair` в личном чате, после сканирования и прохождения требующегося одобрения публикации в Feishu разрешения вступают в силу. Подробности см. [описание разрешений Feishu на приём сообщений](https://open.feishu.cn/document/server-docs/im-v1/message/events/receive).
 
-支持图片输入的内置渠道均支持把 JPEG、PNG、WebP 图片，以及以图片文件方式发送的 GIF，连同可选文字说明发送给 Harness；默认每张原图最多接收 30 MB、每条消息最多 20 张；原图保存到会话工作区，模型副本自动缩放或压缩到单张 5 MB、总计 20 MB 以内，仍超限或模型不支持图片时按文件交给模型处理。这四项限制可在「通用设置 → 附件 → 图片输入」调整，对后续消息生效；原图沿用附件保留时长。调高模型输入上限会增加请求体积、处理耗时和模型成本，也仍受平台及宿主限制。iMessage 首版仅支持文本私聊，不包含在图片能力中。飞书下载用户消息中的图片或文件需要租户权限 `im:message:readonly`，确认页将其显示为“获取单聊、群组消息”；飞书目前没有为该下载接口提供仅限图片的更窄权限。扫码新建的应用会默认申请；已有或手动绑定的应用可私聊机器人执行 `/repair`，或在「IM机器人」设置页点击“补全权限”，扫码增量补全该权限、上传机器人图片或文件所需的 `im:resource`、原生命令面板所需的 `application:app_slash_command:read` / `write`，以及卡片回调。
+Встроенные каналы с поддержкой входных изображений позволяют отправлять Harness изображения JPEG, PNG, WebP, а также GIF, отправленные как файлы изображений, с необязательным текстовым пояснением; по умолчанию принимается максимум 30 МБ на исходное изображение и максимум 20 изображений на сообщение; исходные изображения сохраняются в рабочую область сессии, копия для модели автоматически масштабируется или сжимается до 5 МБ на изображение и не более 20 МБ суммарно; при превышении лимитов или отсутствии поддержки изображений у модели файл передаётся модели как файл. Эти четыре ограничения можно настроить в «Общие настройки → Вложения → Вход изображений», изменения применяются к следующим сообщениям; срок хранения исходных изображений следует сроку хранения вложений. Увеличение лимита ввода модели увеличивает объём запросов, время обработки и стоимость модели, а также по-прежнему ограничено платформой и хостом. В первой версии iMessage поддерживаются только текстовые личные чаты, возможность изображений не включена. Для скачивания изображений или файлов из сообщений пользователей Feishu нужно разрешение арендатора `im:message:readonly`, на странице подтверждения оно отображается как «получение сообщений личных и групповых чатов»; у Feishu пока нет более узкого разрешения только для изображений для этого интерфейса скачивания. Созданные по сканированию QR-кода приложения запрашивают его по умолчанию; для существующих или вручную привязанных приложений можно выполнить `/repair` в личном чате с ботом или нажать «дополнить разрешения» на странице настроек «IM-боты», отсканировав QR-код и инкрементально дополнить это разрешение, а также `im:resource`, необходимое для загрузки ботом изображений или файлов, `application:app_slash_command:read` / `write`, необходимое для нативной панели команд, и колбэки карточек.
 
-飞书支持直接发送合并转发的「会话记录」，或引用该记录提问：在实际模型输入阶段读取正文，按接口返回的同层顺序和 `upper_message_id` 层级保留消息边界、发送者 ID 与原始时间戳，作为引用资料而非命令处理。展开最多 100 条（含容器）、4 层子消息、7,000 字符，超限和未返回的嵌套正文会明确标记；不额外查询原聊天或嵌套 ID。记录内部图片、文件等只标注“未下载”，请单独发送附件；飞书[资源接口](https://open.feishu.cn/document/server-docs/im-v1/message/get-2)明确不支持合并转发及其子消息。读取仍受[消息内容接口](https://open.feishu.cn/document/server-docs/im-v1/message/get)的权限和可见性限制（群消息还需要 `im:message.group_msg`），失败不会当成已读取空记录。直接转发的文本读取已通过真实机器人验证；引用追问经模拟接口回归测试。
+Feishu поддерживает прямую отправку объединённой пересылки «истории чата» или вопрос с цитированием этой записи: на этапе фактического ввода модели читается тело, сохраняются границы сообщений, идентификаторы отправителей и исходные временные метки в порядке того же уровня и иерархии `upper_message_id`, возвращённые интерфейсом, как цитируемые материалы, а не команды. Раскрывается максимум 100 элементов (включая контейнеры), 4 уровня вложенных сообщений, 7 000 символов; превышение лимита и не возвращённые вложенные тела явно помечаются; дополнительные запросы к исходным чатам или вложенным идентификаторам не выполняются. Изображения, файлы и т.п. внутри записи только помечаются как «не скачаны» — отправляйте вложения отдельно; [ресурсный интерфейс Feishu](https://open.feishu.cn/document/server-docs/im-v1/message/get-2) явно не поддерживает объединённые пересылки и их вложенные сообщения. Чтение по-прежнему ограничено правами и видимостью [интерфейса содержимого сообщений](https://open.feishu.cn/document/server-docs/im-v1/message/get) (для групповых сообщений дополнительно нужно `im:message.group_msg`); сбой не трактуется как успешно прочитанная пустая запись. Чтение текста прямой пересылки проверено на реальном боте; цитирующий вопрос прошёл регрессионное тестирование на имитации интерфейса.
+### История сообщений групп и файлы групп
 
-### 群聊天记录与群文件
+WhatsApp, Feishu, Telegram, Discord, Slack, QQ поддерживают автоматическое сохранение фактически полученных групповых сообщений и вложений, включая не упомянутые @ сообщения, которые платформа разрешает принимать. Сбор по умолчанию включён; само сохранение не вызывает ответ модели; в группе достаточно @ бота, чтобы по запросу искать по истории чата, суммировать обсуждение или читать файлы.
 
-WhatsApp、飞书、Telegram、Discord、Slack、QQ 支持自动保存实际收到的群消息和附件，包括平台允许接收的未 @ 消息。采集默认开启，保存本身不触发模型回复；在群内 @ 机器人即可按需查询聊天记录、总结讨论或读取文件。
+Истории чата общие для группы, независимы от бота, ИИ-сессии и рабочей области; по умолчанию хранятся 14 дней скользящим окном. Изменить срок хранения можно в **Настройки DSH → IM-боты → шестерёнка «Общие настройки» → Общие**. Сохраняется только фактически полученное содержимое, полная история не подтягивается; QQ пока изолируется по источнику приложения, треды Discord сохраняются независимо.
 
-记录按群共享，独立于机器人、AI 会话和工作区，默认滚动保留 **14 天**。可在 **DSH 设置 → IM机器人 → 齿轮「通用设置」→ 通用** 修改保留天数。只保存实际接收的内容，不回填完整历史；QQ 当前按应用来源隔离，Discord 线程独立保存。
+Подробности см. [руководство по истории сообщений групп и файлам групп](docs/group-history.md): права и шаги настройки для шести каналов, примеры запросов, расположения хранилища, ограничения файлов и способы устранения неполадок. Для WhatsApp, Feishu, QQ проведены практические проверки текста и текстовых вложений; для Telegram проверен текст, файлы пока не проверены; для Discord и Slack ожидается приёмка на реальных группах.
 
-详见[群消息记录与群文件使用指南](docs/group-history.md)：包含六渠道权限与设置步骤、查询示例、存储位置、文件限制和排查方法。WhatsApp、飞书、QQ 已完成文字及文本附件实测；Telegram 已完成文字实测，文件暂未验证；Discord、Slack 待真实群验收。
+### Доотправка результатов после таймаута
 
-### 超时后的结果补发
+Подключённые IM-каналы используют общий механизм отслеживания задач по таймауту: после получения «таймаут ожидания ответа модели» плагин продолжает проверять исходную задачу и по завершении доотправляет итоговый текст в исходный чат или тред; плагин также продолжает проверку после перезапуска или восстановления соединения. `/stop` останавливает только соответствующий ход, отправленный из текущего чата; после переключения сессии результаты старой сессии в этот чат не доотправляются. Новые настройки не нужны, обычный поток ответов остаётся прежним.
 
-已接入的 IM 渠道共用超时任务跟踪：收到“等待模型回复超时”后，插件会继续检查原任务，完成后向原聊天或线程补发最终文字；插件重启或连接恢复后也会继续检查。`/stop` 只停止当前聊天提交的对应回合，切换会话后不再向该聊天补发旧会话的结果。无需新增设置，正常回复流程保持原样。
+Доотправка по-прежнему ограничена правами отправки канала и квотами. При явном сбое отправки выполняется максимум три попытки; при неопределённом результате отправки запись сохраняется и автоповторы останавливаются, чтобы избежать дублирования сообщений. Этот механизм восстанавливает текстовые результаты и уведомления о конечном статусе, но не воспроизводит вопросы, подтверждения или вызовы файловых инструментов. Подробности см. [описание отложенной доставки](docs/deferred-delivery.md).
 
-补发仍受渠道发送权限和配额限制。明确发送失败最多尝试三次；发送结果不确定时保留记录并停止自动重试，避免重复消息。此机制恢复文字结果和终态通知，不重放问题、审批或文件工具调用。详见[延迟交付说明](docs/deferred-delivery.md)。
+### Обратная отправка файлов результатов и изображений
 
-### 结果文件与图片回传
+Встроенные каналы с поддержкой обратной отправки файлов могут возвращать файлы, доступные Harness для чтения, как нативные вложения канала. Как существующие файлы, так и файлы, созданные в ходе текущей задачи, можно отправлять напрямую; возможность доступна по умолчанию для всех подключённых ботов без переключателей или белого списка ботов; исходное поведение текста, изображений, потоковых ответов, команд и сессий не меняется. В первой версии iMessage обратная отправка файлов или вложений не поддерживается.
 
-支持文件回传的内置渠道均可把 Harness 可读取的文件作为渠道原生附件回传。已有文件和当前任务新生成的文件都可以直接发送；该能力对所有已连接机器人默认可用，无需开关或机器人白名单，原有文字、图片、流式回复、命令和会话行为保持不变。iMessage 首版不支持文件或附件回传。
+После вызова моделью инструмента обратной отправки плагин передаёт указанный файл нативному интерфейсу текущего канала. Изображения по возможности отображаются как нативные сообщения-изображения; если канал не поддерживает или явно отклоняет отправку изображений, автоматически происходит откат к вложению-файлу; при неопределённом результате отправки файл не доотправляется, чтобы избежать дублирования сообщений. Плагин не задаёт дополнительных правил о происхождении файла, времени создания, границах рабочей области, расширении, содержимом, количестве, размере или сроке действия; файл должен просто существовать и быть читаемым. Платформа канала всё равно может отклонить отправку на основании собственных прав, квот, возможностей файлов или уровня аккаунта; плагин отобразит результат, возвращённый платформой.
 
-模型调用文件回传工具后，插件把指定文件交给当前渠道的原生接口。图片会优先以原生图片消息呈现；渠道不支持或明确拒绝图片发送时自动回退为文件附件，发送结果不确定时不会补发文件造成重复消息。插件不额外设置文件来源、创建时间、工作区边界、扩展名、内容、数量、大小或有效期规则；文件只需真实存在且可读取。渠道平台仍可能依据自身权限、配额、文件能力或账号等级拒绝发送，插件会按平台返回结果提示。
-
-| 渠道 | 平台要求 |
+| Канал | Требования платформы |
 | --- | --- |
-| 微信 | 当前绑定协议和会话需支持原生文件消息，实际可发送范围以微信接口返回为准。 |
-| 飞书 | 飞书文件上传接口要求文件非空且不超过平台 30 MB；应用需有租户权限 `im:resource`（“读取与上传图片或文件资源”）。内置扫码流程新建应用时默认申请该权限；已有或手动绑定的应用可通过“补全权限”或私聊 `/repair` 增量补全并完成飞书要求的审批。飞书开发者后台当前没有单独的 `im:resource:upload` 权限。 |
-| 钉钉 | 应用需开通 `qyapi_base`，机器人需具备文件消息能力；实际格式和大小以当前 OAPI 与机器人能力返回为准。 |
-| 企业微信 | 应用需具备素材上传和文件消息能力，实际可发送范围以企业微信接口返回为准。 |
-| QQ | 机器人需具备文件消息能力，并受 QQ 当日文件上传配额约束；额度耗尽时会明确提示稍后重试。 |
-| Slack | Bot Token 需有 `files:read`、`files:write` 和 `reactions:write`；实际文件大小上限由 Workspace 当前策略决定。已有 App 新增或变更 Scope 后，必须重新授权/安装 App 并重新连接机器人。 |
-| Telegram | 机器人必须能在当前聊天发送文档，实际可发送范围以 Bot API 返回为准。 |
-| Discord | Developer Portal 的 Bot 设置中需启用 **Message Content Intent**；机器人需有 **Send Messages**、**Create Public Threads**、**Send Messages in Threads** 和 **Read Message History** 权限；发送结果文件还需 **Attach Files**。实际附件额度由当前账号与服务器能力决定。 |
-| WhatsApp | 当前绑定会话需支持 Document Message，实际可发送范围以 WhatsApp/Baileys 返回为准。 |
-| Matrix | homeserver 需允许媒体上传，单文件实际上限由其媒体仓库配置决定；被拒绝时插件会明确提示检查媒体大小限制与上传权限。 |
+| WeChat | Текущий протокол привязки и чат должны поддерживать нативные файловые сообщения; фактический диапазон отправки определяется ответом интерфейса WeChat. |
+| Feishu | Интерфейс загрузки файлов Feishu требует, чтобы файл был непустым и не превышал 30 МБ (лимит платформы); приложению нужны разрешения арендатора `im:resource` («чтение и загрузка изображений или файлов ресурсов»). При создании приложения встроенным сканированием QR-кода разрешение запрашивается по умолчанию; для существующих или вручную привязанных приложений можно дополнить разрешение через «дополнить разрешения» или `/repair` в личном чате и пройти требующееся одобрение Feishu. В консоли разработчика Feishu пока нет отдельного разрешения `im:resource:upload`. |
+| DingTalk | Приложению нужно включить `qyapi_base`, боту должны быть доступны файловые сообщения; фактические форматы и размер определяются текущим OAPI и возможностями бота. |
+| WeCom | Приложению нужны возможности загрузки материалов и отправки файловых сообщений; фактический диапазон отправки определяется ответом интерфейса WeCom. |
+| QQ | Боту должны быть доступны файловые сообщения, а также действует дневная квота загрузки файлов QQ; при исчерпании лимита отображается явное приглашение повторить позже. |
+| Slack | Bot Token должен иметь `files:read`, `files:write` и `reactions:write`; фактический лимит размера файла определяется текущей политикой Workspace. После добавления или изменения Scope в существующем приложении необходимо заново авторизовать/установить приложение и переподключить бота. |
+| Telegram | Бот должен уметь отправлять документы в текущий чат; фактический диапазон отправки определяется ответом Bot API. |
+| Discord | В настройках бота Developer Portal должен быть включён **Message Content Intent**; боту нужны права **Send Messages**, **Create Public Threads**, **Send Messages in Threads** и **Read Message History**; для отправки файлов результатов дополнительно нужен **Attach Files**. Фактическая квота вложений определяется текущими возможностями аккаунта и сервера. |
+| WhatsApp | Текущий связанный чат должен поддерживать Document Message; фактический диапазон отправки определяется ответом WhatsApp/Baileys. |
+| Matrix | Homeserver должен разрешать загрузку медиа; фактический лимит одного файла определяется конфигурацией его медиа-хранилища; при отклонении плагин явно укажет проверить лимиты размера медиа и права загрузки. |
 
 ## AI Office Connector
 
-[查看 AI Office Connector 说明](docs/AI-Office-Connector.md)
+[Смотреть описание AI Office Connector](docs/AI-Office-Connector.md)
 
-## 安装
+## Установка
 
-推荐从 npm 安装已发布的稳定版本 **`@xmanrui/dsh-im`**。请按实际使用的运行方式选择对应命令：
+Рекомендуется устанавливать опубликованную стабильную версию с npm — **`@xmanrui/dsh-im`**. Выберите команду в соответствии с фактическим способом запуска:
 
-**DSH Desktop**：在当前 Desktop 的内置终端中执行：
+**DSH Desktop**: выполните во встроенном терминале текущего Desktop:
 
 ```sh
 dsh plugin --profile desktop add -w @xmanrui/dsh-im
 ```
 
-安装完成后重启 DSH Desktop。
+После установки перезапустите DSH Desktop.
 
-**DSH Web**：在启动当前 Harness 的终端环境中执行：
+**DSH Web**: выполните в терминальном окружении, запустившем текущий Harness:
 
 ```sh
 dsh plugin --profile web add -w @xmanrui/dsh-im
 ```
 
-安装完成后重启 `dsh web`，并刷新浏览器。
+После установки перезапустите `dsh web` и обновите браузер.
 
-重启后打开「设置 → IM机器人」。IM机器人使用 `order: 21`，尽量排在一级设置菜单的「Agent 预设」之后；插件页面不再保留旧入口。从旧版升级不会改变已有机器人、凭据、工作区、Agent Preset 或会话绑定。
+После перезапуска откройте «Настройки → IM-боты». IM-боты используют `order: 21` и стараются располагаться в первичном меню настроек сразу после «Пресетов Agent»; страница плагина больше не сохраняет старый вход. Обновление со старой версии не меняет существующих ботов, учётные данные, рабочие области, Agent Preset или привязки сессий.
 
-本机 `dsh web` 和 DSH Desktop 默认直接复用当前 Host 的内部服务：通过 Typert Gateway 调用 Session Controller 和 Workspace Controller，不需要配置 Harness 地址，也不绕行本机 HTTP 端口。Desktop 的兼容模式、扩展窗口和增强模式均无需开启“允许在浏览器中打开”或局域网访问。渠道配置中显式设置的 `harnessBaseUrl` 仅保留给旧版远程 HTTP/WebSocket Harness；内部调用失败不会自动改连其他 Host。
+Локальный `dsh web` и DSH Desktop по умолчанию напрямую используют внутренние службы текущего Host: вызывают Session Controller и Workspace Controller через Typert Gateway, без настройки адреса Harness и без обхода локального HTTP-порта. Для режима совместимости Desktop, расширенного окна и расширенного режима не нужно включать «разрешить открытие в браузере» или доступ из локальной сети. Явно заданный `harnessBaseUrl` в конфигурации канала сохраняется только для старых версий удалённого HTTP/WebSocket Harness; при сбое внутреннего вызова автоматического переподключения к другому Host не происходит.
 
-如需试用尚未发布到 npm 的最新代码，可以改用 GitHub 源安装器：
+Если нужно попробовать последний код, ещё не опубликованный в npm, можно использовать установщик из GitHub:
 
 ```sh
 npx -y github:xmanrui/dsh-im install
 ```
 
-GitHub 源安装会直接拉取并构建 Git 依赖；pnpm 10 及以上版本可能要求先在 profile 的 `pnpm-workspace.yaml` 中允许该依赖执行构建脚本。普通用户建议优先使用 npm 稳定版。
+Установка из GitHub напрямую скачивает и собирает Git-зависимости; pnpm 10 и новее может потребовать сначала разрешить выполнение сборочных скриптов для этой зависимости в `pnpm-workspace.yaml` профиля. Обычным пользователям рекомендуется выбирать стабильную версию npm.
 
-> **遇到 “pnpm 大版本不同” 报错**（提示 `run the pnpm major that built this node_modules`，或中文提示 node_modules 由另一个大版本的 pnpm 建成）：说明 profile 的 `node_modules` 由另一个 pnpm 大版本（如 10.x）建成，而本次安装运行的是另一个大版本（如 11.x）。pnpm 跨大版本复用 `node_modules` 的行为随版本而异（12.17 起会以 `ERR_PNPM_MODULES_BREAKING_CHANGE` 直接拒绝执行），且各版本会在任何 `storeDir` 下再拼自己的版本目录，因此调整 `storeDir` 无法绕过，执行一旦失败，失败后的自动回滚也会以同样方式失败。任选其一处理后重试：
+> **При ошибке «разные мажорные версии pnpm»** (сообщение `run the pnpm major that built this node_modules` или сообщение о том, что node_modules построен другой мажорной версией pnpm): это значит, что `node_modules` профиля построен другой мажорной версией pnpm (например, 10.x), а текущая установка запускается другой мажорной версией (например, 11.x). Поведение переиспользования `node_modules` между мажорными версиями pnpm различается от версии к версии (начиная с 12.17 выполнение напрямую отклоняется с `ERR_PNPM_MODULES_BREAKING_CHANGE`), и каждая версия добавляет свой каталог версии внутри любого `storeDir`, поэтому настройка `storeDir` не помогает; при сбое выполнения автоматический откат после него тоже завершится так же. Выберите один из способов и повторите:
 >
-> 1. **清空重建（推荐；插件市场的 UI 安装只能走这条）**：退出 DSH，删除 profile 的 `node_modules` 后重新安装。已装插件会按 profile 的 `package.json` 自动恢复，包会重新下载一次：
+> 1. **Очистить и пересобрать (рекомендуется; установка через UI маркетплейса плагинов возможна только так)**: выйдите из DSH, удалите `node_modules` профиля и установите заново. Уже установленные плагины восстановятся автоматически по `package.json` профиля, пакеты будут скачаны повторно:
 >
 >    ```sh
->    # macOS / Linux（profile 名称按实际调整）
+>    # macOS / Linux (имя профиля подставьте фактическое)
 >    rm -rf ~/.dsh/profiles/web/node_modules
 >    ```
 >
 >    ```powershell
 >    # Windows PowerShell
->    Remove-Item -Recurse -Force "$env:USERPROFILE\.dsh\profiles\web\node_modules"   # profile 名称按实际调整
+>    Remove-Item -Recurse -Force "$env:USERPROFILE\.dsh\profiles\web\node_modules"   # имя профиля подставьте фактическое
 >    ```
 >
-> 2. **改用建这份 `node_modules` 的 pnpm 大版本执行命令行安装**：把该版本的 pnpm 提到 `PATH` 最前（macOS Homebrew 安装的 pnpm 位于 `/opt/homebrew/bin`）：
+> 2. **Использовать для командной установки ту мажорную версию pnpm, которой построен этот `node_modules`**: поставьте pnpm этой версии в самое начало `PATH` (pnpm, установленный через Homebrew на macOS, находится в `/opt/homebrew/bin`):
 >
 >    ```sh
 >    # macOS / Linux
@@ -230,16 +175,16 @@ GitHub 源安装会直接拉取并构建 Git 依赖；pnpm 10 及以上版本可
 >
 >    ```powershell
 >    # Windows PowerShell
->    $env:PATH = "<pnpm 10.x 所在目录>;$env:PATH"; dsh plugin --profile web add --save-exact github:xmanrui/dsh-im
+>    $env:PATH = "<каталог pnpm 10.x>;$env:PATH"; dsh plugin --profile web add --save-exact github:xmanrui/dsh-im
 >    ```
 >
-> `npx -y github:xmanrui/dsh-im install` 会在调用 pnpm 前检测这类不匹配（兼容 pnpm 12 写入的 JSON 格式 `.modules.yaml`），并给出与上面相同的提示。
+> `npx -y github:xmanrui/dsh-im install` обнаруживает такие несовпадения до вызова pnpm (совместимо с форматом JSON `.modules.yaml`, записанным pnpm 12) и выдаёт то же приглашение, что и выше.
 
-安装后，在对应渠道页面按照内置引导完成扫码或凭据配置。所有 Secret 和 Token 只提交给本机 Harness Host，并写入受保护的凭据存储；状态接口和机器人列表不会回传这些凭据。
+После установки на странице соответствующего канала выполните сканирование QR-кода или настройку учётных данных по встроенной инструкции. Все секреты и токены передаются только локальному Harness Host и записываются в защищённое хранилище учётных данных; статусные интерфейсы и список ботов не возвращают эти учётные данные.
 
-如果本机必须通过正向代理访问飞书，请在启动 `dsh web` 前把 `HTTPS_PROXY` 设置为包含协议的 HTTP 代理 URL（例如 `http://proxy:8080`；也支持小写 `https_proxy`，并兼容使用 `HTTP_PROXY` 作为回退），修改后重启 Host。飞书注册和凭据验证会复用 SDK 的代理感知 HTTP 客户端，消息长连接会显式通过这个代理建立 WebSocket；长连接目前不读取 `ALL_PROXY` 或 `NO_PROXY`。
+Если локальной машине необходимо доступ к Feishu через прямой прокси, перед запуском `dsh web` установите `HTTPS_PROXY` в значение HTTP-URL прокси с протоколом (например, `http://proxy:8080`; также поддерживается нижний регистр `https_proxy` и совместимость с использованием `HTTP_PROXY` как резерва), после изменения перезапустите Host. Регистрация Feishu и проверка учётных данных переиспользуют прокси-осведомлённый HTTP-клиент SDK, а постоянное соединение сообщений явно устанавливает WebSocket через этот прокси; постоянное соединение пока не читает `ALL_PROXY` или `NO_PROXY`.
 
-如果本机无法直连 Telegram Bot API，请使用 Node.js 22.21 或更高版本，并在启动 `dsh web` 前启用 Node 的环境变量代理支持：
+Если локальная машина не может напрямую подключиться к Telegram Bot API, используйте Node.js 22.21 или новее и включите поддержку прокси через переменные окружения Node перед запуском `dsh web`:
 
 ```sh
 NODE_USE_ENV_PROXY=1 \
@@ -249,204 +194,204 @@ NO_PROXY=localhost,127.0.0.1 \
 dsh web
 ```
 
-代理地址按本机网络环境填写；修改代理后需要重启 Host。绑定 Telegram Bot Token 时，如果页面提示无法访问 Bot API，请优先检查代理地址、Node.js 版本和 `NO_PROXY` 配置。
+Адрес прокси укажите в соответствии с сетевым окружением машины; после изменения прокси перезапустите Host. При привязке Bot Token Telegram, если страница сообщает о недоступности Bot API, сначала проверьте адрес прокси, версию Node.js и конфигурацию `NO_PROXY`.
 
-| 默认行为 | 说明 |
+| Поведение по умолчанию | Описание |
 | --- | --- |
-| 机器人别名 | 点击机器人名称旁的铅笔设置别名，保存后立即显示，无需重启或重连。原名称始终保留，可点击“恢复原名称”或清空别名后保存；仅影响本机设置页中的显示名称。 |
-| 机器人工作区 | 每个机器人独立保存工作区。新机器人默认使用 `$DSH_HOME/im`（未设置时为 `~/.dsh/im`），机器人或对话实际选用该目录时自动创建；全部使用其他工作区时，不会仅因启动插件而创建该目录。新会话显示在「未分组」；之后可在机器人卡片中修改。显式配置的 `workspace` 优先，`dshHome` 可覆盖环境变量 `DSH_HOME`。 |
-| 模型 | 每个 IM 渠道的每个机器人都可在工作区下方独立选择模型；未选择时跟随 Host 默认。切换只影响之后新建的会话；当前聊天先发送 `/new`，再发送普通消息才会使用新选择。 |
-| 思考强度 | 在模型下方显式选择该模型支持的思考强度，或跟随模型默认。档位、说明和默认值来自 DSH；切换模型后恢复新模型默认强度。每个机器人独立保存，只影响之后新建的会话。 |
-| Agent Preset | 每个机器人可在设置页卡片中选择 Agent Preset。未选择时跟随 Host 的 `agent-presets.default`；渠道级 `config.agentPreset` 只作为该渠道之后新接入机器人的默认值。切换不会修改或清空已有会话；若当前聊天已有会话，需先发送 `/new`，再发送一条普通消息，才会按新选择创建会话。 |
-| 上下文增强 | 从机器人卡片打开设置，分别决定群聊、私聊是否增强；两个开关默认均关闭，旧机器人升级后也不会自动开启。 |
-| 飞书指令面板 | 每个飞书机器人可在「更多设置 → 指令面板」里决定聊天输入框打 `/` 时列出哪些指令、按什么顺序：「跟随默认」使用插件自带的 31 条清单（随插件版本更新），「自定义」则恰好是所选指令和所选顺序。隐藏只是不在候选里出现，手动输入同一命令照旧可用；清单之外手工添加的指令不会被删除。配好一个机器人后，可用「保存并同步到其他机器人」一次写到该渠道的其他所有机器人（会覆盖它们各自的面板设置；离线机器人下次启动时生效）。保存后由机器人后台同步，指令较多时需要一点时间。 |
-| 飞书被 @ 时开话题 | 默认开启。在群聊或私聊里 @机器人 提问时，机器人会在那条消息下新建一条飞书话题，问答都落在话题内；该话题是 dsh 会话列表里一条独立会话，话题里的后续消息属于同一个会话。只发一个 @机器人（打开菜单）不会新建话题，没有 @机器人 的消息仍留在原会话。可在机器人卡片的「群聊」设置里关闭，关闭后群聊与私聊都恢复平铺回复。 |
-| 飞书任务过程展示 | 每个飞书机器人可选择不显示过程、实时直播、实时过程卡或逐步消息。实时直播使用飞书原生思考过程展示推理、工具调用和结果，最终答案单独发送；需要飞书 PC 7.70、移动端 7.74 或更新版本。飞书原生思考过程目前无法发到话题内，因此话题中的回合会改用实时过程卡，过程与答案都留在话题里。 |
-| 飞书新会话菜单 | 默认开启。发送 `/new` 开启新会话后，机器人会在文字回执之后紧接一张「助手中心」卡片，可直接选择会话、工作区、预设和模型；关闭后 `/new` 只回复文字回执，与其他渠道一致。可在机器人卡片中切换。 |
-| 飞书最终答案格式 | 不显示过程时，流式卡不可用、创建失败或封存失败，最终答案仍优先通过支持 Markdown 的富文本消息发送；保留原话题路由，只有富文本也被拒绝时才降级为纯文本，不会再次请求模型。 |
-| 会话渠道标识 | 本机 Host 的 IM 渠道与 AI Office 会话自动标记来源。Web 会话列表和搜索结果将「微信 ·」等前缀显示为渠道 Logo；保留 DSH 原有的自动标题生成与更新。已有会话在下次加载时补上。 |
+| Псевдоним бота | Нажмите карандаш рядом с именем бота, чтобы задать псевдоним; после сохранения он отображается сразу, без перезапуска или переподключения. Исходное имя всегда сохраняется; можно нажать «восстановить исходное имя» или очистить псевдоним и сохранить; влияет только на отображаемое имя на странице настроек локальной машины. |
+| Рабочая область бота | Каждый бот хранит рабочую область отдельно. Новый бот по умолчанию использует `$DSH_HOME/im` (если не задано — `~/.dsh/im`); каталог создаётся автоматически, когда бот или диалог фактически его выбирают; если все используют другие рабочие области, каталог не создаётся только из-за запуска плагина. Новые сессии отображаются в «Без группы»; позже их можно изменить на карточке бота. Явно заданная `workspace` имеет приоритет, `dshHome` переопределяет переменную окружения `DSH_HOME`. |
+| Модель | Для каждого бота каждого IM-канала под рабочей областью можно независимо выбирать модель; если не выбрано — следует настройке Host по умолчанию. Переключение влияет только на новые сессии; в текущем чате сначала отправьте `/new`, затем обычное сообщение, чтобы использовать новый выбор. |
+| Интенсивность размышления | Под моделью явно выберите интенсивность размышления, поддерживаемую моделью, или следуйте умолчанию модели. Уровни, описания и значение по умолчанию берутся из DSH; после смены модели восстанавливается интенсивность по умолчанию новой модели. Каждый бот хранит настройку отдельно, влияет только на новые сессии. |
+| Agent Preset | Каждый бот может выбрать Agent Preset на карточке страницы настроек. Если не выбрано — следует `agent-presets.default` Host; каналный `config.agentPreset` служит значением по умолчанию только для новых ботов, подключаемых к этому каналу позже. Переключение не изменяет и не очищает существующие сессии; если в текущем чате уже есть сессия, сначала нужно отправить `/new`, затем обычное сообщение, чтобы новая сессия создалась с новым выбором. |
+| Усиление контекста | Откройте настройки с карточки бота, отдельно решите, усиливать ли групповой и личный чат; оба переключателя по умолчанию выключены, у старых ботов после обновления они также не включаются автоматически. |
+| Панель команд Feishu | Для каждого бота Feishu в «Дополнительные настройки → Панель команд» можно определить, какие команды показываются при вводе `/` в поле ввода чата и в каком порядке: «следовать умолчанию» — использует встроенный список из 31 команды (обновляется вместе с версией плагина), «свой список» — в точности выбранные команды и выбранный порядок. Скрытие означает только отсутствие в кандидатах; ручной ввод той же команды по-прежнему работает; команды, добавленные вручную вне списка, не удаляются. После настройки одного бота можно «сохранить и синхронизировать с другими ботами», чтобы записать на все остальные боты канала сразу (это перезапишет их настройки панели; у офлайн-ботов применится при следующем запуске). После сохранения синхронизацию выполняет фон бота; при большом числе команд нужно немного времени. |
+| Создание темы при @ бота Feishu | По умолчанию включено. При @ бота с вопросом в групповом или личном чате бот создаёт под этим сообщением новую тему Feishu; вопросы и ответы остаются внутри темы; эта тема — отдельная сессия в списке сессий dsh, последующие сообщения в теме принадлежат той же сессии. Отправка только @ бота (открытие меню) не создаёт тему; сообщения без @ бота остаются в исходной сессии. Можно выключить в настройках «Групповой чат» на карточке бота; после выключения групповой и личный чат возвращаются к обычным ответам в ленте. |
+| Показ хода задачи Feishu | Каждый бот Feishu может выбрать: не показывать процесс, прямой эфир в реальном времени, карточку процесса в реальном времени или пошаговые сообщения. Прямой эфир использует нативный показ хода размышления Feishu для демонстрации рассуждений, вызовов инструментов и результатов, итоговый ответ отправляется отдельно; нужны Feishu PC 7.70, мобильный 7.74 или новее. Нативный ход размышления Feishu пока нельзя отправить внутрь темы, поэтому ходы в теме переключаются на карточку процесса в реальном времени, процесс и ответ остаются в теме. |
+| Меню новой сессии Feishu | По умолчанию включено. После отправки `/new` для начала новой сессии бот сразу после текстового подтверждения отправляет карточку «Центр ассистента», в которой можно сразу выбрать сессию, рабочую область, пресет и модель; после выключения `/new` отвечает только текстовым подтверждением, как на других каналах. Переключается на карточке бота. |
+| Формат итогового ответа Feishu | Когда процесс не показывается, потоковая карточка недоступна, создание не удалось или запечатывание не удалось, итоговый ответ по-прежнему отправляется преимущественно форматированным сообщением с поддержкой Markdown; исходный маршрут темы сохраняется; только если и форматированный текст отклонён, происходит понижение до обычного текста, повторный запрос к модели не выполняется. |
+| Идентификатор канала сессии | IM-каналы локального Host и сессии AI Office автоматически помечаются источником. В списке сессий Web и результатах поиска префиксы вроде «WeChat ·» отображаются как логотип канала; исходное автоматическое создание и обновление заголовков DSH сохраняются. Существующие сессии получают метку при следующей загрузке. |
 
-渠道前缀在 DSH 生成标题后追加，完整保留原始标题与自动／手动来源，不会将自动标题锁定为手动命名，也不会额外调用模型。重复生成、刷新或重启不会叠加前缀；真实的手动命名仍遵循 DSH 原有的锁定规则。此功能由当前 Host 的会话事件驱动，显式连接远程 `harnessBaseUrl` 时需在目标 Host 上安装该插件。
+Префикс канала добавляется DSH после генерации заголовка с полным сохранением исходного заголовка и источника авто/ручного создания; автозаголовок не фиксируется как ручной и дополнительных вызовов модели не делает. Повторная генерация, обновление или перезапуск не удваивают префикс; реальное ручное имя по-прежнему следует исходным правилам фиксации DSH. Эта функция управляется событиями сессий текущего Host; при явном подключении удалённого `harnessBaseUrl` плагин нужно установить на целевом Host.
 
-Logo 由 dsh-im 的浏览器适配显示，无需修改 DSH。适配保留原始文字节点和点击、菜单、拖拽操作；复制、读屏及其他界面仍保留文字渠道名。DSH 页面结构不匹配、浏览器不支持或图标加载失败时，自动保留文字前缀；插件卸载后恢复原始显示。
+Логотипы отображаются браузерной адаптацией dsh-im без изменения DSH. Адаптация сохраняет исходные текстовые узлы и действия клика, меню, перетаскивания; копирование, экранные дикторы и другие интерфейсы по-прежнему сохраняют текстовое имя канала. Если структура страницы DSH не совпадает, браузер не поддерживает или загрузка значка не удалась, текстовый префикс автоматически сохраняется; после удаления плагина исходный вид восстанавливается.
 
-### 排队与插话
+### Очередь и перебивание
 
-在机器人卡片中打开 **「更多设置 → 通用」**，选择 **「任务运行时的新消息处理方式」**，然后保存。每个机器人独立设置，覆盖全部 13 个聊天渠道。
+Откройте на карточке бота **«Дополнительные настройки → Общие»**, выберите **«Обработка новых сообщений во время выполнения задачи»** и сохраните. Настройка задаётся для каждого бота отдельно и охватывает все 13 каналов чата.
 
-- **排队（默认）**：当前任务结束后再处理新消息，需要等待时会回复排队提示。
-- **插话**：任务运行期间，新的普通纯文字作为补充指令加入当前任务，Agent 在下一步读取，并回复提交提示。无需每次输入 `/steer`。
+- **Очередь (по умолчанию)**: новые сообщения обрабатываются после завершения текущей задачи; при необходимости ожидания возвращается сообщение о постановке в очередь.
+- **Перебивание**: во время выполнения задачи новое обычное текстовое сообщение добавляется к текущей задаче как дополнительная инструкция, Agent читает её на следующем шаге и отвечает подтверждением отправки. Вводить `/steer` каждый раз не нужно.
 
-没有运行中的任务时正常开始新任务；图片、文件、语音和带引用的消息继续按原有方式处理。原有群聊提及规则和权限限制保留，自动插话需要具备 `/steer` 权限。两种模式均可使用 `/steer 补充内容` 手动插话。
+Когда задач нет, новая задача начинается обычным образом; изображения, файлы, голосовые сообщения и сообщения с цитатами по-прежнему обрабатываются прежним способом. Исходные правила упоминаний в групповых чатах и ограничения прав сохраняются; автоматическое перебивание требует права `/steer`. В обоих режимах можно вручную перебить командой `/steer <дополнительная инструкция>`.
 
-保存后立即影响新收到的消息，已排队的消息不会转为插话。AI Office 当前没有普通聊天消息追加入口，此设置不适用。
+После сохранения настройка немедленно влияет на новые входящие сообщения; сообщения, уже стоящие в очереди, перебиванием не становятся. У AI Office пока нет входа для добавления обычных чат-сообщений, эта настройка к нему не применяется.
 
-### 主动投递
+### Активная доставка
 
-支持主动投递的 IM 渠道可以使用稳定的 `botId + targetId` 主动发送文字消息。机器人设置页支持从已聊会话选择或手工填写目标、保存前测试当前路由，以及复制调用参数；HTTP POST、同 Host 插件和 Connection RPC 共用同一目标配置与投递核心。
+IM-каналы с поддержкой активной доставки могут отправлять текстовые сообщения по стабильной паре `botId + targetId`. Страница настроек бота позволяет выбрать цель из уже имеющихся чатов или заполнить вручную, протестировать текущий маршрут перед сохранением, а также скопировать параметры вызова; HTTP POST, плагин того же Host и Connection RPC используют одну и ту же конфигурацию цели и ядро доставки.
 
-已保存的私聊目标还可以开启默认关闭的「会话双向同步」。开启后，DSH Web／CLI 在该私聊当前 Session 中发送的用户文字和最终助手文字会同步回私聊，定时任务成功完成后的最终助手文字也会同步；IM 侧原有提问与 `/steer` 不会重复。开关自动跟随 `/session`、`/new` 和工作区切换后的当前 Session。首版仅支持当前 Host 的私聊文字；群聊、Topic、Thread 与显式远程 `harnessBaseUrl` 不支持。
+Для сохранённых целей личного чата можно также включить по умолчанию отключённую «двустороннюю синхронизацию сессии». После включения текст пользователя и итоговый текст ассистента, отправленные в DSH Web/CLI в текущей сессии этого личного чата, синхронизируются обратно в личный чат; итоговый текст ассистента после успешного выполнения плановых задач тоже синхронизируется; исходные вопросы и `/steer` со стороны IM не дублируются. Переключатель автоматически следует за текущей сессией после `/session`, `/new` и переключения рабочей области. В первой версии поддерживается только текст личного чата текущего Host; групповые чаты, Topic, Thread и явный удалённый `harnessBaseUrl` не поддерживаются.
 
-同步回答按渠道能力呈现 Markdown：复用飞书卡片、Telegram 富文本、QQ／钉钉／Slack 的格式消息，以及企业微信机器人、Matrix、Discord 的已有能力；WhatsApp 适配常用格式，企业微信应用和微信保留完整文本。格式降级与长消息处理沿用或复用渠道机制，发送结果未知时不新增自动重发。
+Синхронизируемые ответы отображают Markdown в соответствии с возможностями канала: переиспользуются карточки Feishu, форматированный текст Telegram, форматированные сообщения QQ/DingTalk/Slack, а также существующие возможности WeCom-бота, Matrix и Discord; WhatsApp адаптирует распространённые форматы; WeCom-приложение и WeChat сохраняют полный текст. Понижение формата и обработка длинных сообщений следуют или переиспользуют механизмы канала; при неизвестном результате отправки дополнительные автоповторы не создаются.
 
-设置步骤、各渠道字段、完整调用示例、管理端点、错误码与排错说明请查看[《主动投递使用指南》](PROACTIVE_DELIVERY.md)（[English](PROACTIVE_DELIVERY.en.md)）。
+Шаги настройки, поля каналов, полные примеры вызова, административные конечные точки, коды ошибок и инструкция по устранению неполадок см. в [руководстве по активной доставке](PROACTIVE_DELIVERY.md).
 
-### 客户端面板接入
+### Подключение клиентской панели
 
-支持全局面板的 DSH 在左侧边栏提供「IM机器人」，沿用插件页的双对话框造型，以单色细线图标显示，点击打开完整 IM 管理面板。原「设置 → IM机器人」和插件详情页的「打开 IM机器人」入口保留。宿主也可通过可选客户端服务 `dshImClient` 嵌入面板；接口、兼容要求与接入示例见[客户端接入文档](docs/client-integration.md)。
+DSH с поддержкой глобальной панели предоставляет «IM-боты» в левом меню, следуя двухдиалоговой форме страницы плагина, отображается монохромным тонким значком-линией, по клику открывает полную панель управления IM. Исходные входы «Настройки → IM-боты» и «Открыть IM-боты» на странице деталей плагина сохраняются. Хост также может встроить панель через необязательную клиентскую службу `dshImClient`; интерфейс, требования совместимости и примеры подключения см. в [документации клиентского подключения](docs/client-integration.md).
 
-### 会话 → 对话反查（宿主服务）
+### Обратный поиск «сессия → диалог» (службы хоста)
 
-其他插件常常只拿得到会话 id，却需要知道这个会话属于哪个渠道、哪个机器人、哪个群和哪个话题。宿主服务 `dshIm` 为此提供一个只读方法：
+Другие плагины часто получают только id сессии, но должны знать, к какому каналу, боту, группе и теме относится эта сессия. Для этого служба хоста `dshIm` предоставляет только для чтения метод:
 
 ```js
 const info = await dshIm.describeConversation(sessionId);
-// null —— 该会话不属于任何 IM 对话
-// 否则：
+// null — эта сессия не принадлежит ни одному IM-диалогу
+// иначе:
 // { channel, botId, botName, conversationKey, chatType,
 //   chatId, threadId, chatTitle,
 //   senderId, senderName, senderUsername, senderIsBot }
 ```
 
-- 只读：不访问网络、不创建会话、不阻塞回复，也不抛错；未知会话返回 `null`。
-- 数据全部来自插件自己的状态文件（`sessions` 映射）与机器人配置，不要求内核新增字段。
-- `chatType` 为 `group`、`thread` 或 `dm`。没有作者记录时，只有当键本身标识用户时才从键推出 `senderId`：Matrix `direct:dm:<userId>`、`p2p:<id>`（飞书、微信、企业微信自建应用、钉钉）、QQ `c2c:<openid>`，以及 Telegram 和企业微信的 `direct:<id>`。Slack、Discord、WhatsApp、iMessage 等渠道的 `direct:<id>` 标识的是私聊频道，因此放进 `chatId`，`senderId` 保持 `null`。
-- 每个会话首次反查写一行日志 `[dsh-im] describeConversation session=… chat=… sender=…`，之后不再重复。
-- 发言人会被记住：桥接在把消息交给会话之前，把 `senderId` 与「是否机器人」写进机器人状态文件（`authors`）；显示名和 `username` 只有在该聊天类型启用了上下文增强（或渠道本身提供发言人名称，如 Matrix）时才记录，否则为 `null`，每条新消息覆盖前一条，只保留身份、不保留文本；因此重启后仍然可读。
-- 上述渠道的私聊 `senderId` 即使作者记录缺失也能从键推出；群聊作者在第一条入站消息之前为 `null`。
-- 由对话键插入数字聊天／话题字段的链接是 **Telegram 专用**；QQ 和其他渠道必须使用各自的原生 route 字段，不能把它们当作 Telegram 链接。
+- Только чтение: не обращается к сети, не создаёт сессии, не блокирует ответы и не бросает ошибки; для неизвестной сессии возвращает `null`.
+- Все данные берутся из собственного файла состояния плагина (отображение `sessions`) и конфигурации ботов; от ядра не требуются новые поля.
+- `chatType` может быть `group`, `thread` или `dm`. Без записи об авторе `senderId` выводится из ключа только тогда, когда сам ключ идентифицирует пользователя: Matrix `direct:dm:<userId>`, `p2p:<id>` (Feishu, WeChat, WeCom-приложение, DingTalk), QQ `c2c:<openid>`, а также `direct:<id>` для Telegram и WeCom. Для каналов Slack, Discord, WhatsApp, iMessage и т.п. `direct:<id>` означает личный канал, поэтому попадает в `chatId`, а `senderId` остаётся `null`.
+- Первый обратный поиск по каждой сессии пишет строку лога `[dsh-im] describeConversation session=… chat=… sender=…`, далее не дублируется.
+- Отправитель запоминается: мост перед передачей сообщения сессии записывает `senderId` и «является ли ботом» в файл состояния бота (`authors`); отображаемое имя и `username` записываются только если для этого типа чата включено усиление контекста (или сам канал предоставляет имя отправителя, как Matrix), иначе равны `null`; каждое новое сообщение перезаписывает предыдущее, сохраняется только идентичность, но не текст; поэтому после перезапуска данные читаемы.
+- Для личных чатов указанных каналов `senderId` выводится из ключа даже при отсутствии записи об авторе; для групповых чатов автор до первого входящего сообщения равен `null`.
+- Ссылки, вставляющие числовые поля чата/темы в ключ диалога, — **только для Telegram**; QQ и другие каналы обязаны использовать собственные нативные поля route и не могут считать их ссылками Telegram.
 
-同一个反查还有一个同步版本，供在同步上下文里组装的场景使用（例如系统提示词的渲染）：
+У того же обратного поиска есть синхронная версия для сценариев сборки в синхронном контексте (например, рендеринг системного промпта):
 
 ```js
 const info = dshIm.describeConversationSync(sessionId);
 ```
 
-- 没有 `await`：只读本进程已经加载的机器人状态，绝不发起加载、访问网络或启动账户查询。
-- 因此该机器人状态尚未加载时返回 `null` —— 调用方要自己决定「未知」意味着什么；异步版本会在需要时加载并给出 `botName`，同步版本 `botName` 恒为 `null`。
-- 已经处理过消息的机器人，其状态一定在内存里，所以活跃会话的第一次提示词组装就能拿到身份。
+- Без `await`: читает только уже загруженное состояние ботов в этом процессе, никогда не инициирует загрузку, доступ к сети или запросы аккаунтов.
+- Поэтому, если состояние этого бота ещё не загружено, возвращается `null` — вызывающая сторона сама решает, что означает «неизвестно»; асинхронная версия при необходимости загружает и даёт `botName`, синхронная версия всегда возвращает `botName` равным `null`.
+- У ботов, уже обработавших сообщения, состояние гарантированно в памяти, поэтому при первой сборке промпта активной сессии идентичность уже доступна.
 
-### 对话绑定的两个事件
+### Два события привязки диалога
 
-写入绑定时，通道会同步发出事件，订阅方不必反查就能维持自己的「会话 → 身份」表：
+При записи привязки канал синхронно отправляет события, поэтому подписчикам не нужно делать обратный поиск, чтобы поддерживать собственную таблицу «сессия → идентичность»:
 
-| 事件 | 何时发出 | 载荷 |
+| Событие | Когда отправляется | Payload |
 | --- | --- | --- |
-| `dsh-im/session-pre-bind` | 对话绑定到某个会话，且在 `session.create` 之前 | `channel`、`botId`、`sessionId`、`conversationKey`、`chatType`、`chatId`、`threadId`、`senderId`、`senderName` |
-| `dsh-im/session-unbind` | 对话不再指向原会话：切换到另一个会话，或绑定被清除 | 同上，但没有作者字段；`sessionId` 是被解绑的旧会话 |
+| `dsh-im/session-pre-bind` | Диалог привязывается к сессии, до `session.create` | `channel`, `botId`, `sessionId`, `conversationKey`, `chatType`, `chatId`, `threadId`, `senderId`, `senderName` |
+| `dsh-im/session-unbind` | Диалог больше не указывает на прежнюю сессию: переключение на другую сессию или очистка привязки | То же, но без полей автора; `sessionId` — прежняя отвязанная сессия |
 
-- 两个事件同步发出，顺序是「先解绑旧的、再绑定新的」，订阅方能一条线读完。
-- 所有聊天通道都会发这两个事件：Telegram、Discord、Email、iMessage 走共用的生产控制器；DingTalk、飞书、Matrix、QQ、Slack、企业微信（`wecom` 与 `wecom-app`）、微信（`weixin`）和 WhatsApp 各自组装控制器，但状态同样经过同一层封装。`office` 是任务连接器，没有对话，因此不发这两个事件。
-- 自己组装生产控制器的通道不要直接 `new StateStore(path).load()`：用 `createAnnouncedStateStore({ announcer, StateStore, statePath })`，它按机器人只加载一次并返回已包装的 store，同时给出投递适配器需要的 `stateForSync`；启动时用 `prime()` 预热，第一次提示词组装才能同步拿到身份。
-- 只有真正提交的写入才会发事件：写入被拒绝（返回 `false`）或写成同一个会话时不发 `unbind`。
-- 订阅方必须按 `(conversationKey, sessionId)` 做到幂等：重复写入同一条绑定会再发一次绑定事件，协议上分不出这次重复和第一次。
-- 清除一个会话绑定（`clearSession`）和清除全部绑定（`clearSessions`）同样会按对话逐个发 `session-unbind`。
-- 订阅方抛错不影响消息处理。
-- 解绑不代表会话的身份消失：把它留在自己的表里（例如带 `superseded_at`）仍可让独占该会话的定时任务继续投递到原来的对话，只是「谁拥有这个对话」要按最新一次绑定算。
+- Оба события отправляются синхронно в порядке «сначала отвязать прежнюю, затем привязать новую», подписчик может прочитать их одной цепочкой.
+- Оба события отправляют все каналы чата: Telegram, Discord, Email, iMessage используют общий производственный контроллер; DingTalk, Feishu, Matrix, QQ, Slack, WeCom (`wecom` и `wecom-app`), WeChat (`weixin`) и WhatsApp собирают контроллеры самостоятельно, но состояние проходит через ту же обёртку. `office` — коннектор задач; у него нет диалогов, поэтому эти два события не отправляются.
+- Каналы, самостоятельно собирающие производственный контроллер, не должны напрямую делать `new StateStore(path).load()`: используйте `createAnnouncedStateStore({ announcer, StateStore, statePath })` — он загружает состояние для бота только один раз и возвращает обёрнутый store, а также даёт нужный адаптеру доставки `stateForSync`; при запуске выполните `prime()` для прогрева, чтобы при первой сборке промпта идентичность была доступна синхронно.
+- События отправляются только при действительно записанных привязках: при отклонении записи (возврат `false`) или записи той же сессии `unbind` не отправляется.
+- Подписчик обязан быть идемпотентным по паре `(conversationKey, sessionId)`: повторная запись той же привязки снова отправит событие привязки, и по протоколу нельзя отличить этот повтор от первого.
+- Очистка привязки одной сессии (`clearSession`) и очистка всех привязок (`clearSessions`) также отправляют `session-unbind` по каждому диалогу.
+- Ошибка в подписчике не влияет на обработку сообщений.
+- Отвязка не означает исчезновение идентичности сессии: храните её в своей таблице (например, с `superseded_at`), чтобы плановые задачи, владеющие этой сессией, могли продолжать доставку в исходный диалог; но «кто владеет этим диалогом» определяется по последней привязке.
 
-### 上下文增强
+### Усиление контекста
 
-[查看上下文增强说明](docs/上下文增强.md)
+[Смотреть описание усиления контекста](docs/context-enhancement.md)
 
-### 访问模式
+### Режимы доступа
 
-[查看访问模式说明](docs/访问模式.md)
+[Смотреть описание режимов доступа](docs/access-modes.md)
 
-## 检查与安装更新
+## Проверка и установка обновлений
 
-[查看检查与安装更新说明](docs/检查与安装更新.md)
+[Смотреть описание проверки и установки обновлений](docs/checking-and-installing-updates.md)
 
-## 机器人命令
+## Команды бота
 
-| 命令 | 作用 |
+| Команда | Действие |
 | --- | --- |
-| `/help` | 显示机器人支持的命令和用法。 |
-| `/menu`、`/m` | 飞书、钉钉和企业微信打开交互菜单。钉钉的会话、工作区、预设和模型按两列排列，选择后立即生效，并在原卡片更新结果。企微下拉选择后点击应用；菜单仅通过 `/m` 或 `/menu` 手动打开，进入单聊时不自动展示，按钮执行后仅反馈结果，不自动补发菜单。菜单还提供新会话、停止、压缩、清空上下文、状态与帮助等按钮。 |
-| QQ `/menu`、`/m` | 打开按钮与数字菜单：会话选择、工作区、模式／预设、模型、新会话、会话列表、停止、压缩、补充指令、归档显示切换、状态和帮助。列表支持分页；按钮不可用时回复数字选择。菜单按聊天和操作者隔离，15 分钟或重启后失效；普通消息退出数字选择，审批、提问和批量输入保留原有优先级。 |
-| `/new [标题]` | 开启全新 Harness 会话，可指定标题；飞书在当前任务运行中拒绝切换，空闲时立即创建。已绑定 DS Bot 的聊天需先解除绑定才能切换会话。 飞书默认在文字回执后补发「助手中心」卡片，可在该机器人的卡片中关闭「新会话后打开助手中心」。 |
-| `/status` | 检查当前机器人与 DeepSeek Harness 的连接状态。 |
-| `/version` | 查看当前运行的 dsh-im 插件版本。 |
-| `/models` | 按序号列出当前配置的全部可用模型。 |
-| `/model` | 查看当前聊天绑定会话正在使用的模型和推理等级。 |
-| `/model <序号或 Provider/模型ID> [推理等级ID]` | 切换当前会话模型，并可同时指定目标模型支持的推理等级。 |
-| `/reasoninglist`、`/reasonings` | 等价命令；列出当前模型支持的推理等级。 |
-| `/reasoning` | 查看当前会话的模型和推理等级。 |
-| `/reasoning <序号或等级ID>` | 切换当前模型的推理等级。 |
-| `/reasoning --default` | 恢复当前模型的默认推理等级。 |
-| `/presetlist`、`/presets` | 两个等价命令；按序号列出 Host 当前可用的 Agent Preset，并标记 Host 默认项和当前机器人的选择。 |
-| `/preset` | 查看当前机器人的新会话 Agent Preset 设置。 |
-| `/preset <序号或 Preset ID>` | 设置当前机器人的 Agent Preset；纯数字 ID 使用 `/preset id:<ID>`。 |
-| `/preset --default` | 清除当前机器人的显式选择，让后续新 Session 跟随 Host 默认。 |
-| `/permissionlist` | 飞书、QQ：按序号列出当前绑定会话的可用权限档位。 |
-| `/permission [序号或完整ID]` | 飞书、QQ：查看或直接切换当前会话权限；纯数字 ID 使用 `/permission id:<ID>`。 |
-| `/stop` | 立即停止当前聊天正在运行的任务，并保留尚未开始的排队消息。 |
-| `/steer <补充指令>` | 把补充指令立即加入当前聊天正在运行的任务。 |
-| `/batch` | 在私聊中开启批量输入，最多收集 10 条纯文字消息。 |
-| `/send` | 将已收集的消息按原顺序作为一次输入提交。 |
-| `/cancel` | 取消批量输入并丢弃已收集的消息。 |
-| `/repair` | 在飞书私聊中增量修复卡片回调，并补全媒体、群聊机器人 @ 消息与原生 Slash Command 面板所需的权限。 |
-| `/compact` | 立即压缩当前聊天绑定会话的较早上下文。 |
-| `/clear` | 清空当前聊天绑定会话的模型上下文，同时保留 Session 绑定和历史记录；当前 Host 未注册该命令时会明确提示未支持。 |
-| `/workspace [工作区序号或绝对路径]`、`/ws [...]` | 查看并切换当前机器人的 Harness 工作区：不带参数时列出可切换的工作区（Telegram 上为可点击卡片，点一下即切换，原地标记当前项）；带序号或绝对路径时直接切换。 |
-| `/workspacelist`、`/workspaces`、`/wsl` | `/workspace` 的旧别名，等同无参数形式；原生命令菜单只保留一个工作区入口。 |
-| `/sessionlist [工作区序号或绝对路径]`、`/sessions [...]` | 两个等价命令；列出指定工作区的会话 ID 和标题，并标出本对话已绑定的会话（「（当前绑定）」）；默认 IM 目录也包含其中的未分组会话；省略参数时使用当前工作区。 |
-| `/sessionlist --all`、`/sessions --all` | 跨工作区汇总会话：当前对话有效工作区置顶并标注，每个工作区默认显示 10 条，可用 `--limit N` 调整；读取失败的工作区会跳过并提示数量。 |
-| `/sessionlist --limit N`、`/sessions --limit N` | 列出当前工作区现有顺序中的前 N 个会话；N 必须是正整数。 |
-| `/session <Session ID、序号或标题关键词>` | 将当前聊天绑定到指定的已有 Harness 会话；标题关键词只在当前对话工作区唯一命中时自动绑定，其他情况要求完整 Session ID；已归档的会话不会被关键词选中。 |
-| `/history [数量]` | 在私聊中查看当前绑定会话的最近历史消息，默认 3 条，最多 5 条。 |
-| 交互式提问 | 回复选项序号、选项文字或自定义文字；多选时用逗号分隔。飞书中，提问发起人发送图片或图文消息会结束本轮追问，并在同一会话继续处理图片，无需答完剩余问题或重新发图。 |
-| 远程审批 | 回复 `批准` / `拒绝` / `同意` / `不同意` / `yes` / `no`。 |
+| `/help` | Показывает команды и их использование, поддерживаемые ботом. |
+| `/menu`, `/m` | Feishu, DingTalk и WeCom открывают интерактивное меню. В DingTalk сессии, рабочие области, пресеты и модели расположены в два столбца; выбор применяется сразу и результат обновляется в исходной карточке. В WeCom после выбора в выпадающем списке нужно нажать «применить»; меню открывается только вручную через `/m` или `/menu`, при входе в личный чат автоматически не показывается, после нажатия кнопки возвращается только результат, меню повторно не отправляется. В меню также есть кнопки новой сессии, остановки, сжатия, очистки контекста, статуса и помощи. |
+| QQ `/menu`, `/m` | Открывает кнопки и цифровое меню: выбор сессии, рабочая область, режим/пресет, модель, новая сессия, список сессий, остановка, сжатие, дополнительная инструкция, переключение архивного показа, статус и помощь. Список поддерживает пагинацию; если кнопки недоступны, возвращается цифровой выбор. Меню изолировано по чату и оператору, истекает через 15 минут или после перезапуска; обычное сообщение выходит из цифрового выбора, подтверждения, вопросы и пакетный ввод сохраняют прежний приоритет. |
+| `/new [заголовок]` | Создаёт новую сессию Harness; можно задать заголовок; Feishu при работе текущей задачи отклоняет переключение, в простое создаёт сразу. Чаты, привязанные к DS Bot, могут переключить сессию только после распривязки. По умолчанию Feishu после текстового подтверждения отправляет карточку «Центр ассистента»; можно выключить «открывать Центр ассистента после новой сессии» на карточке этого бота. |
+| `/status` | Проверяет состояние подключения текущего бота к DeepSeek Harness. |
+| `/version` | Показывает версию работающего плагина dsh-im. |
+| `/models` | По номерам перечисляет все доступные настроенные модели. |
+| `/model` | Показывает модель и уровень рассуждения, используемые сессией, привязанной к текущему чату. |
+| `/model <номер или Provider/ID модели> [ID уровня рассуждения]` | Переключает модель текущей сессии и при желании задаёт поддерживаемый целевой моделью уровень рассуждения. |
+| `/reasoninglist`, `/reasonings` | Эквивалентные команды; перечисляют уровни рассуждения, поддерживаемые текущей моделью. |
+| `/reasoning` | Показывает модель и уровень рассуждения текущей сессии. |
+| `/reasoning <номер или ID уровня>` | Переключает уровень рассуждения текущей модели. |
+| `/reasoning --default` | Восстанавливает уровень рассуждения по умолчанию текущей модели. |
+| `/presetlist`, `/presets` | Две эквивалентные команды; по номерам перечисляет доступные сейчас Agent Preset Host и отмечает значение Host по умолчанию и выбор текущего бота. |
+| `/preset` | Показывает настройку Agent Preset для новых сессий текущего бота. |
+| `/preset <номер или ID Preset>` | Задаёт Agent Preset текущего бота; для чисто числового ID используйте `/preset id:<ID>`. |
+| `/preset --default` | Очищает явный выбор текущего бота, чтобы новые сессии следовали Host по умолчанию. |
+| `/permissionlist` | Feishu, QQ: по номерам перечисляет доступные уровни прав текущей привязанной сессии. |
+| `/permission [номер или полный ID]` | Feishu, QQ: показывает или переключает права текущей сессии; для чисто числового ID используйте `/permission id:<ID>`. |
+| `/stop` | Немедленно останавливает выполняемую задачу текущего чата и сохраняет сообщения, ещё не начатые в очереди. |
+| `/steer <дополнительная инструкция>` | Немедленно добавляет дополнительную инструкцию к выполняемой задаче текущего чата. |
+| `/batch` | В личном чате включает пакетный ввод, собирает максимум 10 текстовых сообщений. |
+| `/send` | Отправляет собранные сообщения в исходном порядке как один ввод. |
+| `/cancel` | Отменяет пакетный ввод и отбрасывает собранные сообщения. |
+| `/repair` | В личном чате Feishu инкрементально исправляет колбэки карточек и дополняет разрешения, необходимые для медиа, сообщений групповых чатов с @ бота и нативной панели Slash Command. |
+| `/compact` | Немедленно сжимает ранний контекст сессии, привязанной к текущему чату. |
+| `/clear` | Очищает контекст модели сессии, привязанной к текущему чату, сохраняя привязку Session и историю; если текущий Host не зарегистрировал эту команду, явно сообщает о неподдержке. |
+| `/workspace [номер рабочей области или абсолютный путь]`, `/ws [...]` | Просмотр и переключение рабочей области Harness текущего бота: без параметров перечисляет доступные для переключения рабочие области (в Telegram — кликабельная карточка, переключение по одному нажатию с отметкой текущего элемента на месте); с номером или абсолютным путём переключает сразу. |
+| `/workspacelist`, `/workspaces`, `/wsl` | Старые псевдонимы `/workspace`, эквивалентны форме без параметров; в нативном меню команд остаётся один вход рабочей области. |
+| `/sessionlist [номер рабочей области или абсолютный путь]`, `/sessions [...]` | Две эквивалентные команды; перечисляет ID и заголовки сессий указанной рабочей области и помечает сессию, привязанную к этому диалогу («(текущая привязка)»); в каталог IM по умолчанию также входят сессии без группы; при пропуске параметра используется текущая рабочая область. |
+| `/sessionlist --all`, `/sessions --all` | Сводка сессий по всем рабочим областям: рабочая область, действующая для текущего диалога, вверху списка и помечена; по умолчанию на каждую рабочую область показывается 10 записей, можно изменить через `--limit N`; рабочая область с ошибкой чтения пропускается с указанием количества. |
+| `/sessionlist --limit N`, `/sessions --limit N` | Перечисляет первые N сессий в текущем порядке рабочей области; N должно быть положительным целым. |
+| `/session <ID сессии, номер или ключевое слово заголовка>` | Привязывает текущий чат к указанной существующей сессии Harness; ключевое слово заголовка привязывает автоматически только при единственном совпадении в рабочей области текущего диалога, иначе требуется полный Session ID; архивированные сессии по ключевому слову не выбираются. |
+| `/history [количество]` | В личном чате показывает последние сообщения текущей привязанной сессии, по умолчанию 3, максимум 5. |
+| Интерактивный вопрос | Ответьте номером варианта, текстом варианта или собственным текстом; для множественного выбора разделяйте запятой. В Feishu отправка изображения или изображения с текстом инициатором вопроса завершает этот уточняющий ход и продолжает обработку изображения в той же сессии, без необходимости отвечать на оставшиеся вопросы или отправлять изображение заново. |
+| Удалённое подтверждение | Бот просит ответить точным словом подтверждения из его запроса: `批准` (одобрить) или `拒绝` (отклонить); также всегда принимаются `同意` / `不同意` / `yes` / `no`. |
 
-Web 与机器人可同时处理同一审批，先提交的「批准一次」或「拒绝」生效，另一端随即失效。支持微信、飞书、钉钉、企业微信机器人／应用、QQ、Telegram、Slack、Discord、WhatsApp、Matrix；iMessage、邮箱和 AI Office 暂不参与。机器人发起时使用原聊天；Web 或其他 Host 任务发起时，需要该 Session 恰好绑定一个已开启双向同步的私聊。同一私聊的目标别名按一个入口计算，多个私聊只发 Web 处理提醒。审批复用当前绑定与权限，绑定变更后不能继续提交；不提供永久批准。Slack 从 Web 投递审批还需 `im:read` 权限，可更新应用 Manifest 后重新安装应用；缺少权限时保留 Web 处理入口。
+Web и бот могут одновременно обрабатывать одно подтверждение; первым срабатывает «одобрить один раз» или «отклонить», на другом конце оно сразу становится недействительным. Поддерживаются WeChat, Feishu, DingTalk, WeCom-бот/приложение, QQ, Telegram, Slack, Discord, WhatsApp, Matrix; iMessage, Email и AI Office пока не участвуют. Когда подтверждение инициировал бот, оно используется в исходном чате; когда его инициировала задача Web или другого Host, нужна сессия, привязанная ровно к одному личному чату с включённой двусторонней синхронизацией. Алиасы целей одного личного чата считаются одним входом; для нескольких личных чатов отправляется только напоминание об обработке в Web. Подтверждение переиспользует текущую привязку и права; после изменения привязки продолжать отправку нельзя; постоянного одобрения нет. Для доставки подтверждений из Web в Slack нужно ещё разрешение `im:read`; можно обновить Manifest приложения и переустановить приложение; при отсутствии разрешения вход обработки в Web сохраняется.
 
-### 命令说明
+### Описание команд
 
-钉钉菜单使用插件内置的共享卡片模板，无需逐个机器人创建或配置模板。卡片打开后可操作 30 分钟；超时或 Host 重启后重新发送 `/m`。模板源文件保存在 `assets/dingtalk-menu-template.json`，供维护者导入卡片平台更新。
+Меню DingTalk использует встроенную общую карточку-шаблон плагина; создавать или настраивать шаблон для каждого бота не нужно. После открытия карточка работает 30 минут; после таймаута или перезапуска Host отправьте `/m` заново. Исходный файл шаблона хранится в `assets/dingtalk-menu-template.json` для импорта мейнтейнером на платформу карточек.
 
-[查看命令说明](docs/机器人命令.md)
+[Смотреть описание команд](docs/bot-commands.md)
 
-## 其它功能
+## Другие функции
 
-### 按 Agent Preset 自动分组
+### Автогруппировка по Agent Preset
 
-在插件 Host 配置中设置 `groupByAgentPreset: true`（默认关闭），也可在某个渠道配置中单独启用或关闭。选择明确的 Agent Preset 后，在默认 IM 目录下创建或复用 `presets/<preset-id>` 工作区，标题使用 Preset 名称；后续新会话进入该分组。已有聊天保留原历史和位置，手动目录、会话级目录和飞书目录隔离优先。详见 [配置和行为](docs/preset-workspaces.md)。
+В конфигурации Host плагина установите `groupByAgentPreset: true` (по умолчанию выключено); также можно отдельно включить или выключить для отдельного канала. После явного выбора Agent Preset в каталоге IM по умолчанию создаётся или переиспользуется рабочая область `presets/<preset-id>`, заголовок — имя Preset; последующие новые сессии попадают в эту группу. Существующие чаты сохраняют исходную историю и местоположение; приоритет у ручной каталог, каталога уровня сессии и изоляции каталогов Feishu. Подробности см. [конфигурацию и поведение](docs/preset-workspaces.md).
 
 
-- **图片识别**：支持图片输入的内置渠道都可以把 JPEG、PNG、WebP，以及以图片文件方式发送的 GIF 交给 Harness；图片可以附带文字说明。默认每张原图最多接收 30 MB、每条消息最多 20 张；原图保存到会话工作区，模型副本自动缩放或压缩到单张 5 MB、总计 20 MB 以内，仍超限或模型不支持图片时按文件交给模型处理。这四项限制可在「通用设置 → 附件 → 图片输入」调整，对后续消息生效；原图沿用附件保留时长。调高模型输入上限会增加请求体积、处理耗时和模型成本，也仍受平台及宿主限制。iMessage 首版仅支持文本私聊。
-- **在机器人卡片切换工作区**：设置页中的每张机器人卡片都会显示当前 Harness 工作区。可以直接填写已有目录的绝对路径，也可以打开目录选择器。切换只清除该机器人的旧聊天映射，不会删除、清空或归档旧 Session；已经开始的回复可以继续完成，后续消息使用新工作区。
-- **默认目录与未分组会话**：所有使用默认值的机器人共用 `$DSH_HOME/im`，但各自保存聊天与会话的绑定。插件不会为该目录创建工作区分组；`/sessions` 可以列出该目录的未分组会话，`/session <Session ID>`、`/session N` 或 `/session <标题关键词>` 可以绑定普通会话。切换到其他目录后，新会话按现有机制加入对应工作区分组；切回默认目录后新会话归入「未分组」。已有机器人的目录不会自动迁移。
-- **在机器人卡片选择模型与思考强度**：每个 IM 渠道的每张机器人卡片都在工作区下方提供模型与思考强度入口，采用 DSH 风格的分组列表、档位说明和选中标记。先选择 Host 当前可用模型，再选择其支持的强度，或跟随模型默认；未选模型时整体跟随 Host 默认。设置按机器人独立保存，只用于之后新建的 Session；已有 Session 和正在生成的回复不受影响。
-- **在机器人卡片选择 Agent Preset**：设置页中的每张机器人卡片都可以选择 Host 已有的 Agent Preset，或跟随 Host 默认。切换只作用于该机器人，并且只影响之后新建的会话；已有会话和正在生成的回复不受影响。
-- **检查连接并发送测试消息**：机器人在线时，点击卡片上的「检查连接」会检查平台连接，并向该机器人最近记录的私聊发送一条“DeepSeek Harness 连接测试成功”消息；WhatsApp 会发送到账号自聊。测试消息不会创建 Harness Session，也不会调用模型。机器人必须至少收到过一条私聊才能记住测试目标，否则页面会提示尚无可用的测试会话。
-- **重试连接和移除接入**：机器人离线时，卡片上的操作会变为「重试连接」；不再使用时可以点击「移除接入」。这些操作都只作用于所选机器人，不影响其他机器人或渠道。
-- **多机器人独立管理**：同一渠道可以接入多个机器人。每个机器人分别保存凭据、连接状态、工作区、模型、Agent Preset 和聊天会话映射，卡片上的工作区、模型、Preset、连接检查、重试和移除操作互不影响。
-- **流式回复和进度提示**：插件会按各平台能力显示正在思考、工具执行和逐步生成的回答；不支持原生流式接口的平台会通过编辑消息、卡片更新或最终消息完成回复。
-- **飞书语音交互（可选渠道能力）**：在每张机器人卡片的「更多设置 → 语音交互」中独立配置，默认关闭。开启后，语音消息经 ffmpeg 转码、DashScope `qwen3-asr-flash` 转写为文字，按正常文字流水线处理（命令识别、会话、模型与回传均一致），同一回合的答案同时经 `qwen3-tts-flash` 合成为语音回复原消息；转写失败时明确降级为原有的“仅支持文字、图片和文件”提示，不影响其他能力。凭据在插件凭据库中以环境变量名（`secretRef`，默认 `DASHSCOPE_API_KEY`）管理，密钥本身不进入机器人配置；转写模型、合成模型、回复音色和 ffmpeg 路径可按机器人调整，音色支持 `qwen3-tts-flash` 官方音色（如 Cherry、Serena、Bella、Chelsie、Momo、Katerina）。需要本机可用 ffmpeg 与可访问 DashScope 的密钥。
+- **Распознавание изображений**: встроенные каналы с поддержкой входных изображений могут передавать Harness JPEG, PNG, WebP, а также GIF, отправленные как файлы изображений; к изображению можно приложить текстовое пояснение. По умолчанию принимается максимум 30 МБ на исходное изображение и максимум 20 изображений на сообщение; исходные изображения сохраняются в рабочую область сессии, копия для модели автоматически масштабируется или сжимается до 5 МБ на изображение и не более 20 МБ суммарно; при превышении лимитов или отсутствии поддержки изображений у модели файл передаётся модели как файл. Эти четыре ограничения можно настроить в «Общие настройки → Вложения → Вход изображений», изменения применяются к следующим сообщениям; срок хранения исходных изображений следует сроку хранения вложений. Увеличение лимита ввода модели увеличивает объём запросов, время обработки и стоимость модели, а также по-прежнему ограничено платформой и хостом. В первой версии iMessage поддерживаются только текстовые личные чаты.
+- **Переключение рабочей области на карточке бота**: на каждой карточке бота на странице настроек отображается текущая рабочая область Harness. Можно сразу указать абсолютный путь существующего каталога или открыть выбор каталога. Переключение очищает только старые отображения чатов этого бота, не удаляя, не очищая и не архивируя старые сессии; начатые ответы могут завершиться, следующие сообщения используют новую рабочую область.
+- **Каталог по умолчанию и сессии без группы**: все боты, использующие значения по умолчанию, разделяют `$DSH_HOME/im`, но каждый хранит свои привязки чатов и сессий. Плагин не создаёт для этого каталога группу рабочей области; `/sessions` может перечислить сессии без группы в этом каталоге, `/session <ID сессии>`, `/session N` или `/session <ключевое слово заголовка>` могут привязать обычные сессии. После переключения в другой каталог новые сессии по существующему механизму попадают в группу соответствующей рабочей области; после возврата в каталог по умолчанию новые сессии относятся к «без группы». Каталог существующих ботов автоматически не переносится.
+- **Выбор модели и интенсивности размышления на карточке бота**: на каждой карточке бота каждого IM-канала под рабочей областью доступны вход модели и интенсивности размышления в стиле DSH — сгруппированный список, описания уровней и отметка выбора. Сначала выберите доступную сейчас модель Host, затем поддерживаемую ею интенсивность или следуйте умолчанию модели; если модель не выбрана, всё следует Host по умолчанию. Настройка хранится отдельно для каждого бота и используется только для новых сессий; существующие сессии и формируемые ответы не затрагиваются.
+- **Выбор Agent Preset на карточке бота**: на каждой карточке бота на странице настроек можно выбрать существующий Agent Preset Host или следовать Host по умолчанию. Передействие действует только на этого бота и влияет только на новые сессии; существующие сессии и формируемые ответы не затрагиваются.
+- **Проверка подключения и отправка тестового сообщения**: когда бот онлайн, нажатие «Проверить подключение» на карточке проверяет подключение к платформе и отправляет в последний записанный личный чат этого бота сообщение «Проверка подключения DeepSeek Harness выполнена успешно»; WhatsApp отправляет в чат с самим собой. Тестовое сообщение не создаёт сессию Harness и не вызывает модель. Бот должен получить хотя бы одно личное сообщение, чтобы запомнить цель теста; иначе страница сообщит, что доступных тестовых чатов пока нет.
+- **Повторная попытка подключения и удаление доступа**: когда бот офлайн, действия на карточке меняются на «Повторить подключение»; когда бот больше не используется, можно нажать «Удалить доступ». Все эти действия действуют только на выбранного бота и не влияют на других ботов или каналы.
+- **Независимое управление несколькими ботами**: в один канал можно подключить несколько ботов. Каждый бот отдельно хранит учётные данные, состояние подключения, рабочую область, модель, Agent Preset и отображение чатов-сессий; рабочие области, модели, Preset, проверка подключения, повтор и удаление на карточках не влияют друг на друга.
+- **Потоковые ответы и индикаторы прогресса**: плагин отображает «думает», выполнение инструментов и пошагово формируемый ответ в соответствии с возможностями каждой платформы; платформы без нативного потокового интерфейса завершают ответ через редактирование сообщений, обновление карточек или итоговое сообщение.
+- **Голосовое взаимодействие Feishu (дополнительная возможность канала)**: настраивается отдельно на каждой карточке бота в «Дополнительные настройки → Голосовое взаимодействие», по умолчанию выключено. После включения голосовое сообщение транскодируется через ffmpeg, транскрибируется DashScope `qwen3-asr-flash` в текст и обрабатывается обычным текстовым конвейером (распознавание команд, сессия, модель и обратная отправка — всё как обычно), а ответ того же хода одновременно синтезируется через `qwen3-tts-flash` в голосовой ответ на исходное сообщение; при сбое транскрипции явно происходит понижение к прежнему уведомлению «поддерживаются только текст, изображения и файлы», другие возможности не затрагиваются. Учётные данные управляются в хранилище учётных данных плагина по имени переменной окружения (`secretRef`, по умолчанию `DASHSCOPE_API_KEY`); сам ключ не попадает в конфигурацию бота; модель транскрипции, модель синтеза, голос ответа и путь ffmpeg настраиваются по боту; голоса поддерживают официальные голоса `qwen3-tts-flash` (например, Cherry, Serena, Bella, Chelsie, Momo, Katerina). Нужны доступные на машине ffmpeg и ключ с доступом к DashScope.
 
-微信、飞书、钉钉、企业微信、QQ、Slack、Telegram、Discord、WhatsApp、企业微信应用、iMessage、邮箱和 AI Office 的绑定、连接或移除失败时，可展开页面中的「诊断详情」并点击「复制诊断信息」。反馈时附上操作步骤、Desktop/Web 运行方式和实际 DSH 版本；使用页面中的 `WX-CONN-…`、`DT-CONN-…` 或 `IM-CONN-…` 参考号查找同一次故障的渠道 Host 日志。诊断会保留失败阶段、已识别的底层原因、HTTP 状态及可用的耗时等安全信息；多个原因会一并列出，无法识别时明确标为「暂未识别」，不包含登录令牌、二维码或原始响应内容。账号已移除但本机清理未完成时，页面会保留清理警告。消息故障沿用 `MF-…` 参考号；若页面提示 DSH 管理接口无法访问且没有 Host 参考号，请检查 DSH 管理连接。网络排查应以运行 DSH 的机器为准。
+При сбое привязки, подключения или удаления для WeChat, Feishu, DingTalk, WeCom, QQ, Slack, Telegram, Discord, WhatsApp, WeCom-приложения, iMessage, Email и AI Office можно развернуть «Детали диагностики» на странице и нажать «Скопировать диагностическую информацию». При отправке отзыва приложите шаги, способ запуска Desktop/Web и фактическую версию DSH; используйте референсы `WX-CONN-…`, `DT-CONN-…` или `IM-CONN-…` со страницы, чтобы найти логи Host канала за тот же сбой. Диагностика сохраняет этап сбоя, распознанную исходную причину, HTTP-статус и доступное время выполнения и другую безопасную информацию; несколько причин перечисляются вместе, при нераспознанной явно помечается «пока не распознано», токены входа, QR-коды и исходное содержимое ответов не включаются. Если аккаунт удалён, но локальная очистка не завершена, страница сохраняет предупреждение об очистке. Сбои сообщений используют референсы `MF-…`; если страница сообщает о недоступности интерфейса управления DSH и нет референса Host, проверьте подключение управления DSH. Сетевую диагностику следует вести на машине, где запущен DSH.
 
-微信启动配置校验失败时，诊断还会提供 `file`、`field`、`issue`，定位 `config.json` 或 `workspaces.json` 中第一个未通过校验的位置。字段中的序号从 0 开始，按文件条目顺序计数，例如 `workspaces[0].value` 表示第一条工作区配置的值，不包含真实账号标识。默认目录为 `DSH_HOME/integrations/dsh-weixin`（未设置 `DSH_HOME` 时为 `~/.dsh/integrations/dsh-weixin`），自定义路径以插件配置为准。修复后需要重启 DSH；页面「重新读取」仅查询状态，不会重新加载配置文件。
+При сбое проверки конфигурации запуска WeChat диагностика дополнительно предоставляет `file`, `field`, `issue`, указывая первое место в `config.json` или `workspaces.json`, не прошедшее проверку. Индексы полей начинаются с 0 и считаются в порядке записей файла, например `workspaces[0].value` — значение первой записи рабочей области; реальные идентификаторы аккаунта не включаются. Каталог по умолчанию — `DSH_HOME/integrations/dsh-weixin` (если `DSH_HOME` не задан — `~/.dsh/integrations/dsh-weixin`), пользовательский путь определяется конфигурацией плагина. После исправления нужен перезапуск DSH; «Перечитать» на странице только запрашивает состояние и не перезагружает файл конфигурации.
 
-## 设计
+## Дизайн
 
-- Harness 一级设置菜单中只注册一个「IM机器人」设置页，其中包含内置 IM 渠道和一个 AI Office Connector；
-- 内置渠道及 Office Connector 的 Host、客户端与运行时源码都在本仓库维护，不依赖外部独立插件；
-- 设置页跟随 DeepSeek Harness 的语言选择，在中文和 English 之间即时切换；机器人发出的聊天消息、命令帮助和 Telegram 命令菜单同样跟随该界面语言并即时切换，中文始终为兜底，未收录的文案原样输出；
-- 左侧使用 Logo 切换微信、飞书、钉钉、企业微信、企业微信应用、QQ、Slack、Telegram、Discord、WhatsApp、iMessage、Matrix 和 AI Office，不使用启用/停用开关；
-- 各 IM 渠道保持独立的 RPC、凭据、连接监督和会话映射；Office Connector 另行维护设备凭据、Job 租约、审批等待与并发上限；
-- 浏览器只获得二维码、Manifest、脱敏状态，以及用户为当前 Telegram 或 WhatsApp 机器人主动保存的访问模式和白名单标识；手动输入的 Secret 或 Token 仅单向提交给本机 Host，任何 RPC 响应都不会返回 App Secret、`bot_token`、钉钉 `client_secret`、企业微信 Secret、QQ `app_secret`、Slack Bot/App Token、Telegram/Discord Bot Token、WhatsApp 关联设备密钥、Matrix 访问令牌与密码、AI Office Device Token，或从平台消息中观察到的其他原始用户标识。
+- В первичном меню настроек Harness регистрируется только одна страница настроек «IM-боты», включающая встроенные IM-каналы и один AI Office Connector;
+- Исходный код Host, клиента и рантайма встроенных каналов и Office Connector поддерживается в этом репозитории, без зависимости от внешних независимых плагинов;
+- Страница настроек следует выбору языка DeepSeek Harness и мгновенно переключается между китайским и English; сообщения чата, помощь команд и меню команд Telegram, отправляемые ботом, также следуют языку интерфейса и мгновенно переключаются; китайский всегда является резервным, не включённые в словарь тексты выводятся как есть;
+- Слева переключение между WeChat, Feishu, DingTalk, WeCom, WeCom-приложением, QQ, Slack, Telegram, Discord, WhatsApp, iMessage, Matrix и AI Office с помощью логотипов; переключатели включения/выключения не используются;
+- Каждый IM-канал хранит независимые RPC, учётные данные, надзор за соединением и отображение сессий; Office Connector отдельно поддерживает учётные данные устройства, аренды Job, ожидание подтверждений и лимиты параллелизма;
+- Браузер получает только QR-коды, Manifest, обезличенное состояние, а также режимы доступа и идентификаторы белого списка, которые пользователь сам сохранил для текущего бота Telegram или WhatsApp; введённые вручную секреты или токены отправляются только в одностороннем порядке локальному Host; ни один RPC-ответ не возвращает App Secret, `bot_token`, DingTalk `client_secret`, WeCom Secret, QQ `app_secret`, Slack Bot/App Token, Telegram/Discord Bot Token, ключ связанного устройства WhatsApp, токен доступа и пароль Matrix, Device Token AI Office или другие исходные идентификаторы пользователей, наблюдаемые в сообщениях платформы.
 
-## 本地开发
+## Локальная разработка
 
-最新版 dsh-im 跟随最新版 DSH，本次支持基线为 DSH `0.2.2-rc.5`（Session 格式 v4）。后续功能和修复不再增加旧版 DSH 的兼容分支，已有其他兼容逻辑暂时保留；旧宿主请使用对应的历史插件版本。`package.json` 只声明当前实际验证的宿主版本，不承诺未经验证的未来版本。升级插件后重启 Host 并刷新设置页，使 Host 和客户端使用同一版插件。
+Последняя версия dsh-im следует последней версии DSH; текущая базовая линия поддержки — DSH `0.2.2-rc.5` (формат Session v4). Дальнейшие функции и исправления не добавляют веток совместимости со старыми версиями DSH; существующая другая логика совместимости пока сохранена; для старых хостов используйте соответствующие исторические версии плагина. `package.json` объявляет только фактически проверенную версию хоста и не обещает непроверенные будущие версии. После обновления плагина перезапустите Host и обновите страницу настроек, чтобы Host и клиент использовали одну и ту же версию плагина.
 
-dsh-im `5.11.0` 也已验证兼容 DSH `0.2.3-alpha.3`，并在 `dsh.compatibility.dshReleases` 中登记。验证覆盖 Host 集成、866 项针对性回归测试，以及飞书真实消息到模型回复和流式卡片的两轮对话；其他渠道尚未逐一完成该宿主版本的真实收发验证。支持基线仍为 `0.2.2-rc.5`。
+dsh-im `5.11.0` также проверен на совместимость с DSH `0.2.3-alpha.3` и зарегистрирован в `dsh.compatibility.dshReleases`. Проверка покрыла интеграцию Host, 866 целевых регрессионных тестов и диалог из двух ходов от реального сообщения Feishu до ответа модели и потоковой карточки; для других каналов реальная отправка-получение на этой версии хоста пока не проверена по каждому каналу. Базовая линия поддержки по-прежнему `0.2.2-rc.5`.
 
-DSH `0.2.2-rc.5` 要求内部网关请求携带调用方 `peer`。所有渠道共用的适配层通过 Host Connection 创建并复用该身份，同时用于普通调用和流式调用，在插件卸载时释放。
+DSH `0.2.2-rc.5` требует, чтобы внутренние запросы шлюза несли идентичность вызывающей стороны `peer`. Общий адаптерный слой всех каналов создаёт и переиспользует эту идентичность через Host Connection, использует её и для обычных, и для потоковых вызовов, освобождает при удалении плагина.
 
-适配 0.2.2-rc.5 时需要更新两处与宿主版本绑定的声明：`package.json` 的 `dsh.compatibility`（验证基线）和 `dsh.client.inject`（客户端加载顺序）。客户端槽位服务由 `@deepseek-ai/dsh-client-ui-renderer` 提供，工作区服务由 `@deepseek-ai/dsh-client-ui-workspace` 提供；`@deepseek-ai/dsh-client-runtime` 自 0.1.1-rc.2 后不再发布，`@deepseek-ai/dsh-client-ui-slots` 不是可加载的客户端行，二者都不能写进 `inject`——旧声明在 0.2.2-rc.5 会让客户端行等一个永远不会到达的依赖。`test/package-client-inject.test.mjs` 锁定这份清单，`scripts/verify-package.mjs` 会核对 `dsh.compatibility` 的基线与 `dshReleases` 一致、且 `inject` 不含这两个退役包名。
+Для адаптации к 0.2.2-rc.5 нужно обновить два объявления, связанных с версией хоста: `dsh.compatibility` в `package.json` (базовая линия проверки) и `dsh.client.inject` (порядок загрузки клиента). Слот-служба клиента предоставляется `@deepseek-ai/dsh-client-ui-renderer`, служба рабочей области — `@deepseek-ai/dsh-client-ui-workspace`; `@deepseek-ai/dsh-client-runtime` не выпускается с 0.1.1-rc.2, `@deepseek-ai/dsh-client-ui-slots` не является загружаемой клиентской строкой, и оба не могут быть записаны в `inject` — старые объявления в 0.2.2-rc.5 заставляют клиентскую строку ждать зависимость, которая никогда не придёт. `test/package-client-inject.test.mjs` фиксирует этот список, а `scripts/verify-package.mjs` сверяет, что базовая линия `dsh.compatibility` совпадает с `dshReleases` и что `inject` не содержит этих двух отозванных имён пакетов.
 
-上下文增强中的来源信息、引导词和引用回复使用 v4 的 `plugin:dsh-im` 来源字段，修复了它们触发的 `SessionFormatError: format v4 message requires a producer-owned source kind`。消息顺序、用户正文和会话级引导词去重沿用原有机制，历史会话由宿主负责迁移。
+Информация об источнике, вводные слова и цитируемые ответы в усилении контекста используют поле источника `plugin:dsh-im` из v4; исправлена ошибка `SessionFormatError: format v4 message requires a producer-owned source kind`, которую они вызывали. Порядок сообщений, текст пользователя и дедупликация вводных слов уровня сессии следуют прежнему механизму; исторические сессии мигрирует хост.
 
 ```sh
 npm install
@@ -454,39 +399,39 @@ npm run check
 node bin/dsh-im.mjs install --source .
 ```
 
-`npm run check` 运行单元测试、构建 Host/Client 产物，并验证发布包不包含凭据或独立渠道设置页注册。
+`npm run check` запускает модульные тесты, собирает артефакты Host/Client и проверяет, что релизный пакет не содержит учётных данных или регистрации отдельных страниц настроек каналов.
 
-### 只打包指定渠道（精简构建）
+### Сборка только указанных каналов (облегчённая сборка)
 
-默认构建把全部渠道打进同一个 Host bundle。如果一台机器只用一两个渠道，可以用 `DSH_IM_CHANNELS`（逗号分隔）或 `--channels=` 只保留它们：
+По умолчанию сборка включает все каналы в один Host bundle. Если машина использует один-два канала, можно сохранить только их через `DSH_IM_CHANNELS` (через запятую) или `--channels=`:
 
 ```sh
 DSH_IM_CHANNELS=feishu npm run build
-npm run build:lite   # 等价于上一条，不依赖 shell 环境变量语法
+npm run build:lite   # эквивалент предыдущей команды, без зависимости от синтаксиса переменных окружения shell
 ```
 
-- 被排除的渠道在构建期替换成空模块：它们的实现和 SDK 不进入 bundle，也不出现在 Host 的渠道列表与设置页里；
-- 未知渠道名直接让构建失败，避免"少打包了却没发现"；
-- 发布包的 `dependencies` 不变，精简构建只减小产物体积；按下发渠道裁剪依赖属于发布方的后续处理；
-- 实测（v5.10.0，`--channels=feishu`）：`lib/index.js` 10.15 MB → 4.32 MB，`lib/client.js` 1.89 MB → 1.48 MB。
+- Исключённые каналы на этапе сборки заменяются пустыми модулями: их реализация и SDK не попадают в bundle и не отображаются в списке каналов Host и на страницах настроек;
+- Неизвестное имя канала сразу приводит к сбою сборки, чтобы исключить «мало упаковали и не заметили»;
+- `dependencies` релизного пакета не меняются; облегчённая сборка только уменьшает объём артефактов; подрезка зависимостей под переданные каналы — последующая обработка стороны релиза;
+- Измерено (v5.10.0, `--channels=feishu`): `lib/index.js` 10.15 МБ → 4.32 МБ, `lib/client.js` 1.89 МБ → 1.48 МБ.
 
-正式发布使用 `npm publish`：`prepublishOnly` 会先强制全渠道重建并验证包，忽略 `DSH_IM_CHANNELS`，覆盖之前的精简产物。也可用 `npm run build:full` 手动恢复完整版。自用精简包仍可在精简构建后运行 `npm pack`。
+Официальный релиз выполняется через `npm publish`: `prepublishOnly` сначала принудительно пересобирает все каналы и проверяет пакет, игнорируя `DSH_IM_CHANNELS`, перекрывая предыдущие облегчённые артефакты. Также можно вручную восстановить полную версию через `npm run build:full`. Для личного облегчённого пакета можно запустить `npm pack` после облегчённой сборки.
 
-构建后运行 `node scripts/verify-injected-context.mjs /path/to/built/deepseek-harness`，验证发布产物中的上下文钩子能通过真实 DSH v4 JSONL 持久化，覆盖普通消息、来源信息、引导词、引用、组合和多段文本，以及关闭后重新读取、继续写入下一轮。脚本从指定宿主加载组件，使用并清理临时会话目录，无需机器人凭据或模型请求。
+После сборки запустите `node scripts/verify-injected-context.mjs /path/to/built/deepseek-harness`, чтобы проверить, что контекстные хуки релизного артефакта проходят реальную персистентность JSONL DSH v4, покрывая обычные сообщения, информацию об источнике, вводные слова, цитаты, комбинации и многосегментный текст, а также повторное чтение после выключения и продолжение записи в следующий ход. Скрипт загружает компоненты из указанного хоста, использует и очищает временный каталог сессий; учётные данные бота или запросы к модели не нужны.
 
-IM 管理接口默认沿用 Harness 的浏览器认证和 Host／Origin 信任检查。只要 Harness 已允许并认证当前局域网访问，便可直接查看和配置 IM 机器人，无需额外修改 dsh-im 配置。
+Интерфейс управления IM по умолчанию следует браузерной аутентификации Harness и проверам доверия Host/Origin. Пока Harness разрешил и аутентифицировал текущий доступ из локальной сети, можно просматривать и настраивать IM-ботов напрямую, без дополнительных изменений конфигурации dsh-im.
 
-通过自定义域名访问时，如果 IM 设置页出现 `transport failure for /api/dsh-im/...: HTTP 403`，请在原 DSH 启动命令中添加浏览器访问的域名，并重启 DSH：
+При доступе через собственный домен, если на странице настроек IM появляется `transport failure for /api/dsh-im/...: HTTP 403`, добавьте домен браузерного доступа в исходную команду запуска DSH и перезапустите DSH:
 
 ```sh
 dsh web --trusted-host dsh.example.com
 ```
 
-将 `dsh.example.com` 替换为实际访问域名，不带 `http://`、`https://` 或路径。只写域名允许该域名的任意端口；如需限制到指定访问端口，使用 `--trusted-host dsh.example.com:8443`。多个域名可重复传入 `--trusted-host`。这个参数属于 DSH；dsh-im 的 `rpcAuthority: trusted-host` 本身不会把域名加入 DSH 信任列表。本机通过 `localhost` 或 `127.0.0.1` 访问通常不需要额外配置。
+Замените `dsh.example.com` на фактический домен доступа, без `http://`, `https://` или пути. Только домен разрешает любой порт этого домена; чтобы ограничить указанным портом доступа, используйте `--trusted-host dsh.example.com:8443`. Несколько доменов можно передавать повторяющимся `--trusted-host`. Этот параметр относится к DSH; `rpcAuthority: trusted-host` в dsh-im сам по себе не добавляет домены в список доверия DSH. Для доступа с локальной машины через `localhost` или `127.0.0.1` дополнительные настройки обычно не нужны.
 
-使用反向代理时，代理传给 DSH 的 `Host` 应保留浏览器访问的域名及端口；浏览器携带的 `Origin` 解析出的 host（含非默认端口）必须与该 `Host` 一致，仅将两者分别加入信任列表仍会返回 403。`--trusted-host` 只配置访问校验，浏览器仍需通过有效启动链接完成认证。
+При использовании обратного прокси `Host`, который прокси передаёт DSH, должен сохранять домен и порт браузерного доступа; host, разрешённый из `Origin`, который приносит браузер (включая нестандартный порт), должен совпадать с этим `Host`; добавление их в список доверия по отдельности всё равно вернёт 403. `--trusted-host` настраивает только проверку доступа; браузеру по-прежнему нужна аутентификация через действительную ссылку запуска.
 
-如需将 IM 管理额外限制为仅本机访问，可在当前 Web profile 的 `cordis.patch.yml` 中设置：
+Если нужно дополнительно ограничить управление IM только локальным доступом, установите в `cordis.patch.yml` текущего Web-профиля:
 
 ```yaml
 - id: xmanrui-dsh-im
@@ -494,157 +439,34 @@ dsh web --trusted-host dsh.example.com
     rpcAuthority: loopback
 ```
 
-`rpcAuthority` 默认为 `trusted-host`，统一适用于渠道管理、通用设置（群记录保留、附件保留与清理、图片限制）和插件更新。通过 DSH 认证与 Host／Origin 校验的局域网或 NAS／Docker 访问可直接使用这些接口；显式设置 `loopback` 会额外要求回环 Host，以及存在时的回环 Origin。
+`rpcAuthority` по умолчанию равен `trusted-host` и единообразно применяется к управлению каналами, общим настройкам (хранение истории групп, хранение и очистка вложений, лимиты изображений) и обновлениям плагина. Доступ из локальной сети или NAS/Docker, прошедший аутентификацию DSH и проверку Host/Origin, может использовать эти интерфейсы напрямую; явная установка `loopback` дополнительно требует loopback-Host и, при наличии, loopback-Origin.
 
-管理请求返回 401 时，请通过有效启动链接重新登录；403 表示访问被拒，应检查 DSH 可信地址、代理的 Host／Origin 和插件的 `rpcAuthority` 配置。远程访问 NAS 时，不要将浏览器地址改为自己电脑的 localhost。接口可访问不代表当前安装方式允许按钮更新：源码／链接安装、不支持的执行环境等仍沿用现有限制；确认安装、版本校验、并发锁和手动重启流程不变。
+При ответе 401 на административный запрос войдите заново по действительной ссылке запуска; 403 означает отказ в доступе — проверьте доверенные адреса DSH, Host/Origin прокси и конфигурацию `rpcAuthority` плагина. При удалённом доступе к NAS не меняйте адрес браузера на localhost собственного компьютера. Доступность интерфейса не означает, что текущий способ установки разрешает обновление кнопкой: установка из исходников/по ссылке, неподдерживаемые среды выполнения и т.п. по-прежнему следуют существующим ограничениям; процесс установки, проверки версий, блокировки параллелизма и ручного перезапуска остаются прежними.
 
-局域网管理的 HTTP 集成测试可在构建插件后运行 `node scripts/verify-lan-management.mjs /path/to/built/deepseek-harness`。脚本启动原版 DSH CLI，使用独立临时 profile 和空机器人配置，检查默认访问、登录认证、Host／Origin 检查以及显式 `loopback` 策略，结束后停止服务并清理临时目录。测试通过回环 TCP 发送局域网 Host／Origin，不替代跨设备浏览器验收；原版 `0.1.5-alpha.1` CLI 本身拒绝 `--host 0.0.0.0`，跨设备测试需使用支持局域网访问的 Harness 环境。
+Интеграционный тест управления из локальной сети можно запустить после сборки плагина командой `node scripts/verify-lan-management.mjs /path/to/built/deepseek-harness`. Скрипт запускает оригинальный CLI DSH с изолированным временным профилем и пустой конфигурацией ботов, проверяет доступ по умолчанию, аутентификацию входа, проверки Host/Origin и явную политику `loopback`, по завершении останавливает службу и очищает временный каталог. Тест отправляет Host/Origin локальной сети через loopback TCP и не заменяет приёмку браузером с разных устройств; оригинальный CLI `0.1.5-alpha.1` сам отклоняет `--host 0.0.0.0`, для кросс-устройственной проверки нужна среда Harness с поддержкой доступа из локальной сети.
 
-### 聊天消息语言
+### Язык сообщений чата
 
-**无需配置。** 机器人发出的聊天消息、命令帮助和 Telegram 命令菜单跟随 DeepSeek Harness 的界面语言。在 **设置 → 通用 → 语言** 中把 DSH 切换为 English，机器人即以英文回复；切换即时生效，无需重启 Host，也无需重连机器人。
+**Настройка не требуется.** Сообщения чата, помощь команд и меню команд Telegram, отправляемые ботом, следуют языку интерфейса DeepSeek Harness. Переключите DSH на English в **Настройки → Общие → Язык**, и бот будет отвечать по-английски; переключение действует мгновенно, перезапуск Host и переподключение бота не нужны.
 
-语言按以下顺序取第一个有效值：
+Язык выбирается по следующему порядку — первое действующее значение:
 
-1. 插件自身的 `language` 配置（或环境变量 `DSH_IM_LANGUAGE`）。这是下文的运维级固定值；一旦设置，就不再跟随 DSH 的界面语言。
-2. DSH「语言」设置项中的显式选择，从 Host 用户设置文档读取。这就是「DSH 设为 English」的含义，对所有渠道生效。
-3. 设置页实际渲染所用的界面语言。当界面语言来自浏览器语言列表时 DSH 不会存储任何偏好，因此 dsh-im 会把生效语言回传 Host 并保存在 `~/.dsh/integrations/dsh-im/interface-language.json`，这样 Host 重启后、尚无浏览器连接时机器人仍以该语言回复。
+1. Собственная конфигурация `language` плагина (или переменная окружения `DSH_IM_LANGUAGE`). Это операционное фиксированное значение из описанного ниже; после установки оно больше не следует языку интерфейса DSH.
+2. Явный выбор в настройке «Язык» DSH, читаемый из документа пользовательских настроек Host. Это и означает «DSH переключён на English»; действует для всех каналов.
+3. Язык интерфейса, фактически используемый для отрисовки страницы настроек. Когда язык интерфейса берётся из списка языков браузера, DSH не хранит никаких предпочтений, поэтому dsh-im возвращает действующий язык Host и сохраняет его в `~/.dsh/integrations/dsh-im/interface-language.json`, чтобы после перезапуска Host, когда браузерного подключения ещё нет, бот всё равно отвечал на этом языке.
 
-中文始终是兜底语言，任何未收录到英文词典的文案都会原样以中文输出，因此该功能不会改变现有中文用户的行为。
+Китайский всегда резервный язык: любой текст, не включённый в английский словарь, выводится как есть по-китайски, поэтому эта функция не меняет поведение существующих китайских пользователей.
 
-聊天消息从下一条起即切换语言。Telegram 命令菜单会立即重新下发，但 **Telegram 客户端会缓存 `/` 菜单**，因此即使 Telegram 侧已保存新语言，你自己的客户端仍可能在一段时间内显示切换前的语言；重开客户端即可刷新，`getMyCommands` 始终反映实际存储的内容。
+Сообщения чата переключают язык со следующего. Меню команд Telegram немедленно передаётся заново, но **клиент Telegram кэширует меню `/`**, поэтому даже если на стороне Telegram новый язык уже сохранён, ваш клиент может ещё некоторое время показывать язык до переключения; перезапустите клиент, чтобы обновить; `getMyCommands` всегда отражает фактически сохранённое содержимое.
 
-输入框旁的蓝色 **Menu 按钮**不受机器人控制，也不会跟随该设置：dsh-im 将其设为 `MenuButtonCommands`，而 Bot API 中该类型没有文本字段，因此按钮文案由 Telegram 按**阅读者客户端自身的语言**渲染。只有 `MenuButtonWebApp` 带有文本字段，但它需要一个 Web App URL。
+Синяя **кнопка Menu** рядом с полем ввода не управляется ботом и не следует этой настройке: dsh-im задаёт её как `MenuButtonCommands`, а в Bot API у этого типа нет текстового поля, поэтому текст кнопки рендерится Telegram по **языку клиента самого читателя**. Только `MenuButtonWebApp` имеет текстовое поле, но ему нужен URL Web App.
 
-端到端验证可运行 `node scripts/verify-interface-language.mjs /path/to/deepseek-harness`：脚本使用原版 DSH CLI 与独立临时 home，通过真实 `/api` 通道逐层校验语言解析顺序，并验证重启后与运维固定 `language` 时的行为。设置 `DSH_IM_TELEGRAM_TOKEN` 可额外接入真实机器人，断言 Telegram 侧实际存储的命令菜单，检查结束后会恢复其原有菜单。
+Сквозную проверку можно запустить командой `node scripts/verify-interface-language.mjs /path/to/deepseek-harness`: скрипт использует оригинальный CLI DSH с изолированным временным home и через реальный канал `/api` послойно проверяет порядок разрешения языка, а также поведение после перезапуска при операционно фиксированном `language`. Установка `DSH_IM_TELEGRAM_TOKEN` дополнительно подключает реального бота, проверяет фактически сохранённое в Telegram меню команд и после проверки восстанавливает исходное меню.
 
-如需固定一种语言、不随阅读者的界面语言变化，可在插件配置中设置 `language`（也接受 `en-US`、`english`），或设置环境变量 `DSH_IM_LANGUAGE=en`：
+Если нужно зафиксировать один язык, не меняющийся вместе с языком интерфейса читателя, можно установить `language` в конфигурации плагина (принимаются также `en-US`, `english`) или переменную окружения `DSH_IM_LANGUAGE=en`:
 
 ```yaml
 - id: xmanrui-dsh-im
   config:
     language: en
 ```
-
----
-
-## 联系方式
-
-欢迎加入 QQ群，或通过邮箱、小红书或 WhatsApp 联系我。
-
-<table>
-  <tr>
-    <th align="center">邮箱</th>
-    <th align="center">QQ群</th>
-    <th align="center">小红书</th>
-    <th align="center">WhatsApp</th>
-  </tr>
-  <tr>
-    <td align="center" valign="middle">
-      <a href="mailto:longmanr307@gmail.com">longmanr307@gmail.com</a>
-    </td>
-    <td align="center" valign="top">
-      <a href="docs/images/QQ.png"><img src="docs/images/QQ.png" alt="dsh-im QQ群二维码" width="240"></a>
-    </td>
-    <td align="center" valign="top">
-      <a href="docs/images/xhs.jpg"><img src="docs/images/xhs.jpg" alt="小红书二维码" width="240"></a>
-    </td>
-    <td align="center" valign="top">
-      <a href="docs/images/WhatsApp.jpg"><img src="docs/images/WhatsApp.jpg" alt="WhatsApp 二维码" width="240"></a>
-    </td>
-  </tr>
-</table>
-
----
-
-## 贡献者 ✨
-
-感谢每一位帮助 dsh-im 成长的贡献者！本项目采用 [All Contributors](https://allcontributors.org/en/reference/specification/) 规范，认可代码、文档、测试、问题反馈、想法和其他形式的贡献。
-
-以下名单以 [GitHub Contributors](https://github.com/xmanrui/dsh-im/graphs/contributors) 中的用户账号为基础，排除 GitHub 标记为 `Bot` 的账号，并按用户名排序；贡献类型依据 Git 提交记录标注，点击 emoji 可查看对应记录。
-
-[贡献类型说明](https://allcontributors.org/en/reference/emoji-key/)：💻 代码 · 📖 文档 · ⚠️ 测试 · 🚇 基础设施 · 🌍 翻译 · 🤔 想法与规划。
-
-<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
-<table>
-  <tbody>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/alpacachen" title="alpacachen"><img src="https://avatars.githubusercontent.com/u/21093036?s=80" width="80" alt="alpacachen"/><br /><sub><b>alpacachen</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/9d7ff2db1e44e2a7fdc5c344a662fbedcbad97d4" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/9d7ff2db1e44e2a7fdc5c344a662fbedcbad97d4" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/9d7ff2db1e44e2a7fdc5c344a662fbedcbad97d4" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/baijian" title="baijian"><img src="https://avatars.githubusercontent.com/u/1487653?s=80" width="80" alt="baijian"/><br /><sub><b>baijian</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/195" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/195" title="Tests">⚠️</a> <a href="https://github.com/xmanrui/dsh-im/pull/195" title="Documentation">📖</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/bitxeno" title="bitxeno"><img src="https://avatars.githubusercontent.com/u/137328844?s=80" width="80" alt="bitxeno"/><br /><sub><b>bitxeno</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/60e00bbca9f43a9a7dc5947d5146036e9916a84a" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/60e00bbca9f43a9a7dc5947d5146036e9916a84a" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/bulingbuling688" title="bulingbuling688"><img src="https://avatars.githubusercontent.com/u/147490150?s=80" width="80" alt="wang shi zhuo"/><br /><sub><b>wang shi zhuo</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/a3d36784f30a3e88934b2afda846f86a492346de" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/a3d36784f30a3e88934b2afda846f86a492346de" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/BuvkB" title="BuvkB"><img src="https://avatars.githubusercontent.com/u/19549719?s=80" width="80" alt="BuvkB"/><br /><sub><b>BuvkB</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/171" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/80589c1c6578ccf79124348417b8013487fb3093" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/f929ab54702920e96b4187a3071329dd9eb469cd" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/C3H3-AI" title="C3H3-AI"><img src="https://avatars.githubusercontent.com/u/256468226?s=80" width="80" alt="C3H3-AI"/><br /><sub><b>C3H3-AI</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/3bc642bb82125c0ce438e153b1b830e50c90f23b" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/64ba1463a847f83f087bea2d5d6db454f791e596" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/7d2c93da8681c86ea0eee7d6ca8baa00b3063577" title="Tests">⚠️</a> <a href="https://github.com/xmanrui/dsh-im/commit/65b9cdbe3d39352c656937233276df2a86e9ed05" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Chan-0312" title="Chan-0312"><img src="https://avatars.githubusercontent.com/u/50688173?s=80" width="80" alt="Chan"/><br /><sub><b>Chan</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/3562b9244e4201421113678292a5e4682b6eea75" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/3562b9244e4201421113678292a5e4682b6eea75" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/3562b9244e4201421113678292a5e4682b6eea75" title="Tests">⚠️</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/chentianhai4" title="chentianhai4"><img src="https://avatars.githubusercontent.com/u/181718696?s=80" width="80" alt="chentianhai4"/><br /><sub><b>chentianhai4</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/392" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/392" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/cherryFloris" title="cherryFloris"><img src="https://avatars.githubusercontent.com/u/79453414?s=80" width="80" alt="cherryFloris"/><br /><sub><b>cherryFloris</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/ff865f9c7942c8b9275efa014306d5c208d9063e" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/ff865f9c7942c8b9275efa014306d5c208d9063e" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/ff865f9c7942c8b9275efa014306d5c208d9063e" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/claude" title="claude"><img src="https://avatars.githubusercontent.com/u/81847?s=80" width="80" alt="Claude"/><br /><sub><b>Claude</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/5da749be757c602c83e465482f5e2b75e3c1e679" title="Documentation">📖</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/CodeBuddy-Official-Account" title="CodeBuddy-Official-Account"><img src="https://avatars.githubusercontent.com/u/214620440?s=80" width="80" alt="CodeBuddy-Official-Account"/><br /><sub><b>CodeBuddy-Official-Account</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/c51e8591016886e7ff2102351fc360bf4f16d5fb" title="Documentation">📖</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/codex" title="codex"><img src="https://avatars.githubusercontent.com/u/267193182?s=80" width="80" alt="Codex"/><br /><sub><b>Codex</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/cfd90a41053e66c0f917ae03dd8fac765c2c3fd1" title="Documentation">📖</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Diluka" title="Diluka"><img src="https://avatars.githubusercontent.com/u/3766084?s=80" width="80" alt="Diluka"/><br /><sub><b>Diluka</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/5efcfa67251582c401872b7a9166301a3b525d13" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/5efcfa67251582c401872b7a9166301a3b525d13" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/divingleee" title="divingleee"><img src="https://avatars.githubusercontent.com/u/39144947?s=80" width="80" alt="divingleee"/><br /><sub><b>divingleee</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/7d5bc94f64e223c610b01d4da3bd16682d99011a" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Dong09" title="Dong09"><img src="https://avatars.githubusercontent.com/u/45942487?s=80" width="80" alt="Dong09"/><br /><sub><b>Dong09</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/210" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/210" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/DoodleBears" title="DoodleBears"><img src="https://avatars.githubusercontent.com/u/62061729?s=80" width="80" alt="DoodleBear"/><br /><sub><b>DoodleBear</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/293" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/293" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/pull/293" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/evanfang0054" title="evanfang0054"><img src="https://avatars.githubusercontent.com/u/34673339?s=80" width="80" alt="Evan Fang"/><br /><sub><b>Evan Fang</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/da4114dfe3240f614aa573b366668db517f45d8d" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/45ef019a1f2fa7233b6331313804f864ff1dfda5" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/da4114dfe3240f614aa573b366668db517f45d8d" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/evilh2019" title="evilh2019"><img src="https://avatars.githubusercontent.com/u/261342086?s=80" width="80" alt="Evilh2019"/><br /><sub><b>Evilh2019</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/adeab2dec870d646426056feee16cad0956e7b3e" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/adeab2dec870d646426056feee16cad0956e7b3e" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/ferocknew" title="ferocknew"><img src="https://avatars.githubusercontent.com/u/2178683?s=80" width="80" alt="ferocknew"/><br /><sub><b>ferocknew</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/81884173df4479c82dc4c44fdf4a3d9769c3431c" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/81884173df4479c82dc4c44fdf4a3d9769c3431c" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/geekyfoxlab" title="geekyfoxlab"><img src="https://avatars.githubusercontent.com/u/124858191?s=80" width="80" alt="geekyfox"/><br /><sub><b>geekyfox</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/583bfc9160f06893f60309b5603f481efa166d48" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/583bfc9160f06893f60309b5603f481efa166d48" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/gemini-code-assist" title="gemini-code-assist"><img src="https://avatars.githubusercontent.com/u/200291788?s=80" width="80" alt="Gemini"/><br /><sub><b>Gemini</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/63aced1fce292b6f9ff633d0dd1ee11ad322efc2" title="Documentation">📖</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/GoldJohnKing" title="GoldJohnKing"><img src="https://avatars.githubusercontent.com/u/26923626?s=80" width="80" alt="Gold John King"/><br /><sub><b>Gold John King</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/0851e8cf30f639bb3599d5e58dfcfe499bacd0da" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/0851e8cf30f639bb3599d5e58dfcfe499bacd0da" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/0851e8cf30f639bb3599d5e58dfcfe499bacd0da" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/grloper" title="grloper"><img src="https://avatars.githubusercontent.com/u/72247422?s=80" width="80" alt="grloper"/><br /><sub><b>grloper</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/badeef25f1feff2238e1c47880734bf28cbdcba0" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/af27a23299583d51360bd97e0ce02d1753135b14" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/a42c5704e1e0387fb6a9956f1c100b572bec4ed4" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/iamyaojie" title="iamyaojie"><img src="https://avatars.githubusercontent.com/u/15206127?s=80" width="80" alt="iamyaojie"/><br /><sub><b>iamyaojie</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/3161816cc441220196f310ab4944eef07fc7b05b" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/3161816cc441220196f310ab4944eef07fc7b05b" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/3161816cc441220196f310ab4944eef07fc7b05b" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/iJetLi" title="iJetLi"><img src="https://avatars.githubusercontent.com/u/33075485?s=80" width="80" alt="iJetLi"/><br /><sub><b>iJetLi</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/9a2956ce0a4ef1be45d13e07a64e14d7e9c347c5" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/9a2956ce0a4ef1be45d13e07a64e14d7e9c347c5" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/johnslee1207-commits" title="johnslee1207-commits"><img src="https://avatars.githubusercontent.com/u/243954471?s=80" width="80" alt="Johnslee1207"/><br /><sub><b>Johnslee1207</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/214" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/214" title="Tests">⚠️</a> <a href="https://github.com/xmanrui/dsh-im/pull/214" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/kimi-agent-bot" title="kimi-agent-bot"><img src="https://avatars.githubusercontent.com/u/317908118?s=80" width="80" alt="Kimi Agent"/><br /><sub><b>Kimi Agent</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/b64e78d1138b0b5100cd47526bc57f5a6f3e26c8" title="Documentation">📖</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/LAN-SHH" title="LAN-SHH"><img src="https://avatars.githubusercontent.com/u/273559466?s=80" width="80" alt="LAN-SHH"/><br /><sub><b>LAN-SHH</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/9d3700b1cd89a811bceeb69bedfac2715c9a1df1" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/9d3700b1cd89a811bceeb69bedfac2715c9a1df1" title="Tests">⚠️</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Librazy" title="Librazy"><img src="https://avatars.githubusercontent.com/u/2211542?s=80" width="80" alt="Liqueur Librazy"/><br /><sub><b>Liqueur Librazy</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/205" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/205" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/pull/205" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/lKolabrodl" title="lKolabrodl"><img src="https://avatars.githubusercontent.com/u/36865467?s=80" width="80" alt="Kolabrod"/><br /><sub><b>Kolabrod</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/98c1e482719d38e0cd0b8d7c76fd20e5a1915f0a" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/98c1e482719d38e0cd0b8d7c76fd20e5a1915f0a" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/98c1e482719d38e0cd0b8d7c76fd20e5a1915f0a" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/luochen211" title="luochen211"><img src="https://avatars.githubusercontent.com/u/188724350?s=80" width="80" alt="落尘"/><br /><sub><b>落尘</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/860faad380696b5533e98672686ed00953f6a87d" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/860faad380696b5533e98672686ed00953f6a87d" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/860faad380696b5533e98672686ed00953f6a87d" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/lysgithub0302" title="lysgithub0302"><img src="https://avatars.githubusercontent.com/u/91652711?s=80" width="80" alt="木鱼和尚"/><br /><sub><b>木鱼和尚</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/387" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/lyzhu86" title="lyzhu86"><img src="https://avatars.githubusercontent.com/u/276197423?s=80" width="80" alt="lyzhu86"/><br /><sub><b>lyzhu86</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/195" title="Ideas, Planning, & Feedback">🤔</a> <a href="https://github.com/xmanrui/dsh-im/pull/195" title="Documentation">📖</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/masucc" title="masucc"><img src="https://avatars.githubusercontent.com/u/143188027?s=80" width="80" alt="masucc"/><br /><sub><b>masucc</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/34bae7c4ee5ea04b28ef7f3108479651b56c78b8" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/34bae7c4ee5ea04b28ef7f3108479651b56c78b8" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/NIU-001-LIU" title="NIU-001-LIU"><img src="https://avatars.githubusercontent.com/u/133982393?s=80" width="80" alt="WENBO LIU"/><br /><sub><b>WENBO LIU</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/6366404c42f7163712bbc44c5011dbdafa63e9bd" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/6366404c42f7163712bbc44c5011dbdafa63e9bd" title="Tests">⚠️</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Pegasus02" title="Pegasus02"><img src="https://avatars.githubusercontent.com/u/102945996?s=80" width="80" alt="Tianjun Cai"/><br /><sub><b>Tianjun Cai</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/279" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/279" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/penggaolai" title="penggaolai"><img src="https://avatars.githubusercontent.com/u/44097312?s=80" width="80" alt="penggaolai"/><br /><sub><b>penggaolai</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/03565e5a69bfd03dc246990c3376fbd794caea6e" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/03565e5a69bfd03dc246990c3376fbd794caea6e" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/qwencoder" title="qwencoder"><img src="https://avatars.githubusercontent.com/u/224605497?s=80" width="80" alt="Qwen-Coder"/><br /><sub><b>Qwen-Coder</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/64b9ac8b6e4ba760bc0e182f700cc5be7fffb94f" title="Documentation">📖</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/resetsix" title="resetsix"><img src="https://avatars.githubusercontent.com/u/85431995?s=80" width="80" alt="twinkle"/><br /><sub><b>twinkle</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/288" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/288" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/rosalynthompson32-a11y" title="rosalynthompson32-a11y"><img src="https://avatars.githubusercontent.com/u/313334391?s=80" width="80" alt="Biertolovisk"/><br /><sub><b>Biertolovisk</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/271" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/271" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/pull/271" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/ShawnKung" title="ShawnKung"><img src="https://avatars.githubusercontent.com/u/42027195?s=80" width="80" alt="ShawnKung"/><br /><sub><b>ShawnKung</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/224" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/224" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/pull/224" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/trae-agent" title="trae-agent"><img src="https://avatars.githubusercontent.com/u/220387035?s=80" width="80" alt="Trae"/><br /><sub><b>Trae</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/ed47ae7db87d08a12fc6412083ece05669372929" title="Documentation">📖</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/unera" title="unera"><img src="https://avatars.githubusercontent.com/u/538980?s=80" width="80" alt="Dmitry E. Oboukhov"/><br /><sub><b>Dmitry E. Oboukhov</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/414" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/414" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/WE-Technology" title="WE-Technology"><img src="https://avatars.githubusercontent.com/u/109900108?s=80" width="80" alt="WE-Technology"/><br /><sub><b>WE-Technology</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/b0606159e01bbb0a171323e52578324b5faea97a" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/b0606159e01bbb0a171323e52578324b5faea97a" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/b0606159e01bbb0a171323e52578324b5faea97a" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/wings1848" title="wings1848"><img src="https://avatars.githubusercontent.com/u/120104016?s=80" width="80" alt="Wings Butterfly"/><br /><sub><b>Wings Butterfly</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/206" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/206" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/pull/206" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/xmanrui" title="xmanrui"><img src="https://avatars.githubusercontent.com/u/4094054?s=80" width="80" alt="xiemanR"/><br /><sub><b>xiemanR</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/b8bd681a793a87ff2a7b8d282cb4944a0ce769c3" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/b8bd681a793a87ff2a7b8d282cb4944a0ce769c3" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/b8bd681a793a87ff2a7b8d282cb4944a0ce769c3" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/yangzhe1991" title="yangzhe1991"><img src="https://avatars.githubusercontent.com/u/860739?s=80" width="80" alt="Zhe (Phil) Yang"/><br /><sub><b>Zhe (Phil) Yang</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commits/main/?author=yangzhe1991" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commits/main/?author=yangzhe1991" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commits/main/?author=yangzhe1991" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/yhay81" title="yhay81"><img src="https://avatars.githubusercontent.com/u/11132792?s=80" width="80" alt="Yusuke Hayashi"/><br /><sub><b>Yusuke Hayashi</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/91f49a603b504762fc0c5daf50d4385bf604ce93" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/91f49a603b504762fc0c5daf50d4385bf604ce93" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/91f49a603b504762fc0c5daf50d4385bf604ce93" title="Tests">⚠️</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/yzxxy010" title="yzxxy010"><img src="https://avatars.githubusercontent.com/u/98270201?s=80" width="80" alt="星曜"/><br /><sub><b>星曜</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/7a68e94f547a2412e602772dfef82af779750b5f" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/f27c0c3018a4c26c6d29885ba0cf2b44be947a4f" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/7a68e94f547a2412e602772dfef82af779750b5f" title="Tests">⚠️</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/zaakirio" title="zaakirio"><img src="https://avatars.githubusercontent.com/u/90780598?s=80" width="80" alt="zaakir"/><br /><sub><b>zaakir</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/commit/dcd7cd64d80bd246e5e85912a7ee62a2d4572c05" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/commit/dcd7cd64d80bd246e5e85912a7ee62a2d4572c05" title="Documentation">📖</a> <a href="https://github.com/xmanrui/dsh-im/commit/dcd7cd64d80bd246e5e85912a7ee62a2d4572c05" title="Tests">⚠️</a> <a href="https://github.com/xmanrui/dsh-im/commit/dcd7cd64d80bd246e5e85912a7ee62a2d4572c05" title="Translation">🌍</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/starskyzheng" title="starskyzheng"><img src="https://avatars.githubusercontent.com/u/12579814?s=80" width="80" alt="starskyzheng"/><br /><sub><b>starskyzheng</b></sub></a><br /><a href="https://github.com/xmanrui/dsh-im/pull/534" title="Code">💻</a> <a href="https://github.com/xmanrui/dsh-im/pull/534" title="Tests">⚠️</a></td>
-    </tr>
-  </tbody>
-</table>
-
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
-
-<!-- ALL-CONTRIBUTORS-LIST:END -->
-
-名单和贡献类型统一维护在 [`.all-contributorsrc`](.all-contributorsrc) 中。若有遗漏，欢迎通过 [Issue](https://github.com/xmanrui/dsh-im/issues) 或 PR 补充，非代码贡献同样欢迎。
-
-维护者可运行 `npx --yes --package=all-contributors-cli@6.26.1 all-contributors add <username> <type[,type...]>` 添加贡献者及贡献类型；手动修改配置后，运行 `npx --yes --package=all-contributors-cli@6.26.1 all-contributors generate` 同步更新中英文 README。也可在仓库安装 [All Contributors Bot](https://allcontributors.org/en/bot/installation/) 后，通过 Issue 或 PR 评论中的 `@all-contributors please add @username for code, doc, test` 更新名单。
